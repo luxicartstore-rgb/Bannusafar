@@ -4088,6 +4088,7 @@
         notes: "نان اسموکر، پرسکون سفر اور لائیو لوکیشن شیئرنگ",
         isPopular: false
       },
+<<<<<<< HEAD
       {
         id: "trip-shaheen-isb",
         direction: "outgoing",
@@ -4120,6 +4121,8 @@
         notes: "مفت وائی فائی، آرام دہ ریکلائنر سیٹیں، براہ موٹروے M-14",
         isPopular: true
       },
+=======
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
       // INCOMING TRIPS TO BANNU
       {
         id: "trip-in-pesh-1",
@@ -6430,6 +6433,7 @@
             driverPhone: "0345-2233445"
           }
         ]
+<<<<<<< HEAD
       },
       {
         id: "adda-new-bannu",
@@ -6551,6 +6555,8 @@
             driverPhone: "0315-9288800"
           }
         ]
+=======
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
       }
     ];
 
@@ -6676,10 +6682,16 @@
       const pillsContainer = document.getElementById('addaFilterPills');
       if (!pillsContainer) return;
 
+<<<<<<< HEAD
       const allAddaLbl = currentLang === 'en' ? 'All Transport Terminals' : (currentLang === 'ar' ? 'جميع محطات النقل' : (currentLang === 'ps' ? 'ټولې ټرانسپورټي اډې' : 'تمام ٹرانسپورٹ اڈے'));
       let html = `
         <button onclick="filterAdda('all')" class="adda-pill active px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cyan-500 text-slate-950 shadow-sm transition-all" data-adda="all">
           ${allAddaLbl}
+=======
+      let html = `
+        <button onclick="filterAdda('all')" class="adda-pill active px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap bg-cyan-500 text-slate-950 shadow-sm transition-all" data-adda="all">
+          تمام ٹرانسپورٹ اڈے
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
         </button>
       `;
 
@@ -10952,18 +10964,26 @@
           })));
         }
         if (tripsRes.data && tripsRes.data.length) {
+<<<<<<< HEAD
           const shaheenTrip = defaultLiveTrips.find(t => t.id === 'trip-shaheen-isb');
           const syncedTrips = tripsRes.data.map(r => ({
+=======
+          defaultLiveTrips.splice(0, defaultLiveTrips.length, ...tripsRes.data.map(r => ({
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
             id: r.id, direction: r.direction, route: r.route, vehicleType: r.vehicle_type,
             vehicleLabel: r.vehicle_label, date: r.trip_date, time: r.trip_time, terminal: r.terminal,
             fare: Number(r.fare), totalSeats: r.total_seats, availableSeats: r.available_seats,
             organizer: r.organizer, phone: r.phone, notes: r.notes,
             isPopular: r.is_popular, isUserPosted: r.is_user_posted
+<<<<<<< HEAD
           }));
           if (shaheenTrip && !syncedTrips.some(t => t.id === 'trip-shaheen-isb')) {
             syncedTrips.unshift(shaheenTrip);
           }
           defaultLiveTrips.splice(0, defaultLiveTrips.length, ...syncedTrips);
+=======
+          })));
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
         }
         if (hotelsRes.data && hotelsRes.data.length) {
           bannuHotels.splice(0, bannuHotels.length, ...hotelsRes.data.map(r => ({
@@ -10973,6 +10993,7 @@
           })));
         }
         if (addasRes.data && addasRes.data.length) {
+<<<<<<< HEAD
           const preservedAddas = bannuAddas.filter(a => a.id === 'adda-new-bannu' || a.id === 'adda-shaheen-express');
           const syncedAddas = addasRes.data.map(r => ({
             id: r.id, name: r.name, badge: r.badge, location: r.location, phone: r.phone,
@@ -10982,6 +11003,12 @@
             if (!syncedAddas.some(sa => sa.id === pa.id)) syncedAddas.push(pa);
           });
           bannuAddas.splice(0, bannuAddas.length, ...syncedAddas);
+=======
+          bannuAddas.splice(0, bannuAddas.length, ...addasRes.data.map(r => ({
+            id: r.id, name: r.name, badge: r.badge, location: r.location, phone: r.phone,
+            whatsapp: r.whatsapp, lat: r.lat, lng: r.lng, mapEmbed: r.map_embed, schedule: r.schedule
+          })));
+>>>>>>> f51aff3aeec2f8de296a66c926107bc18202a141
         }
         if (carsRes.data && carsRes.data.length) {
           bannuRentCars.splice(0, bannuRentCars.length, ...carsRes.data.map(r => ({

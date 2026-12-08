@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # ضلع بنوں سفر و سٹی گائیڈ (Bannu Safar & City Guide)
 ### مرحلہ 1 کی تکمیل: مین ڈھانچہ، بائیں سائیڈبار ڈیش بورڈ، 3 زبانیں، ڈارک/لائٹ موڈ اور کیو آر اسکینر
 
@@ -35,3 +36,5 @@
 
 ### فائلیں:
 - [index.html](file:///c:/Users/AFNAN%20PEER/Desktop/Bannu%20Safar/index.html) - مکمل ویب ایپلی کیشن
+# Bannusafar
+f51aff3aeec2f8de296a66c926107bc18202a141
