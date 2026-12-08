@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ون لنک — ONE LINK</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f8f5;--card:#fff;--tx:#12261a;--mu:#5b6f62;--pr:#0f8a4b;--pr2:#0b6b3a;--ac:#f5a524;--bd:#dbe7de;--dg:#c0392b;--wn:#b9770e;--ok:#0f8a4b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1711;--card:#15221a;--tx:#e8f3ec;--mu:#97ad9f;--bd:#26382c;--pr:#2ec074;--pr2:#1f9a58}}
+:root[data-theme="dark"]{--bg:#0d1711;--card:#15221a;--tx:#e8f3ec;--mu:#97ad9f;--bd:#26382c;--pr:#2ec074;--pr2:#1f9a58}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.9;font-size:16px}
+header{background:linear-gradient(135deg,var(--pr2),var(--pr));color:#fff;padding:28px 18px 40px;text-align:center}
+header h1{margin:0;font-size:30px}header p{margin:6px auto 0;max-width:520px;opacity:.95}
+.wrap{max-width:760px;margin:-22px auto 40px;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--tx);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.tile b{display:block;font-size:30px;line-height:1.4}.tile span{font-size:14px;font-weight:700}
+.tile:active,.tile.on{border-color:var(--pr);background:color-mix(in srgb,var(--pr) 10%,var(--card))}
+.tile small{display:block;font-size:12px;color:var(--mu);line-height:1.5;margin-top:2px}
+section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-top:14px}
+section.on{display:block}
+h2{margin:0 0 8px;color:var(--pr);font-size:21px}
+label{display:block;font-size:14px;color:var(--mu);margin-top:8px}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx)}
+.btn{margin-top:12px;width:100%;padding:11px;border:0;border-radius:12px;background:var(--pr);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:var(--ac);color:#201400}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.item{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin-top:8px;background:var(--bg)}
+.item small{color:var(--mu)}.tag{display:inline-block;background:var(--pr);color:#fff;border-radius:20px;padding:0 10px;font-size:13px}
+.tag.off{background:var(--mu)}
+.res{margin-top:10px;padding:12px;border-radius:12px;border:2px solid var(--bd)}
+.res.safe{border-color:var(--ok)}.res.warn{border-color:var(--wn)}.res.bad{border-color:var(--dg)}
+.res ul{margin:6px 0 0;padding-inline-start:20px}
+.note{font-size:13px;color:var(--mu);margin-top:10px}
+.big{font-size:28px;font-weight:700;color:var(--pr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:20px;padding:2px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+header{position:relative}
+#gear{position:absolute;top:12px;left:12px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:22px;cursor:pointer}
+#drw{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none}#drw.on{display:block}
+#pnl{position:absolute;top:0;bottom:0;left:0;width:min(90%,370px);background:var(--card);color:var(--tx);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 28px;border-radius:0 18px 18px 0}
+#pnl ol,#pnl ul{margin:6px 0 0;padding-inline-start:22px}
+#qr{display:flex;justify-content:center;padding:10px;background:#fff;border-radius:12px;margin-top:8px}#s_ac button{width:34px;height:34px;padding:0;border-radius:50%}#s_ac button.on{outline:3px solid var(--tx)}
+.sg{display:none;position:absolute;top:100%;left:0;right:0;z-index:30;background:var(--card);border:1px solid var(--bd);border-radius:10px;max-height:230px;overflow-y:auto;box-shadow:0 6px 18px rgba(0,0,0,.2);margin-top:2px}.sg div{padding:8px 10px;cursor:pointer;border-bottom:1px solid var(--bd)}
+footer{text-align:center;color:var(--mu);font-size:13px;padding:0 14px 30px}
+</style>
+</head>
+<body>
+<header><button id="gear" aria-label="سیٹنگ" onclick="drw(1)">⚙️</button><h1>🔗 ون لنک <small style="font-size:16px;opacity:.9" dir="ltr">ONE LINK</small></h1><p>سواری، ہنرمند، بے نظیر کی تصدیق، فراڈ سے بچاؤ اور گھر بیٹھے آرڈر — سب ایک جگہ</p></header>
+<div class="wrap">
+<div class="item" style="background:var(--card);margin:0 0 10px"><label style="margin-top:0">📍 میرا ملک اور ضلع / شہر</label><div style="display:flex;gap:8px"><div style="flex:1;min-width:0;position:relative"><input id="s_co" placeholder="🔍 ملک تلاش کریں" autocomplete="off"><div class="sg" id="g_co"></div></div><div style="flex:1;min-width:0;position:relative"><input id="s_pl" placeholder="🔍 ضلع / شہر تلاش کریں" autocomplete="off"><div class="sg" id="g_pl"></div></div></div></div>
+<div class="grid" id="tiles"></div>
+<div class="item" style="margin-top:10px;cursor:pointer;background:var(--card)" onclick="drw(1)">👋 <b>پہلی بار آئے ہیں؟</b> ٹیپ کر کے استعمال کا طریقہ دیکھیں۔</div>
+
+<section id="ride"><h2>🚗 سواری بک کریں</h2>
+<div class="chips" id="rtype"></div>
+<button class="btn alt" onclick="gpsGo()">📡 میری لائیو لوکیشن (GPS)</button><div class="note" id="gps">لوکیشن آن کریں تاکہ آپ کی جگہ نظر آئے</div>
+<svg id="map" viewBox="0 0 300 300" style="width:100%;border:1px solid var(--bd);border-radius:14px;margin-top:8px"></svg>
+<div class="note">🔵 آپ • 📍 منزل (نقشے پر ٹیپ کریں، فاصلہ اور کرایہ خود بنے گا) • گاڑیاں چلتی نظر آتی ہیں، قریب ترین چنیں۔ فی الحال یہ ڈیمو گاڑیاں ہیں۔</div><div id="near"></div>
+<div class="item" style="margin-top:12px"><b>🧑‍✈️ ڈرائیور رجسٹریشن (گاڑی نمبر اور نمبر پلیٹ لازمی)</b><div id="f_drv"></div><div id="l_drv"></div></div>
+<label>کہاں سے</label><input id="r1" placeholder="پک اپ مقام">
+<label>کہاں تک</label><input id="r2" placeholder="منزل">
+<label>تقریباً فاصلہ (کلومیٹر)</label><input id="r3" type="number" min="1" value="5">
+<label>آپ کا فون نمبر</label><input id="r4" type="tel" placeholder="03XX XXXXXXX">
+<div class="res safe" id="fare"></div>
+<button class="btn" onclick="bookRide()">بک کریں</button>
+<div id="rl"></div>
+<p class="note">ہر سفر میں ڈرائیور کا نام، تصویر اور نمبر پلیٹ ایپ کی معلومات سے ملائیں۔ نمبر پلیٹ مختلف ہو تو نہ بیٹھیں۔</p></section>
+
+<section id="bisp"><h2>🛡️ بے نظیر رقم — اصلی چیکنگ</h2>
+<div class="item"><b>🪪 شناختی کارڈ سے اہلیت دیکھیں</b>
+<label>شناختی کارڈ نمبر (13 ہندسے)</label><input id="cn" inputmode="numeric" maxlength="15" dir="ltr" placeholder="3520212345671">
+<div class="row"><button class="btn" onclick="cnic(1)">📩 SMS بذریہ 8171</button><button class="btn alt" onclick="cnic(2)">🌐 سرکاری پورٹل</button></div>
+<div id="cr"></div>
+<p class="note">فیملی کے ہر فرد کا نمبر الگ الگ ڈالیں۔ یہ نمبر ہماری ویب پر محفوظ یا کسی سرور پر نہیں بھیجا جاتا۔ اہل/نااہل کا نتیجہ صرف BISP کے نظام سے ملتا ہے۔</p></div>
+<div class="item"><b>رقم کی تصدیق کا درست طریقہ</b><ul>
+<li>اپنے شناختی کارڈ نمبر کا میسج <b>8171</b> پر بھیجیں، یا سرکاری ویب پورٹ <b>8171.bisp.gov.pk</b> دیکھیں۔</li>
+<li>رقم صرف مجاز ریٹیلر/بینک کے ذریعے اور بائیومیٹرک تصدیق سے ملتی ہے۔</li>
+<li>رقم دینے کے بدلے کوئی کٹوتی یا «فیس» جائز نہیں۔ زائد مانگے تو شکایت کریں۔</li>
+<li>کسی کال پر پن، OTP یا شناختی کارڈ کی تصویر ہرگز نہ دیں۔</li>
+<li>«آپ کا انعام نکلا ہے» والے لنک اور میسج جعلی ہوتے ہیں۔</li></ul></div>
+<div class="item"><b>رسید کی چیکلسٹ</b>
+<label><input type="checkbox" class="ck" style="width:auto"> رقم کا میسج 8171 یا بینک سے آیا</label>
+<label><input type="checkbox" class="ck" style="width:auto"> بائیومیٹرک آپ کے سامنے ہوا</label>
+<label><input type="checkbox" class="ck" style="width:auto"> پوری رقم ملی، کوئی کٹوتی نہیں ہوئی</label>
+<label><input type="checkbox" class="ck" style="width:auto"> رسید/سلپ ملی</label>
+<div class="res" id="ckr" style="margin-top:10px">چاروں خانے مکمل کریں</div></div>
+<p class="note">یہ رہنمائی ہے، سرکاری نتیجہ صرف 8171 اور BISP کی ویب سائٹ سے ہی معتبر ہے۔</p></section>
+
+<section id="skill"><h2>🔧 ہنرمند کارڈ</h2><p class="note" style="margin-top:0">مستری، الیکٹریشن، پلمبر، ڈرافٹس مین وغیرہ اپنا کارڈ خود بنائیں۔</p>
+<div id="f_skill"></div><div id="l_skill"></div></section>
+
+<section id="scam"><h2>🔎 لنک / نمبر چیک</h2>
+<label>لنک یا نمبر لکھیں</label><input id="sc" placeholder="https://… یا 0300…" dir="ltr">
+<button class="btn" onclick="scan()">چیک کریں</button><div id="sr"></div>
+<p class="note">یہ خودکار جانچ ہے، حتمی ضمانت نہیں۔ شک ہو تو لنک نہ کھولیں۔</p></section>
+
+<section id="deed"><h2>📜 وثیقہ نویس اور اسٹامپ وینڈر</h2><p class="note" style="margin-top:0">دکان پر موجودگی کی حالت خود بتائیں تاکہ عوام کو فائدہ ہو۔</p>
+<div id="f_deed"></div><div id="l_deed"></div></section>
+
+<section id="ret"><h2>🏪 بے نظیر ریٹیلر / نمائندہ</h2><p class="note" style="margin-top:0">جہاں رقم تقسیم ہو رہی ہے، وہ جگہ اور حالت درج کریں۔</p>
+<div id="f_ret"></div><div id="l_ret"></div></section>
+
+<section id="ord"><h2>🛒 ہوٹل / دکان سے آرڈر</h2>
+<label>کہاں سے منگوانا ہے</label><select id="o1"><option>ہوٹل / کھانا</option><option>کریانہ</option><option>دوا خانہ</option><option>سبزی فروٹ</option><option>دیگر</option></select>
+<label>کیا چاہیے؟</label><textarea id="o2" rows="3" placeholder="مثلاً 2 بریانی، 1 رائتہ"></textarea>
+<label>پتہ</label><input id="o3"><label>فون نمبر</label><input id="o4" type="tel">
+<div class="note">🛵 ڈیلیوری رائیڈر آپ کے پتے تک چیز پہنچائے گا (ڈیمو ڈیلیوری چارجز 150 روپے)۔</div><button class="btn" onclick="order()">آرڈر بھیجیں</button><div id="ol"></div></section>
+
+</div>
+<div id="drw" onclick="if(event.target===this)drw(0)"><div id="pnl">
+<div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">⚙️ سیٹنگ اور مدد</h2><button class="chips" style="border:0;background:none;color:var(--tx);font-size:22px;cursor:pointer" onclick="drw(0)">✕</button></div>
+<label>رنگ</label><div class="chips" id="s_th"><button data-v="">خودکار</button><button data-v="light">دن</button><button data-v="dark">رات</button></div>
+<label>تحریر کا سائز</label><div class="chips" id="s_fs"><button data-v="14">چھوٹا</button><button data-v="16">درمیانہ</button><button data-v="19">بڑا</button></div>
+<label>🌐 زبان / Language / اللغة</label><div class="chips" id="s_lg"><button data-v="ur">اردو</button><button data-v="en">English</button><button data-v="ar">العربية</button></div>
+<label>🎨 تھیم کا رنگ</label><div class="chips" id="s_ac"><button data-v="" style="background:#0f8a4b"></button><button data-v="#1565c0" style="background:#1565c0"></button><button data-v="#7b1fa2" style="background:#7b1fa2"></button><button data-v="#c2185b" style="background:#c2185b"></button><button data-v="#e65100" style="background:#e65100"></button><button data-v="#00838f" style="background:#00838f"></button><button data-v="#37474f" style="background:#37474f"></button><input type="color" id="s_cp" value="#0f8a4b" style="width:44px;height:34px;padding:0"></div>
+
+<div class="item"><b>📱 QR کوڈ</b><input id="s_url" dir="ltr" style="margin-top:6px" placeholder="https://your-site.com"><div id="qr"></div><div class="note">اپنی ویب کا آخری لنک اوپر لکھیں، QR اسی کا بنے گا۔ اسکرین شاٹ لے کر پوسٹر یا واٹس ایپ پر لگائیں۔</div></div>
+<div class="item"><b>📖 استعمال کا طریقہ</b><ol>
+<li>ہوم پر اپنی ضرورت کا کارڈ چنیں۔</li>
+<li><b>سواری:</b> GPS آن کریں، کار/بائیک/رکشہ چنیں، نقشے پر منزل ٹیپ کریں، قریبی ڈرائیور چنیں، نمبر پلیٹ ملائیں، پھر بک کریں۔</li>
+<li><b>ہنرمند، وثیقہ نویس، ریٹیلر:</b> خود رجسٹر کریں یا فہرست سے تلاش کر کے کال کریں۔</li>
+<li>کوئی لنک یا نمبر آئے تو پہلے <b>لنک چیک</b> میں دیکھیں۔</li>
+<li><b>بے نظیر:</b> شناختی کارڈ سے 8171 پر اہلیت دیکھیں، رقم لیتے وقت چیکلسٹ ملائیں۔</li>
+<li><b>آرڈر:</b> دکان چنیں، چیزیں اور پتہ لکھیں، آرڈر بھیجیں۔</li></ol></div>
+<div class="item"><b>📞 ضروری نمبر</b><ul>
+<li>پولیس: <a href="tel:15" style="color:var(--pr)">15</a></li>
+<li>ریسکیو / ایمبولینس: <a href="tel:1122" style="color:var(--pr)">1122</a></li>
+<li>بے نظیر انکم سپورٹ (SMS): <b>8171</b></li>
+<li>آن لائن فراڈ کی شکایت (FIA سائبر کرائم): <a href="tel:1991" style="color:var(--pr)">1991</a></li></ul></div>
+<div class="item"><b>🔒 پرائیویسی اور احتیاط</b><ul>
+<li>آپ کا درج کردہ ڈیٹا فی الحال صرف اسی فون کے براؤزر میں رہتا ہے۔</li>
+<li>ہم کبھی OTP، پن یا بینک کی تفصیل نہیں مانگتے۔</li>
+<li>کسی کو پیشگی رقم ن دیں، خاص طور پر بے نظیر کے نام پر۔</li></ul></div>
+<button class="btn alt" onclick="shareIt()">🔗 دوستوں کو بھیجیں</button>
+<button class="btn" style="background:var(--dg)" onclick="wipe()">🗑️ میرا محفوظ ڈیٹا صاف کریں</button>
+<p class="note">ون لنک • ورژن 1.0</p></div></div>
+<footer>ڈیٹا فی الحال صرف آپ کے براؤزر میں محفوظ ہوتا ہے۔ عوامی استعمال کے لیے سرور اور ڈیٹابیس لازمی ہے۔</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const G=k=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+const P=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const T=[['ride','🚗','سواری','کار، بائیک، رکشہ • GPS اور کرایہ'],['skill','🔧','ہنرمند','مستری، الیکٹریشن، پلمبر، ڈرافٹس مین'],['bisp','🛡️','بے نظیر چیک','رقم کی اصلی تصدیق'],['scam','🔎','لنک / نمبر چیک','فراڈ سے بچاؤ'],['deed','📜','وثیقہ / اسٹامپ','دکان پر موجودگی'],['ret','🏪','بے نظیر ریٹیلر','رقم کہاں مل رہی ہے'],['ord','🛒','آرڈر / ڈیلیوری','ہوٹل اور دکان سے منگوائیں']];
+$('tiles').innerHTML=T.map(t=>`<button class="tile" data-i="${t[0]}"><b>${t[1]}</b><span>${t[2]}</span><small>${t[3]}</small></button>`).join('');
+function show(i){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===i));document.querySelectorAll('.tile').forEach(b=>b.classList.toggle('on',b.dataset.i===i));$(i).scrollIntoView({behavior:'smooth',block:'start'})}
+document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>show(b.dataset.i));
+document.querySelectorAll('section').forEach(s=>s.insertAdjacentHTML('afterbegin','<button class="chips" style="border:0;background:none;color:var(--pr);font:inherit;font-weight:700;cursor:pointer;padding:0" onclick="document.querySelectorAll(\'section,.tile\').forEach(x=>x.classList.remove(\'on\'));scrollTo({top:0,behavior:\'smooth\'})">→ واپس ہوم</button>'));
+// rides
+const RT={'کار':[100,35],'بائیک':[50,18],'رکشہ':[70,25]};let rt='کار';
+$('rtype').innerHTML=Object.keys(RT).map(k=>`<button data-k="${k}">${k}</button>`).join('');
+function fare(){const km=+$('r3').value||0,[b,p]=RT[rt];$('fare').innerHTML=`تقریباً کرایہ: <b>${b+p*km} روپے</b>`;document.querySelectorAll('#rtype button').forEach(x=>x.classList.toggle('on',x.dataset.k===rt))}
+document.querySelectorAll('#rtype button').forEach(b=>b.onclick=()=>{rt=b.dataset.k;fare()});$('r3').oninput=fare;fare();
+function rl(){$('rl').innerHTML=G('rides').slice(-3).reverse().map(r=>`<div class="item">${esc(r.t)}: ${esc(r.a)} ← ${esc(r.b)}<br><small>${esc(r.f)} روپے • ڈرائیور تلاش ہو رہا ہے</small></div>`).join('')}
+function bookRide(){if(!$('r1').value||!$('r2').value)return alert('مقام لکھیں');const a=G('rides');a.push({t:rt+pk(),a:$('r1').value,b:$('r2').value,f:$('fare').innerText.replace(/\D/g,'')});P('rides',a);rl()}rl();
+// live map (demo vehicles)
+const DM=[['احمد','کار','Suzuki Alto سفید','LEA-4821'],['بلال','بائیک','Honda 70 سرخ','LRK-3382'],['کامران','رکشہ','سازگار CNG سبز','LRX-5503'],['عمران','کار','Honda City سلور','LEB-2290'],['فیصل','بائیک','Yamaha YBR نیلی','LWB-9056'],['شاہد','رکشہ','لوڈر رکشہ پیلا','LRZ-7741'],['نعیم','کار','Toyota Corolla سیاہ','LED-7714'],['اسد','بائیک','Honda CD70 سیاہ','LHR-1145'],['زاہد','کار','Suzuki Cultus سفید','LEC-6008']],EM={'کار':'🚗','بائیک':'🏍️','رکشہ':'🛺'};
+let V=DM.map((d,i)=>({id:'d'+i,n:d[0],t:d[1],m:d[2],p:d[3],x:30+Math.random()*240,y:30+Math.random()*240,a:Math.random()*6.28})),RP={},dest=null,pick=null,me=null,wid=null;
+const ALL=()=>V.concat(G('drv').filter(o=>o.st!=='آف لائن').map(o=>{const k='r'+o.phone+o.plate;const q=RP[k]=RP[k]||{id:k,x:40+Math.random()*220,y:40+Math.random()*220,a:Math.random()*6.28};return Object.assign(q,{n:o.name,t:o.trade,m:o.model,p:o.plate,reg:1})}));
+const dk=v=>Math.hypot(v.x-150,v.y-150)*.01;
+const ll=v=>(me.lat+(150-v.y)*.01/111).toFixed(4)+', '+(me.lng+(v.x-150)*.01/(111*Math.cos(me.lat*Math.PI/180))).toFixed(4);
+const pk=()=>{const v=ALL().find(x=>x.id===pick);return v?' • '+v.n+' ('+v.p+')':''};
+function drawMap(){const A=ALL();let s='<rect width="300" height="300" fill="var(--bg)"/>';
+for(let i=0;i<=300;i+=50)s+=`<path d="M${i} 0V300M0 ${i}H300" stroke="var(--bd)" stroke-width="${i%100?2:5}"/>`;
+if(dest)s+=`<path d="M150 150L${dest[0]} ${dest[1]}" stroke="var(--ac)" stroke-width="3" stroke-dasharray="6 5"/><text x="${dest[0]}" y="${dest[1]}" font-size="22" text-anchor="middle">📍</text>`;
+s+='<circle cx="150" cy="150" r="14" fill="#2f7df6" fill-opacity=".25"/><circle cx="150" cy="150" r="6" fill="#2f7df6" stroke="#fff" stroke-width="2"/>';
+A.forEach(v=>{const on=v.t===rt,i=esc(v.id);s+=`<g data-i="${i}" opacity="${on?1:.3}" style="cursor:pointer"><text x="${v.x}" y="${v.y}" font-size="${pick===v.id?28:20}" text-anchor="middle">${EM[v.t]||'🚗'}</text>${on?`<text x="${v.x}" y="${v.y+11}" font-size="9" font-weight="700" text-anchor="middle" fill="var(--tx)" direction="ltr">${esc(v.p)}</text>`:''}</g>`});
+$('map').innerHTML=s;
+const L=A.filter(v=>v.t===rt).map(v=>({v,d:dk(v)})).sort((a,b)=>a.d-b.d).slice(0,4);
+$('near').innerHTML=L.map(o=>{const v=o.v;return `<div class="item" data-i="${esc(v.id)}" style="cursor:pointer;${pick===v.id?'border:2px solid var(--pr)':''}"><b>${EM[v.t]||''} ${esc(v.n)}</b>${v.reg?' <span class="tag">رجسٹرڈ</span>':''}<br><small>گاڑی: ${esc(v.m||v.t)} • نمبر پلیٹ <b dir="ltr">${esc(v.p)}</b><br>${o.d.toFixed(1)} کلومیٹر دور • تقریباً ${Math.max(1,Math.round(o.d*3+1))} منٹ${me?' • 📍 '+ll(v):''}${pick===v.id?' • ✅ منتخب':''}</small></div>`}).join('')||'<p class="note">اس قسم کی کوئی گاڑی قریب نہیں</p>'}
+$('map').onclick=e=>{const g=e.target.closest('[data-i]');if(g){pick=g.dataset.i;drawMap();return}
+const r=$('map').getBoundingClientRect();dest=[(e.clientX-r.left)/r.width*300,(e.clientY-r.top)/r.height*300];
+$('r3').value=Math.max(1,Math.round(Math.hypot(dest[0]-150,dest[1]-150)*.13)/10);if(!$('r2').value)$('r2').value='نقشے پر منتخب مقام';fare()};
+$('near').onclick=e=>{const g=e.target.closest('[data-i]');if(g){pick=g.dataset.i;drawMap()}};
+const _f=fare;fare=function(){_f();drawMap()};
+setInterval(()=>{ALL().forEach(v=>{v.a+=(Math.random()-.5)*.8;v.x=Math.min(285,Math.max(15,v.x+Math.cos(v.a)*3));v.y=Math.min(285,Math.max(15,v.y+Math.sin(v.a)*3))});drawMap()},1500);drawMap();
+function gpsGo(){const g=$('gps');if(!navigator.geolocation){g.textContent='⚠️ اس براؤزر میں GPS نہیں ہے۔ ویب کو Chrome یا Safari میں کھولیں۔';return}
+if(wid!==null)navigator.geolocation.clearWatch(wid);g.textContent='لوکیشن تلاش ہو رہی ہے…';
+wid=navigator.geolocation.watchPosition(p=>{me={lat:p.coords.latitude,lng:p.coords.longitude};const c=me.lat.toFixed(5)+', '+me.lng.toFixed(5);
+g.innerHTML='📡 لائیو لوکیشن آن: <span dir="ltr">'+c+'</span> (±'+Math.round(p.coords.accuracy)+' میٹر) • <a href="https://www.google.com/maps?q='+me.lat+','+me.lng+'" target="_blank" rel="noopener" style="color:var(--pr)">Google Maps میں دیکھیں</a>';
+if(!$('r1').value)$('r1').value='میری موجودہ لوکیشن';drawMap()},
+er=>{g.textContent=er.code==1?'⚠️ لوکیشن کی اجازت نہیں ملی۔ فون/براؤزر سیٹنگ میں اجازت دیں۔ اگر ویب ایپ کے اندر کھلی ہے تو اسے Chrome یا Safari میں کھول کر دوبارہ دبائیں۔':er.code==2?'⚠️ لوکیشن دستیاب نہیں، فون کا GPS آن کریں۔':'⚠️ لوکیشن میں دیر ہو گئی، دوبارہ دبائیں۔'},{enableHighAccuracy:true,timeout:15000,maximumAge:5000})}
+// directories
+const D={skill:{k:'skill',f:[['name','نام'],['trade','کام',['کار مستری','الیکٹریشن','پلمبر','ڈرافٹس مین','الیکٹریکل','موٹر سائیکل مستری','دیگر']],['city','شہر / علاقہ'],['phone','موبائل نمبر','tel'],['rate','روزانہ/وزٹ ریٹ (اختیاری)']]},
+deed:{k:'deed',f:[['name','نام'],['trade','کام',['وثیقہ نویس','اسٹامپ وینڈر','دونوں']],['city','دکان کا پتہ / علاقہ'],['phone','موبائل نمبر','tel'],['st','حالت',['دکان پر موجود ہوں','فی الحال دستیاب نہیں']]]},
+ret:{k:'ret',f:[['name','ریٹیلر کا نام'],['trade','قسم',['ریٹیلر','نمائندہ','بینک ایجنٹ']],['city','رقم دینے کی جگہ کا پتہ'],['phone','موبائل نمبر','tel'],['st','حالت',['رقم تقسیم ہو رہی ہے','آج بند ہے']]]}};
+D.drv={k:'drv',f:[['name','ڈرائیور کا نام'],['trade','سواری',['کار','بائیک','رکشہ']],['model','گاڑی کا ماڈل اور رنگ'],['plate','نمبر پلیٹ (مثلاً LEA-1234)'],['phone','موبائل نمبر','tel'],['st','حالت',['آن لائن','آف لائن']]]};
+Object.keys(D).forEach(id=>{const c=D[id];
+$('f_'+id).innerHTML=c.f.map(([n,l,o])=>`<label>${l}</label>`+(Array.isArray(o)?`<select id="${id}_${n}">${o.map(x=>`<option value="${x}">${x}</option>`).join('')}</select>`:`<input id="${id}_${n}" ${n==='city'?'list="dl" ':''}${o?`type="${o}"`:''}>`)).join('')+`<button class="btn" onclick="reg('${id}')">رجسٹر کریں</button>`;draw(id)});
+function reg(id){const o={};D[id].f.forEach(([n])=>o[n]=$(id+'_'+n).value.trim());if(!o.name||!o.phone||(id==='drv'&&!o.plate))return alert('نام، فون نمبر'+(id==='drv'?' اور نمبر پلیٹ':'')+' لازمی ہیں');const a=G(id);a.push(o);P(id,a);D[id].f.forEach(([n])=>{if($(id+'_'+n).tagName=='INPUT')$(id+'_'+n).value=''});draw(id)}
+function draw(id){$('l_'+id).innerHTML=G(id).slice().reverse().map(o=>`<div class="item"><b>${esc(o.name)}</b> <span class="tag ${o.st&&/نہیں|بند|آف/.test(o.st)?'off':''}">${esc(o.st||o.trade)}</span><br><small>${esc(o.trade)} • ${esc(o.city||o.model||'')}${o.plate?' • 🔖 نمبر پلیٹ '+esc(o.plate):''}${o.rate?' • '+esc(o.rate):''}</small><br><a href="tel:${esc(o.phone)}" style="color:var(--pr)">📞 ${esc(o.phone)}</a></div>`).join('')||'<p class="note">ابھی کوئی رجسٹرڈ نہیں۔</p>'}
+function cnic(m){const d=$('cn').value.replace(/\D/g,''),r=$('cr');
+if(d.length!==13){r.innerHTML='<div class="res bad">شناختی کارڈ نمبر درست 13 ہندسوں میں لکھیں</div>';return}
+if(m===1){r.innerHTML=`<div class="res safe">میسج کے باکس میں یہ نمبر <b dir="ltr">${d}</b> کھل جائے گا۔ اسے <b>8171</b> پر بھیجیں، جواب میں BISP خود اہلیت بتائے گا۔ اگر میسج نہ کھلے تو یہ نمبر خود 8171 پر SMS کریں۔</div>`;location.href='sms:8171?body='+d}
+else{r.innerHTML=`<div class="res safe">سرکاری پورٹل کھل رہا ہے۔ وہاں اپنا نمبر <b dir="ltr">${d}</b> درج کریں۔ صرف یہ پتہ معتبر ہے: <b dir="ltr">8171.bisp.gov.pk</b></div>`;window.open('https://8171.bisp.gov.pk','_blank','noopener')}}
+// checklist
+document.querySelectorAll('.ck').forEach(c=>c.onchange=()=>{const n=[...document.querySelectorAll('.ck')].filter(x=>x.checked).length,r=$('ckr');r.className='res '+(n==4?'safe':n>=2?'warn':'bad');r.innerHTML=n==4?'✅ سب درست لگتا ہے':'⚠️ '+(4-n)+' چیز(یں) باقی۔ شک ہو تو 8171 سے تصدیق کریں'});
+// settings
+let ST={};try{ST=JSON.parse(localStorage.getItem('st'))||{}}catch(e){}
+const sv=()=>{try{localStorage.setItem('st',JSON.stringify(ST))}catch(e){}};
+function drw(o){$('drw').classList.toggle('on',!!o)}
+function ap(){const r=document.documentElement;if(ST.th)r.setAttribute('data-theme',ST.th);else r.removeAttribute('data-theme');document.body.style.fontSize=(ST.fs||16)+'px';
+document.querySelectorAll('#s_th button').forEach(b=>b.classList.toggle('on',b.dataset.v===(ST.th||'')));document.querySelectorAll('#s_fs button').forEach(b=>b.classList.toggle('on',b.dataset.v===String(ST.fs||16)))}
+document.querySelectorAll('#s_th button').forEach(b=>b.onclick=()=>{ST.th=b.dataset.v;sv();ap()});
+document.querySelectorAll('#s_fs button').forEach(b=>b.onclick=()=>{ST.fs=+b.dataset.v;sv();ap()});ap();
+function wipe(){if(!confirm('آپ کا تمام محفوظ ڈیٹا (رجسٹریشن، بکنگ، آرڈر) مٹ جائے گا۔ ٹھیک ہے؟'))return;try{localStorage.clear()}catch(e){}location.reload()}
+function shareIt(){const d={title:'ون لنک ONE LINK',text:'سواری، ہنرمند، بے نظیر چیک، لنک چیک اور آرڈر — سب ایک جگہ',url:location.href};
+if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(d.url).then(()=>alert('لنک کاپی ہو گیا')).catch(()=>alert(d.url));else alert(d.url)}
+// i18n, accent, places, QR
+const TR={};[
+['سواری، ہنرمند، بے نظیر کی تصدیق، فراڈ سے بچاؤ اور گھر بیٹھے آرڈر — سب ایک جگہ','Rides, skilled workers, BISP check, fraud protection and home orders — all in one place','التنقل، الحرفيون، فحص بينظير، الحماية من الاحتيال والطلبات المنزلية — كل شيء في مكان واحد'],
+['ون لنک','One Link','ون لينك'],
+['سواری','Ride','رحلة'],
+['ہنرمند','Skilled Workers','حرفيون'],
+['بے نظیر چیک','BISP Check','فحص بينظير'],
+['لنک / نمبر چیک','Link / Number Check','فحص الرابط / الرقم'],
+['وثیقہ / اسٹامپ','Deed / Stamp','وثائق / طوابع'],
+['بے نظیر ریٹیلر','BISP Retailer','وكيل بينظير'],
+['آرڈر / ڈیلیوری','Order / Delivery','طلب / توصيل'],
+['کار، بائیک، رکشہ • GPS اور کرایہ','Car, bike, rickshaw • GPS & fare','سيارة، دراجة، ركشة • GPS والأجرة'],
+['مستری، الیکٹریشن، پلمبر، ڈرافٹس مین','Mechanic, electrician, plumber, draftsman','ميكانيكي، كهربائي، سباك، رسام'],
+['رقم کی اصلی تصدیق','Verify your payment','تحقق من دفعتك'],
+['فراڈ سے بچاؤ','Fraud protection','الحماية من الاحتيال'],
+['دکان پر موجودگی','Shop availability','التواجد في المحل'],
+['رقم کہاں مل رہی ہے','Where payment is given','أين تُصرف الدفعة'],
+['ہوٹل اور دکان سے منگوائیں','Order from hotels & shops','اطلب من المطاعم والمحلات'],
+['پہلی بار آئے ہیں؟','First time here?','هل هذه أول زيارة؟'],
+['ٹیپ کر کے استعمال کا طریقہ دیکھیں۔','Tap to see how to use.','اضغط لمعرفة طريقة الاستخدام.'],
+['سواری بک کریں','Book a Ride','احجز رحلة'],
+['بے نظیر رقم — اصلی چیکنگ','BISP Payment — Genuine Check','دفعة بينظير — فحص حقيقي'],
+['ہنرمند کارڈ','Skilled Worker Card','بطاقة الحرفي'],
+['وثیقہ نویس اور اسٹامپ وینڈر','Deed Writers & Stamp Vendors','كتّاب الوثائق وبائعو الطوابع'],
+['بے نظیر ریٹیلر / نمائندہ','BISP Retailer / Representative','وكيل / ممثل بينظير'],
+['ہوٹل / دکان سے آرڈر','Order from Hotel / Shop','اطلب من مطعم / محل'],
+['واپس ہوم','Back to Home','العودة للرئيسية'],
+['بک کریں','Book','احجز'],
+['رجسٹر کریں','Register','سجّل'],
+['چیک کریں','Check','افحص'],
+['آرڈر بھیجیں','Send Order','أرسل الطلب'],
+['میری لائیو لوکیشن (GPS)','My live location (GPS)','موقعي المباشر (GPS)'],
+['SMS بذریعہ 8171','SMS via 8171','رسالة عبر 8171'],
+['سرکاری پورٹل','Official portal','البوابة الرسمية'],
+['کہاں سے','From','من'],
+['کہاں تک','To','إلى'],
+['تقریباً فاصلہ (کلومیٹر)','Approx. distance (km)','المسافة التقريبية (كم)'],
+['آپ کا فون نمبر','Your phone number','رقم هاتفك'],
+['لنک یا نمبر لکھیں','Enter a link or number','أدخل رابطاً أو رقماً'],
+['کہاں سے منگوانا ہے','Order from where','من أين تريد الطلب'],
+['کیا چاہیے؟','What do you need?','ماذا تريد؟'],
+['پتہ','Address','العنوان'],
+['فون نمبر','Phone number','رقم الهاتف'],
+['شناختی کارڈ نمبر (13 ہندسے)','CNIC number (13 digits)','رقم الهوية (13 رقماً)'],
+['شناختی کارڈ سے اہلیت دیکھیں','Check eligibility with CNIC','تحقق من الأهلية بالهوية'],
+['نام','Name','الاسم'],['کام','Work','العمل'],['شہر / علاقہ','City / Area','المدينة / المنطقة'],['موبائل نمبر','Mobile number','رقم الجوال'],
+['روزانہ/وزٹ ریٹ (اختیاری)','Daily/visit rate (optional)','الأجرة اليومية (اختياري)'],['حالت','Status','الحالة'],
+['دکان کا پتہ / علاقہ','Shop address / area','عنوان المحل / المنطقة'],['ریٹیلر کا نام','Retailer name','اسم الوكيل'],['قسم','Type','النوع'],
+['رقم دینے کی جگہ کا پتہ','Payment location address','عنوان مكان الصرف'],['ڈرائیور کا نام','Driver name','اسم السائق'],
+['گاڑی کا ماڈل اور رنگ','Vehicle model & color','طراز المركبة ولونها'],['نمبر پلیٹ (مثلاً LEA-1234)','Number plate (e.g. LEA-1234)','لوحة الأرقام (مثال LEA-1234)'],
+['ڈرائیور رجسٹریشن (گاڑی نمبر اور نمبر پلیٹ لازمی)','Driver registration (vehicle & plate required)','تسجيل السائق (رقم المركبة واللوحة إلزامي)'],
+['کار','Car','سيارة'],['بائیک','Bike','دراجة'],['رکشہ','Rickshaw','ركشة'],['کار مستری','Car mechanic','ميكانيكي سيارات'],['الیکٹریشن','Electrician','كهربائي'],['پلمبر','Plumber','سباك'],
+['ڈرافٹس مین','Draftsman','رسام'],['الیکٹریکل','Electrical','كهربائيات'],['موٹر سائیکل مستری','Motorbike mechanic','ميكانيكي دراجات'],['دیگر','Other','أخرى'],
+['وثیقہ نویس','Deed writer','كاتب وثائق'],['اسٹامپ وینڈر','Stamp vendor','بائع طوابع'],['دونوں','Both','كلاهما'],['دکان پر موجود ہوں','I am at the shop','أنا في المحل'],
+['فی الحال دستیاب نہیں','Currently unavailable','غير متاح حالياً'],['ریٹیلر','Retailer','وكيل'],['نمائندہ','Representative','ممثل'],['بینک ایجنٹ','Bank agent','وكيل بنك'],
+['رقم تقسیم ہو رہی ہے','Payments being distributed','الصرف جارٍ'],['آج بند ہے','Closed today','مغلق اليوم'],['آن لائن','Online','متصل'],['آف لائن','Offline','غير متصل'],
+['ہوٹل / کھانا','Hotel / Food','مطعم / طعام'],['کریانہ','Grocery','بقالة'],['دوا خانہ','Pharmacy','صيدلية'],['سبزی فروٹ','Vegetables & fruit','خضار وفواكه'],
+['سیٹنگ اور مدد','Settings & Help','الإعدادات والمساعدة'],['رنگ','Mode','الوضع'],['تحریر کا سائز','Text size','حجم الخط'],['خودکار','Auto','تلقائي'],['دن','Light','نهاري'],['رات','Dark','ليلي'],
+['چھوٹا','Small','صغير'],['درمیانہ','Medium','متوسط'],['بڑا','Large','كبير'],['تھیم کا رنگ','Theme color','لون التطبيق'],['میرا ملک اور ضلع / شہر','My country & district / city','بلدي ومنطقتي'],
+['QR کوڈ','QR Code','رمز QR'],['— ضلع / شہر چنیں —','— Select district / city —','— اختر المنطقة —'],
+['استعمال کا طریقہ','How to use','طريقة الاستخدام'],['ضروری نمبر','Important numbers','أرقام مهمة'],['پرائیویسی اور احتیاط','Privacy & caution','الخصوصية والحذر'],
+['دوستوں کو بھیجیں','Share with friends','شارك مع الأصدقاء'],['میرا محفوظ ڈیٹا صاف کریں','Clear my saved data','امسح بياناتي المحفوظة']
+].forEach(([a,b,c])=>TR[a]=[b,c]);
+const OR=new WeakMap();
+function tx(l){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest('script,style'))continue;if(!OR.has(n))OR.set(n,n.nodeValue);
+const o=OR.get(n),c=o.trim().replace(/^[^\p{L}\p{N}]+/u,''),t=TR[c];n.nodeValue=(t&&l!=='ur')?o.replace(c,()=>t[l==='en'?0:1]):o}}
+function acc(h){const r=document.documentElement.style;if(!h){r.removeProperty('--pr');r.removeProperty('--pr2');return}
+const n=parseInt(h.slice(1),16),f=c=>Math.round(c*.78).toString(16).padStart(2,'0');r.setProperty('--pr',h);r.setProperty('--pr2','#'+f(n>>16)+f((n>>8)&255)+f(n&255))}
+const mk=(s,k)=>document.querySelectorAll(s+' button').forEach(b=>b.classList.toggle('on',b.dataset.v===(ST[k]||(k==='lg'?'ur':''))));
+const _ap=ap;ap=function(){_ap();acc(ST.ac);const l=ST.lg||'ur',r=document.documentElement;r.lang=l;r.dir=l==='en'?'ltr':'rtl';tx(l);mk('#s_ac','ac');mk('#s_lg','lg')};
+document.querySelectorAll('#s_lg button').forEach(b=>b.onclick=()=>{ST.lg=b.dataset.v;sv();ap()});
+document.querySelectorAll('#s_ac button').forEach(b=>b.onclick=()=>{ST.ac=b.dataset.v;sv();ap()});
+$('s_cp').oninput=e=>{ST.ac=e.target.value;sv();ap()};
+const PK={'Punjab':'Attock,Bahawalnagar,Bahawalpur,Bhakkar,Chakwal,Chiniot,Dera Ghazi Khan,Faisalabad,Gujranwala,Gujrat,Hafizabad,Jhang,Jhelum,Kasur,Khanewal,Khushab,Kot Addu,Lahore,Layyah,Lodhran,Mandi Bahauddin,Mianwali,Multan,Murree,Muzaffargarh,Nankana Sahib,Narowal,Okara,Pakpattan,Rahim Yar Khan,Rajanpur,Rawalpindi,Sahiwal,Sargodha,Sheikhupura,Sialkot,Taunsa,Toba Tek Singh,Vehari,Wazirabad',
+'Sindh':'Badin,Dadu,Ghotki,Hyderabad,Jacobabad,Jamshoro,Kashmore,Keamari,Karachi Central,Karachi East,Karachi South,Karachi West,Khairpur,Korangi,Larkana,Malir,Matiari,Mirpur Khas,Naushahro Feroze,Qambar Shahdadkot,Sanghar,Shaheed Benazirabad,Shikarpur,Sujawal,Sukkur,Tando Allahyar,Tando Muhammad Khan,Tharparkar,Thatta,Umerkot',
+'Khyber Pakhtunkhwa':'Abbottabad,Bajaur,Bannu,Battagram,Buner,Charsadda,Chitral Lower,Chitral Upper,Dera Ismail Khan,Hangu,Haripur,Karak,Khyber,Kohat,Kolai Palas,Kurram,Lakki Marwat,Lower Dir,Lower Kohistan,Malakand,Mansehra,Mardan,Mohmand,North Waziristan,Nowshera,Orakzai,Peshawar,Shangla,South Waziristan Lower,South Waziristan Upper,Swabi,Swat,Tank,Torghar,Upper Dir,Upper Kohistan',
+'Balochistan':'Awaran,Barkhan,Chagai,Chaman,Dera Bugti,Duki,Gwadar,Harnai,Hub,Jaffarabad,Jhal Magsi,Kachhi,Kalat,Kech,Kharan,Khuzdar,Killa Abdullah,Killa Saifullah,Kohlu,Lasbela,Lehri,Loralai,Mastung,Musakhel,Nasirabad,Nushki,Panjgur,Pishin,Quetta,Sherani,Sibi,Sohbatpur,Surab,Usta Muhammad,Washuk,Zhob,Ziarat',
+'Gilgit-Baltistan':'Astore,Diamer,Ghanche,Ghizer,Gilgit,Hunza,Kharmang,Nagar,Roundu,Shigar,Skardu',
+'Azad Kashmir':'Bagh,Bhimber,Hattian Bala,Haveli,Kotli,Mirpur,Muzaffarabad,Neelum,Poonch,Sudhnoti','Islamabad Capital Territory':'Islamabad'};
+const CT={'Afghanistan':'Kabul,Kandahar,Herat,Mazar-i-Sharif,Jalalabad','Bangladesh':'Dhaka,Chattogram,Khulna,Sylhet,Rajshahi','India':'Delhi,Mumbai,Kolkata,Chennai,Bengaluru,Hyderabad','Iran':'Tehran,Mashhad,Isfahan,Shiraz,Tabriz','China':'Beijing,Shanghai,Guangzhou,Shenzhen,Urumqi',
+'Saudi Arabia':'Riyadh,Jeddah,Makkah,Madinah,Dammam','UAE':'Dubai,Abu Dhabi,Sharjah,Ajman,Al Ain','Qatar':'Doha,Al Wakrah,Al Khor','Kuwait':'Kuwait City,Hawalli,Al Ahmadi','Oman':'Muscat,Salalah,Sohar','Bahrain':'Manama,Muharraq','Turkey':'Istanbul,Ankara,Izmir,Bursa','Egypt':'Cairo,Alexandria,Giza',
+'UK':'London,Manchester,Birmingham,Glasgow,Bradford','USA':'New York,Los Angeles,Chicago,Houston,Washington DC','Canada':'Toronto,Vancouver,Montreal,Calgary','Australia':'Sydney,Melbourne,Brisbane,Perth','Germany':'Berlin,Munich,Hamburg,Frankfurt','France':'Paris,Marseille,Lyon','Malaysia':'Kuala Lumpur,Penang,Johor Bahru'};
+const op=d=>d.split(',').map(x=>`<option>${x}</option>`).join('');
+function sg(inp,box,list,pk){inp.addEventListener('input',()=>{const q=inp.value.trim().toLowerCase();if(!q){box.style.display='none';return}
+const m=list().filter(x=>x[0].toLowerCase().includes(q)).slice(0,20);box._m=m;box.innerHTML=m.map((x,i)=>`<div data-i="${i}">${x[0]}${x[1]?' <small style="color:var(--mu)">'+x[1]+'</small>':''}</div>`).join('');box.style.display=m.length?'block':'none'});
+box.addEventListener('pointerdown',e=>{e.preventDefault();const d=e.target.closest('[data-i]');if(d){const x=box._m[+d.dataset.i];inp.value=x[0];box.style.display='none';pk(x[0])}});
+inp.addEventListener('blur',()=>setTimeout(()=>box.style.display='none',150))}
+const PL=()=>{const c=$('s_co').value;if(c==='Pakistan'){const r=[];for(const p in PK)PK[p].split(',').forEach(d=>r.push([d,p]));return r}return CT[c]?CT[c].split(',').map(d=>[d]):[]};
+function loc(){}
+function fillc(){['skill','deed','ret'].forEach(i=>{const e=$(i+'_city');if(e&&!e.value)e.value=ST.pl||''})}
+
+$('s_co').value=ST.co||'Pakistan';$('s_pl').value=ST.pl||'';
+function setCo(v){v=v.trim()||'Pakistan';if(v===(ST.co||'Pakistan'))return;ST.co=v;ST.pl='';$('s_pl').value='';sv();loc()}
+function setPl(v){ST.pl=v.trim();sv();loc();fillc();ap()}
+sg($('s_co'),$('g_co'),()=>['Pakistan',...Object.keys(CT)].map(c=>[c]),setCo);sg($('s_pl'),$('g_pl'),PL,setPl);
+$('s_co').onchange=()=>setCo($('s_co').value);$('s_pl').onchange=()=>setPl($('s_pl').value);
+document.body.insertAdjacentHTML('beforeend','<datalist id="dl">'+[...new Set((Object.values(PK).join(',')+','+Object.values(CT).join(',')).split(','))].map(x=>`<option value="${x}">`).join('')+'</datalist>');
+function qr(){const u=$('s_url').value.trim()||location.href;$('qr').innerHTML='';try{new QRCode($('qr'),{text:u,width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').textContent=u}}
+$('s_url').value=ST.url||location.href;$('s_url').oninput=()=>{ST.url=$('s_url').value;sv();qr()};
+loc();fillc();qr();ap();
+// scanner
+const OK=['bisp.gov.pk','nadra.gov.pk','careem.com','jazzcash.com.pk','easypaisa.com.pk','gov.pk'],SH=['bit.ly','tinyurl.com','t.co','cutt.ly','is.gd','rb.gy','shorturl.at','goo.gl'],KW=['bisp','benazir','8171','prize','winner','bonus','claim','verify','login','grant','ehsaas','offer','lucky','inam'];
+function scan(){const v=$('sc').value.trim(),r=$('sr');if(!v)return;
+if(/^[+\d\s-]{7,16}$/.test(v)){r.innerHTML=`<div class="res warn"><b>نمبر کا مشورہ</b><ul><li>بے نظیر کا سرکاری میسج نمبر صرف 8171 ہے۔</li><li>کسی عام نمبر سے «رقم نکلی ہے» کی کال فراڈ ہو سکتی ہے۔</li><li>پن، OTP یا شناختی کارڈ کسی کو نہ بتائیں۔</li><li>بینک ہو تو خود سرکاری ہیلپ لائن پر کال کر کے تصدیق کریں۔</li></ul></div>`;return}
+let u;try{u=new URL(/^https?:\/\//i.test(v)?v:'http://'+v)}catch(e){r.innerHTML='<div class="res warn">درست لنک یا نمبر لکھیں</div>';return}
+const h=u.hostname.toLowerCase(),why=[];let s=0;
+const off=OK.some(d=>h===d||h.endsWith('.'+d));
+if(!off){if(u.protocol!=='https:'){s+=2;why.push('لنک محفوظ (https) نہیں')}
+if(SH.includes(h)){s+=2;why.push('چھوٹا کیا گیا لنک، اصل منزل چھپی ہے')}
+if(/^\d+\.\d+\.\d+\.\d+$/.test(h)){s+=3;why.push('ویب سائٹ کی جگہ آئی پی ایڈریس ہے')}
+if(h.includes('xn--')){s+=3;why.push('ملتے جلتے حروف والا مشکوک نام')}
+if((h.match(/-/g)||[]).length>=3){s+=1;why.push('نام میں بہت زیادہ ڈیش')}
+if(/\.(xyz|top|click|live|icu|site|online|buzz|tk)$/.test(h)){s+=1;why.push('مشکوک ڈومین قسم')}
+if(v.includes('@')){s+=2;why.push('لنک میں @ کا نشان')}
+const k=KW.filter(w=>(h+u.pathname).toLowerCase().includes(w));if(k.length){s+=2;why.push('سرکاری/انعامی الفاظ ہیں مگر سرکاری ڈومین نہیں: '+k.join('، '))}}
+const c=off?'safe':s>=4?'bad':s>=2?'warn':'safe';
+const t=off?'✅ سرکاری/معروف ڈومین لگتا ہے':c=='bad'?'🚫 خطرناک، نہ کھولیں':c=='warn'?'⚠️ مشکوک، احتیاط کریں':'🟢 کوئی واضح خطرہ نہیں ملا، پھر بھی احتیاط کریں';
+r.innerHTML=`<div class="res ${c}"><b>${t}</b><div dir="ltr" style="text-align:left;font-size:13px">${esc(h)}</div>${why.length?'<ul>'+why.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':''}</div>`}
+// orders
+function ol(){$('ol').innerHTML=G('orders').slice(-3).reverse().map(o=>`<div class="item"><b>${esc(o.a)}</b>: ${esc(o.b)}<br><small>${esc(o.c)}</small></div>`).join('')}
+function order(){if(!$('o2').value||!$('o3').value)return alert('آرڈر اور پتہ لکھیں');const a=G('orders');a.push({a:$('o1').value,b:$('o2').value,c:$('o3').value+' • '+$('o4').value+' • ڈیلیوری چارجز 150 روپے • رائیڈر تلاش ہو رہا ہے'});P('orders',a);$('o2').value='';ol()}ol();
+</script>
+</body>
+</html>
