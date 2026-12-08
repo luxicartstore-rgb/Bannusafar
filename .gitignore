@@ -1,0 +1,10 @@
+# Editor / OS clutter
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Environment secrets & local logs
+.env
+.env.*
+*.log
