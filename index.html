@@ -134,23 +134,23 @@
             انٹرسٹی و مقامی ٹرانسپورٹ کی سیٹ بکنگ، رینٹ اے کار مینیجمنٹ، لائیو جی پی ایس نیویگیشن اور بنوں کے مشہور سیاحتی مقامات ایک ہی ڈیش بورڈ پر۔
           </p>
         </div>
-        <div class="grid grid-cols-2 gap-3 sm:w-auto shrink-0">
-          <div class="rounded-2xl bg-navy-950/75 border border-white/10 p-3.5 text-center">
-            <div class="text-xs text-slate-400" data-i18n="statTransportLabel">ٹرانسپورٹ سروسز</div>
-            <div class="text-lg font-extrabold text-emerald-400 font-sans-num mt-0.5" id="statServicesCount">8</div>
-          </div>
-          <div class="rounded-2xl bg-navy-950/75 border border-white/10 p-3.5 text-center">
-            <div class="text-xs text-slate-400" data-i18n="statBookingsLabel">فعال بکنگز</div>
-            <div class="text-lg font-extrabold text-gold-400 font-sans-num mt-0.5" id="statActiveBookings">0</div>
-          </div>
-          <div class="rounded-2xl bg-navy-950/75 border border-white/10 p-3.5 text-center">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full lg:w-auto shrink-0">
+          <button type="button" onclick="openModal('transportModal')" class="rounded-2xl bg-navy-950/85 hover:border-emerald-400/50 border border-white/10 p-3.5 text-center transition cursor-pointer">
+            <div class="text-xs text-slate-400" data-i18n="statRemainingSeatsLabel">باقی سیٹیں (لائیو)</div>
+            <div class="text-xl font-extrabold text-emerald-400 font-sans-num mt-0.5" id="statRemainingSeats">0</div>
+          </button>
+          <button type="button" onclick="openModal('transportModal'); switchTransportTab('queue');" class="rounded-2xl bg-navy-950/85 hover:border-gold-400/50 border border-white/10 p-3.5 text-center transition cursor-pointer">
+            <div class="text-xs text-slate-400" data-i18n="statBookingsLabel">فعال سیٹ بکنگز</div>
+            <div class="text-xl font-extrabold text-gold-400 font-sans-num mt-0.5" id="statActiveBookings">0</div>
+          </button>
+          <button type="button" onclick="openModal('rentCarModal'); switchRentTab('log');" class="rounded-2xl bg-navy-950/85 hover:border-emerald-400/50 border border-white/10 p-3.5 text-center transition cursor-pointer">
             <div class="text-xs text-slate-400" data-i18n="statRentalsLabel">رینٹل لاگز</div>
-            <div class="text-lg font-extrabold text-emerald-400 font-sans-num mt-0.5" id="statActiveRentals">0</div>
-          </div>
-          <div class="rounded-2xl bg-navy-950/75 border border-white/10 p-3.5 text-center">
-            <div class="text-xs text-slate-400" data-i18n="statEmergencyLabel">ہنگامی مدد</div>
-            <div class="text-sm font-bold text-rose-400 font-sans-num mt-1">1122 / 15</div>
-          </div>
+            <div class="text-xl font-extrabold text-emerald-400 font-sans-num mt-0.5" id="statActiveRentals">0</div>
+          </button>
+          <button type="button" onclick="openHotelBookingModal()" class="rounded-2xl bg-navy-950/85 hover:border-gold-400/50 border border-white/10 p-3.5 text-center transition cursor-pointer">
+            <div class="text-xs text-slate-400" data-i18n="statHotelBookingsLabel">ہوٹل روم بکنگز</div>
+            <div class="text-xl font-extrabold text-gold-300 font-sans-num mt-0.5" id="statHotelBookings">0</div>
+          </button>
         </div>
       </div>
     </section>
@@ -330,16 +330,28 @@
       </div>
     </section>
 
-    <!-- Live Card 4 Preview Section: Tourism, Food & Hotels -->
+    <!-- Live Card 4 Preview Section: Tourism, Food & Hotels (with 1-Day Room Rates) -->
     <section id="tourismPreviewSection" class="glass-card rounded-3xl p-5 sm:p-7 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
           <span class="text-xs font-bold text-emerald-400 uppercase tracking-wider" data-i18n="tourEyebrow">کارڈ 4 • سیاحت اور مقامی گائیڈ</span>
           <h3 class="text-xl sm:text-2xl font-extrabold text-white mt-0.5" data-i18n="tourHeading">مشہور مقامات، روایتی کھانے اور ہوٹلز</h3>
         </div>
-        <button type="button" onclick="openModal('tourismModal')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-emerald-500/35 text-emerald-300 text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="viewFullGuideBtn">مکمل گائیڈ کھولیں</button>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="openHotelBookingModal()" class="px-4 py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs sm:text-sm font-extrabold cursor-pointer" data-i18n="bookHotelRoomBtn">🛏️ ہوٹل کمرہ بک کریں</button>
+          <button type="button" onclick="openModal('tourismModal')" class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-emerald-500/35 text-emerald-300 text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="viewFullGuideBtn">مکمل گائیڈ کھولیں</button>
+        </div>
       </div>
       <div id="tourismGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Hotels & 1-Day Room Rates Grid -->
+      <div class="pt-4 border-t border-white/10 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="text-lg font-extrabold text-gold-300" data-i18n="hotelsRatesHeading">بنوں ہوٹلز — ایک دن کا کمرہ کرایہ اور فوری بکنگ</h4>
+          <span class="text-xs text-slate-400" data-i18n="hotelsRatesSub">سنگل، ڈبل اور فیملی کمرے کا یومیہ ریٹ</span>
+        </div>
+        <div id="hotelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
     </section>
 
   </main>
@@ -384,8 +396,8 @@
         <form id="seatBookingForm" onsubmit="submitSeatBooking(event)" class="lg:col-span-7 space-y-4 rounded-2xl bg-navy-950/70 border border-white/10 p-4 sm:p-5">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblTransportType">ٹرانسپورٹ سروس</label>
-              <select id="bookVehicleType" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white"></select>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblSelectTrip">ٹرپ / گاڑی منتخب کریں (لائیو سیٹ میپ)</label>
+              <select id="bookTripSelect" onchange="onTripSelectChange()" class="w-full rounded-xl bg-navy-900 border border-gold-400/35 px-3 py-2.5 text-sm text-white"></select>
             </div>
             <div>
               <label class="block text-xs text-slate-300 mb-1" data-i18n="lblBookingMode">بکنگ کی نوعیت</label>
@@ -395,15 +407,37 @@
               </select>
             </div>
           </div>
+
+          <!-- Visual Seat Map & Remaining Seats Panel -->
+          <div class="rounded-2xl bg-navy-900/90 border border-emerald-500/30 p-3.5 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <div class="text-xs font-bold text-white" data-i18n="seatMapTitle">لائیو سیٹ اسٹیٹس اور باقی سیٹیں</div>
+              <div class="flex items-center gap-2 text-xs font-sans-num">
+                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-bold" id="remainingSeatsBadge">Remaining: 0</span>
+                <span class="px-2 py-0.5 rounded-full bg-gold-400/20 text-gold-300 border border-gold-400/35 font-bold" id="selectedSeatsBadge">Selected: 0</span>
+              </div>
+            </div>
+            <div id="visualSeatMap" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5"></div>
+            <div class="flex items-center gap-4 text-[11px] text-slate-400 flex-wrap">
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500/25 border border-emerald-400 inline-block"></span> <span data-i18n="legendAvail">خالی (دستیاب)</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-gold-400 inline-block"></span> <span data-i18n="legendSelected">منتخب</span></span>
+              <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-rose-500/30 border border-rose-500/50 inline-block"></span> <span data-i18n="legendBooked">بک شدہ</span></span>
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblTransportType">ٹرانسپورٹ سروس</label>
+              <select id="bookVehicleType" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white"></select>
+            </div>
             <div>
               <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRoute">روٹ (کہاں سے کہاں تک)</label>
               <input id="bookRoute" type="text" required placeholder="Bannu to Peshawar / بنوں تا پشاور" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
             </div>
-            <div>
-              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblPickupLocation">پک اپ مقام (گھر یا اڈا)</label>
-              <input id="bookPickup" type="text" required placeholder="Miranshah Road / Bannu New Adda" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
-            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblPickupLocation">پک اپ مقام (گھر یا اڈا)</label>
+            <input id="bookPickup" type="text" required placeholder="Miranshah Road / Bannu New Adda" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
@@ -632,6 +666,81 @@
     </div>
   </div>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: HOTEL ROOM BOOKING & DAILY RATES                             -->
+  <!-- ===================================================================== -->
+  <div id="hotelBookingModal" class="hidden fixed inset-0 z-50 modal-backdrop p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-4xl mx-auto glass-card rounded-3xl p-5 sm:p-7 space-y-6 my-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold text-gold-400" data-i18n="hotelModalTag">ہوٹل رہائش • ایک دن کا کرایہ و بکنگ</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="hotelModalTitle">ہوٹل کمرہ بکنگ سسٹم</h3>
+        </div>
+        <button type="button" onclick="closeModal('hotelBookingModal')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-white/10 text-slate-300 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <form id="hotelBookingForm" onsubmit="submitHotelBooking(event)" class="rounded-2xl bg-navy-950/75 border border-white/10 p-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblSelectHotel">ہوٹل منتخب کریں</label>
+            <select id="hotelSelect" onchange="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRoomType">کمرے کی قسم</label>
+            <select id="hotelRoomType" onchange="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white">
+              <option value="single" data-i18n="roomSingle">سنگل روم (Single)</option>
+              <option value="double" selected data-i18n="roomDouble">ڈبل روم (Double)</option>
+              <option value="family" data-i18n="roomFamily">فیملی سوئیٹ (Family)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblCheckInDate">چیک اِن تاریخ</label>
+            <input id="hotelCheckIn" type="date" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblHotelDays">کتنے دن (Days)</label>
+            <input id="hotelDays" type="number" min="1" value="1" required oninput="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblHotelRooms">کمروں کی تعداد</label>
+            <input id="hotelRooms" type="number" min="1" value="1" required oninput="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <div class="rounded-xl bg-navy-900 border border-gold-400/35 px-3 py-2 flex flex-col justify-center">
+            <div class="text-[11px] text-slate-400" data-i18n="lblHotelRateSummary">1 دن ریٹ / کل بل</div>
+            <div id="hotelRatePreview" class="text-xs sm:text-sm font-extrabold text-gold-300 font-sans-num">3,500 / Total: 3,500 PKR</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblGuestName">مہمان کا نام</label>
+            <input id="hotelGuestName" type="text" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblGuestPhone">موبائل نمبر</label>
+            <input id="hotelGuestPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblGuestCnic">شناختی کارڈ (CNIC)</label>
+            <input id="hotelGuestCnic" type="text" placeholder="11101-XXXXXXX-1" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+        </div>
+
+        <button type="submit" class="px-6 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-sm transition cursor-pointer" data-i18n="submitHotelBookingBtn">
+          ہوٹل کمرہ بک کریں
+        </button>
+      </form>
+
+      <div class="space-y-3">
+        <h4 class="text-base font-bold text-white" data-i18n="hotelBookingsListHeading">ہوٹل روم بکنگز لاگ</h4>
+        <div id="hotelBookingsList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 rounded-2xl bg-emerald-500 text-navy-950 font-bold text-xs sm:text-sm shadow-2xl"></div>
 
@@ -650,7 +759,8 @@
       trips: 'bannu_safar_trips_v2',
       seatBookings: 'bannu_safar_seat_bookings_v2',
       rentProviders: 'bannu_safar_rent_providers_v2',
-      rentBookings: 'bannu_safar_rent_bookings_v2'
+      rentBookings: 'bannu_safar_rent_bookings_v2',
+      hotelBookings: 'bannu_safar_hotel_bookings_v2'
     };
 
     const BackendAdapter = {
@@ -716,8 +826,10 @@
         heroHeading: 'بنوں کا سفر اب آسان، محفوظ اور ڈیجیٹل',
         heroDesc: 'انٹرسٹی و مقامی ٹرانسپورٹ کی سیٹ بکنگ، رینٹ اے کار مینیجمنٹ، لائیو جی پی ایس نیویگیشن اور بنوں کے مشہور سیاحتی مقامات ایک ہی ڈیش بورڈ پر۔',
         statTransportLabel: 'ٹرانسپورٹ سروسز',
-        statBookingsLabel: 'فعال بکنگز',
+        statRemainingSeatsLabel: 'باقی سیٹیں (لائیو)',
+        statBookingsLabel: 'فعال سیٹ بکنگز',
         statRentalsLabel: 'رینٹل لاگز',
+        statHotelBookingsLabel: 'ہوٹل روم بکنگز',
         statEmergencyLabel: 'ہنگامی مدد',
         dashboardTitle: 'مرکزی سروسز (4 انٹرایکٹو کارڈز)',
         dashboardHint: 'کسی بھی کارڈ پر کلک کر کے فوری فارم یا ڈیش بورڈ کھولیں',
@@ -769,6 +881,31 @@
         tourEyebrow: 'کارڈ 4 • سیاحت اور مقامی گائیڈ',
         tourHeading: 'مشہور مقامات، روایتی کھانے اور ہوٹلز',
         viewFullGuideBtn: 'مکمل گائیڈ کھولیں',
+        bookHotelRoomBtn: '🛏️ ہوٹل کمرہ بک کریں',
+        hotelsRatesHeading: 'بنوں ہوٹلز — ایک دن کا کمرہ کرایہ اور فوری بکنگ',
+        hotelsRatesSub: 'سنگل، ڈبل اور فیملی کمرے کا یومیہ ریٹ',
+        lblSelectTrip: 'ٹرپ / گاڑی منتخب کریں (لائیو سیٹ میپ)',
+        seatMapTitle: 'لائیو سیٹ اسٹیٹس اور باقی سیٹیں',
+        legendAvail: 'خالی (دستیاب)',
+        legendSelected: 'منتخب',
+        legendBooked: 'بک شدہ',
+        hotelModalTag: 'ہوٹل رہائش • ایک دن کا کرایہ و بکنگ',
+        hotelModalTitle: 'ہوٹل کمرہ بکنگ سسٹم',
+        lblSelectHotel: 'ہوٹل منتخب کریں',
+        lblRoomType: 'کمرے کی قسم',
+        roomSingle: 'سنگل روم (Single)',
+        roomDouble: 'ڈبل روم (Double)',
+        roomFamily: 'فیملی سوئیٹ (Family)',
+        lblCheckInDate: 'چیک اِن تاریخ',
+        lblHotelDays: 'کتنے دن (Days)',
+        lblHotelRooms: 'کمروں کی تعداد',
+        lblHotelRateSummary: '1 دن ریٹ / کل بل',
+        lblGuestName: 'مہمان کا نام',
+        lblGuestPhone: 'موبائل نمبر',
+        lblGuestCnic: 'شناختی کارڈ (CNIC)',
+        submitHotelBookingBtn: 'ہوٹل کمرہ بک کریں',
+        hotelBookingsListHeading: 'ہوٹل روم بکنگز لاگ',
+        toastHotelBooked: 'ہوٹل کمرہ بکنگ محفوظ ہو گئی!',
         footerNotice: 'آزاد کمیونٹی پروجیکٹ، سرکاری ویب سائٹ نہیں / Independent community project, not an official website',
         selectServiceLabel: 'ٹرانسپورٹ سروس منتخب کریں:',
         tabBookSeat: 'سیٹ بکنگ (گھر / اڈا)',
@@ -842,8 +979,10 @@
         heroHeading: 'Travel in Bannu — Simple, Safe & Digital',
         heroDesc: 'Book intercity & local transport seats, manage Rent-a-Car rentals with CNIC verification, explore live GPS routes, and discover Bannu tourism spots in one dashboard.',
         statTransportLabel: 'Transport Services',
-        statBookingsLabel: 'Active Bookings',
+        statRemainingSeatsLabel: 'Remaining Seats (Live)',
+        statBookingsLabel: 'Active Seat Bookings',
         statRentalsLabel: 'Rental Logs',
+        statHotelBookingsLabel: 'Hotel Room Bookings',
         statEmergencyLabel: 'Emergency Help',
         dashboardTitle: 'Main Dashboard (4 Interactive Feature Cards)',
         dashboardHint: 'Click any card to open its live booking form, tracking log, or GPS map',
@@ -895,6 +1034,31 @@
         tourEyebrow: 'Card 4 • Tourism & Local Guide',
         tourHeading: 'Famous Destinations, Local Food & Hotels',
         viewFullGuideBtn: 'Open Full Guide',
+        bookHotelRoomBtn: '🛏️ Book Hotel Room',
+        hotelsRatesHeading: 'Bannu Hotels — 1-Day Room Rates & Instant Booking',
+        hotelsRatesSub: 'Daily per-room rates for Single, Double & Family suites',
+        lblSelectTrip: 'Select Trip / Vehicle (Live Seat Map)',
+        seatMapTitle: 'Live Seat Map & Remaining Seats',
+        legendAvail: 'Available',
+        legendSelected: 'Selected',
+        legendBooked: 'Booked',
+        hotelModalTag: 'Hotel Stay • 1-Day Room Rate & Booking',
+        hotelModalTitle: 'Hotel Room Booking System',
+        lblSelectHotel: 'Select Hotel',
+        lblRoomType: 'Room Type',
+        roomSingle: 'Single Room',
+        roomDouble: 'Double Room',
+        roomFamily: 'Family Suite',
+        lblCheckInDate: 'Check-in Date',
+        lblHotelDays: 'Number of Days',
+        lblHotelRooms: 'Rooms',
+        lblHotelRateSummary: '1-Day Rate / Total Bill',
+        lblGuestName: 'Guest Name',
+        lblGuestPhone: 'Mobile Number',
+        lblGuestCnic: 'CNIC Number',
+        submitHotelBookingBtn: 'Book Hotel Room',
+        hotelBookingsListHeading: 'Hotel Room Bookings Log',
+        toastHotelBooked: 'Hotel room booking saved!',
         footerNotice: 'Independent community project, not an official website / آزاد کمیونٹی پروجیکٹ، سرکاری ویب سائٹ نہیں',
         selectServiceLabel: 'Choose Transport Service:',
         tabBookSeat: 'Seat Booking (Home / Terminal)',
@@ -998,9 +1162,16 @@
     ];
 
     const DEFAULT_TRIPS = [
-      { id: 'tr-1', date: '2026-12-16', from: 'Bannu', to: 'Peshawar', vehicleType: 'Shaheen Express', vehicleNo: 'BNU-4091', seats: 12, contact: '0300-9112233' },
-      { id: 'tr-2', date: '2026-12-16', from: 'Bannu', to: 'Islamabad', vehicleType: 'Adil Coach', vehicleNo: 'BNU-8820', seats: 18, contact: '0333-8114455' },
-      { id: 'tr-3', date: '2026-12-17', from: 'Peshawar', to: 'Bannu', vehicleType: 'Hiace', vehicleNo: 'PES-2214', seats: 9, contact: '0312-7766554' }
+      { id: 'tr-1', date: '2026-12-16', from: 'Bannu', to: 'Peshawar', vehicleType: 'Shaheen Express', vehicleNo: 'BNU-4091', totalSeats: 16, seats: 12, contact: '0300-9112233', fare: 1200 },
+      { id: 'tr-2', date: '2026-12-16', from: 'Bannu', to: 'Islamabad', vehicleType: 'Adil Coach', vehicleNo: 'BNU-8820', totalSeats: 24, seats: 18, contact: '0333-8114455', fare: 1500 },
+      { id: 'tr-3', date: '2026-12-17', from: 'Peshawar', to: 'Bannu', vehicleType: 'Hiace', vehicleNo: 'PES-2214', totalSeats: 14, seats: 9, contact: '0312-7766554', fare: 950 }
+    ];
+
+    const DEFAULT_HOTELS = [
+      { id: 'kohati-hotel', ur: 'مشہور کوہاٹی ہوٹل اینڈ ریسٹورنٹ', en: 'Famous Kohati Hotel & Restaurant', areaUr: 'کوہاٹی گیٹ و جنرل اڈہ روڈ', areaEn: 'Kohati Gate & General Adda Road', phone: '0300-9876543', pinId: 'kohati_hotel', rates: { single: 2200, double: 3500, family: 5500 } },
+      { id: 'cantt-regency', ur: 'دی بنوں کینٹ ایگزیکٹو گیسٹ ہاؤس', en: 'Bannu Cantt Executive Guest House', areaUr: 'آفیسرز میس روڈ، بنوں کینٹ', areaEn: 'Officers Mess Road, Bannu Cantt', phone: '0333-9671122', pinId: 'cantt_guesthouse', rates: { single: 3500, double: 5200, family: 8000 } },
+      { id: 'township-residency', ur: 'گرین ٹاؤن شپ ہوٹل اینڈ فیملی سوئیٹس', en: 'Green Township Hotel & Family Suites', areaUr: 'مین کمرشل مارکیٹ، ٹاؤن شپ', areaEn: 'Main Commercial Market, Township', phone: '0345-9812345', pinId: 'bannu_city', rates: { single: 2000, double: 3200, family: 5000 } },
+      { id: 'laki-gate-palace', ur: 'لکی گیٹ انعام ہوٹل', en: 'Inam Hotel (Laki Gate)', areaUr: 'لکی گیٹ، قصاب خانہ بازار', areaEn: 'Laki Gate, Qasab Khana Market', phone: '0312-9877889', pinId: 'bannu_city', rates: { single: 1600, double: 2600, family: 4200 } }
     ];
 
     const DEFAULT_PROVIDERS = [
@@ -1047,12 +1218,16 @@
     let seatBookings = loadList(STORAGE_KEYS.seatBookings, []);
     let rentProviders = loadList(STORAGE_KEYS.rentProviders, DEFAULT_PROVIDERS);
     let rentBookings = loadList(STORAGE_KEYS.rentBookings, DEFAULT_RENT_LOGS);
+    let hotels = [...DEFAULT_HOTELS];
+    let hotelBookings = loadList(STORAGE_KEYS.hotelBookings, []);
+    let selectedSeatNumbers = [];
 
     function saveState() {
       localStorage.setItem(STORAGE_KEYS.trips, JSON.stringify(trips));
       localStorage.setItem(STORAGE_KEYS.seatBookings, JSON.stringify(seatBookings));
       localStorage.setItem(STORAGE_KEYS.rentProviders, JSON.stringify(rentProviders));
       localStorage.setItem(STORAGE_KEYS.rentBookings, JSON.stringify(rentBookings));
+      localStorage.setItem(STORAGE_KEYS.hotelBookings, JSON.stringify(hotelBookings));
       updateStats();
     }
 
@@ -1083,12 +1258,15 @@
       });
 
       populateTransportSelectors();
+      renderTripSeatSelector();
       renderTrips();
       renderSeatBookings();
       renderRentProviders();
       renderRentLogs();
       renderGpsPins();
       renderTourismGrid();
+      renderHotelsGrid();
+      renderHotelBookings();
       updateStats();
     }
 
@@ -1176,8 +1354,13 @@
     async function submitSeatBooking(e) {
       e.preventDefault();
       const now = Date.now();
+      const selectedTripId = document.getElementById('bookTripSelect').value;
+      const tripObj = trips.find((tr) => tr.id === selectedTripId);
+      const seatCount = Number(document.getElementById('bookSeats').value) || 1;
       const booking = {
         id: 'bk-' + now,
+        tripId: selectedTripId || null,
+        seatNumbers: [...selectedSeatNumbers],
         vehicleType: document.getElementById('bookVehicleType').value,
         mode: document.getElementById('bookMode').value,
         route: document.getElementById('bookRoute').value.trim(),
@@ -1185,17 +1368,24 @@
         passengerName: document.getElementById('bookPassengerName').value.trim(),
         passengerPhone: document.getElementById('bookPassengerPhone').value.trim(),
         fare: Number(document.getElementById('bookFare').value) || 0,
-        seats: Number(document.getElementById('bookSeats').value) || 1,
+        seats: seatCount,
         status: 'pending',
         createdAt: now,
         expiresAt: now + 30 * 60 * 1000
       };
+      if (tripObj) {
+        tripObj.seats = Math.max(0, Number(tripObj.seats) - seatCount);
+        await BackendAdapter.patch('live_trips', `id=eq.${encodeURIComponent(tripObj.id)}`, {
+          available_seats: tripObj.seats
+        });
+      }
       const res = await BackendAdapter.insert('bookings', {
         booking_type: 'transport_seat',
+        ref_id: selectedTripId || null,
         item_title: booking.vehicleType,
         customer_name: booking.passengerName,
         customer_phone: booking.passengerPhone,
-        details: { mode: booking.mode, route: booking.route, pickup: booking.pickup, seats: booking.seats },
+        details: { mode: booking.mode, route: booking.route, pickup: booking.pickup, seats: booking.seats, seatNumbers: booking.seatNumbers },
         total_amount: booking.fare,
         status: 'pending',
         expires_at: new Date(booking.expiresAt).toISOString()
@@ -1204,12 +1394,82 @@
         booking.id = res.data[0].id;
       }
       seatBookings.unshift(booking);
+      selectedSeatNumbers = [];
       saveState();
       e.target.reset();
       document.getElementById('bookSeats').value = '1';
+      renderTripSeatSelector();
+      renderTrips();
       renderSeatBookings();
       switchTransportTab('queue');
       showToast(t('toastSeatBooked'));
+    }
+
+    function renderTripSeatSelector() {
+      const sel = document.getElementById('bookTripSelect');
+      if (!sel) return;
+      const prev = sel.value;
+      sel.innerHTML = trips.map((tr) => {
+        const remLabel = currentLang === 'ur' ? `باقی ${tr.seats}` : `${tr.seats} left`;
+        return `<option value="${tr.id}">${tr.from} → ${tr.to} (${tr.vehicleType} • ${tr.vehicleNo}) — ${remLabel}</option>`;
+      }).join('');
+      if (prev && trips.some((tr) => tr.id === prev)) {
+        sel.value = prev;
+      }
+      onTripSelectChange(false);
+    }
+
+    function onTripSelectChange(resetPicks = true) {
+      if (resetPicks) selectedSeatNumbers = [];
+      const sel = document.getElementById('bookTripSelect');
+      const trip = trips.find((tr) => tr.id === sel.value) || trips[0];
+      if (!trip) return;
+      document.getElementById('bookRoute').value = `${trip.from} → ${trip.to}`;
+      if (trip.fare) document.getElementById('bookFare').value = String(trip.fare);
+      const vehSel = document.getElementById('bookVehicleType');
+      const matchOpt = Array.from(vehSel.options).find((o) => o.value.toLowerCase() === String(trip.vehicleType).toLowerCase());
+      if (matchOpt) vehSel.value = matchOpt.value;
+      renderVisualSeatMap(trip);
+    }
+
+    function renderVisualSeatMap(trip) {
+      const total = Math.min(40, Math.max(Number(trip.totalSeats || trip.seats || 14), Number(trip.seats || 0)));
+      const avail = Math.max(0, Number(trip.seats || 0));
+      const bookedCount = Math.max(0, total - avail);
+      const mapEl = document.getElementById('visualSeatMap');
+      const remAfter = Math.max(0, avail - selectedSeatNumbers.length);
+      document.getElementById('remainingSeatsBadge').textContent = currentLang === 'ur'
+        ? `باقی سیٹیں: ${remAfter} / ${total}`
+        : `Remaining: ${remAfter} / ${total}`;
+      document.getElementById('selectedSeatsBadge').textContent = currentLang === 'ur'
+        ? `منتخب: ${selectedSeatNumbers.length}`
+        : `Selected: ${selectedSeatNumbers.length}`;
+
+      let html = '';
+      for (let i = 1; i <= total; i++) {
+        const isBooked = i <= bookedCount;
+        const isSelected = selectedSeatNumbers.includes(i);
+        const cls = isBooked
+          ? 'bg-rose-500/20 border-rose-500/40 text-rose-300 cursor-not-allowed opacity-70'
+          : isSelected
+          ? 'bg-gold-400 border-gold-300 text-navy-950 font-extrabold cursor-pointer'
+          : 'bg-emerald-500/15 hover:bg-emerald-500/30 border-emerald-500/40 text-emerald-300 cursor-pointer';
+        html += `<button type="button" ${isBooked ? 'disabled' : `onclick="toggleSeatPick(${i})"`} class="py-1.5 rounded-lg border text-xs font-sans-num transition ${cls}">${i}</button>`;
+      }
+      mapEl.innerHTML = html;
+    }
+
+    function toggleSeatPick(seatNum) {
+      const idx = selectedSeatNumbers.indexOf(seatNum);
+      if (idx >= 0) {
+        selectedSeatNumbers.splice(idx, 1);
+      } else {
+        selectedSeatNumbers.push(seatNum);
+      }
+      document.getElementById('bookSeats').value = String(Math.max(1, selectedSeatNumbers.length));
+      const sel = document.getElementById('bookTripSelect');
+      const trip = trips.find((tr) => tr.id === sel.value) || trips[0];
+      if (trip) renderVisualSeatMap(trip);
     }
 
     async function submitVehicleTrip(e) {
@@ -1265,6 +1525,15 @@
     async function releaseSeatBooking(id) {
       const target = seatBookings.find((b) => b.id === id);
       if (!target) return;
+      if (target.status === 'pending' && target.tripId) {
+        const tripObj = trips.find((tr) => tr.id === target.tripId);
+        if (tripObj) {
+          tripObj.seats = Number(tripObj.seats) + Number(target.seats || 1);
+          await BackendAdapter.patch('live_trips', `id=eq.${encodeURIComponent(tripObj.id)}`, {
+            available_seats: tripObj.seats
+          });
+        }
+      }
       target.status = 'expired';
       saveState();
       if (!String(id).startsWith('bk-')) {
@@ -1273,6 +1542,8 @@
           released_at: new Date().toISOString()
         });
       }
+      renderTripSeatSelector();
+      renderTrips();
       renderSeatBookings();
       showToast(t('toastReleased'));
     }
@@ -1296,7 +1567,7 @@
           </div>
           <div class="text-sm font-bold text-white">${tr.from} → ${tr.to}</div>
           <div class="flex items-center justify-between text-xs text-slate-400">
-            <span>Seats: <strong class="text-white font-sans-num">${tr.seats}</strong></span>
+            <span>${currentLang === 'ur' ? 'باقی سیٹیں:' : 'Remaining Seats:'} <strong class="text-emerald-400 font-sans-num">${tr.seats}</strong></span>
             <span class="font-sans-num">📞 ${tr.contact}</span>
           </div>
         </div>
@@ -1579,24 +1850,157 @@
       `).join('');
     }
 
+    function renderHotelsGrid() {
+      const grid = document.getElementById('hotelsGrid');
+      if (!grid) return;
+      grid.innerHTML = hotels.map((h) => `
+        <div class="rounded-2xl bg-navy-950/85 border border-gold-400/20 p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <h5 class="text-base font-extrabold text-white">${currentLang === 'ur' ? h.ur : h.en}</h5>
+            <div class="text-xs text-slate-400">📍 ${currentLang === 'ur' ? h.areaUr : h.areaEn}</div>
+            <div class="grid grid-cols-3 gap-1.5 pt-2 text-center font-sans-num">
+              <div class="rounded-lg bg-navy-900 border border-white/10 p-1.5">
+                <div class="text-[10px] text-slate-400">Single / Day</div>
+                <div class="text-xs font-bold text-emerald-400">${Number(h.rates.single || 2000).toLocaleString()}</div>
+              </div>
+              <div class="rounded-lg bg-navy-900 border border-gold-400/30 p-1.5">
+                <div class="text-[10px] text-slate-400">Double / Day</div>
+                <div class="text-xs font-bold text-gold-300">${Number(h.rates.double || 3500).toLocaleString()}</div>
+              </div>
+              <div class="rounded-lg bg-navy-900 border border-white/10 p-1.5">
+                <div class="text-[10px] text-slate-400">Family / Day</div>
+                <div class="text-xs font-bold text-slate-200">${Number(h.rates.family || 5000).toLocaleString()}</div>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="openHotelBookingModal('${h.id}')" class="py-2 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer">
+              🛏️ ${currentLang === 'ur' ? 'کمرہ بک کریں' : 'Book Room'}
+            </button>
+            <button type="button" onclick="focusOnGpsMap('${h.pinId || 'kohati_hotel'}')" class="py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold cursor-pointer">
+              📍 ${currentLang === 'ur' ? 'میپ دیکھیں' : 'GPS Map'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openHotelBookingModal(hotelId) {
+      const sel = document.getElementById('hotelSelect');
+      sel.innerHTML = hotels.map((h) => `<option value="${h.id}">${currentLang === 'ur' ? h.ur : h.en} (Double: ${Number(h.rates.double || 3500).toLocaleString()} PKR/day)</option>`).join('');
+      if (hotelId && hotels.some((h) => h.id === hotelId)) {
+        sel.value = hotelId;
+      }
+      updateHotelRatePreview();
+      renderHotelBookings();
+      openModal('hotelBookingModal');
+    }
+
+    function updateHotelRatePreview() {
+      const hotelId = document.getElementById('hotelSelect').value;
+      const roomType = document.getElementById('hotelRoomType').value;
+      const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
+      const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
+      const hotel = hotels.find((h) => h.id === hotelId) || hotels[0];
+      const dailyRate = Number((hotel && hotel.rates && hotel.rates[roomType]) || 3500);
+      const total = dailyRate * days * rooms;
+      document.getElementById('hotelRatePreview').textContent = `${dailyRate.toLocaleString()} PKR/day | Total: ${total.toLocaleString()} PKR`;
+      return { hotel, dailyRate, total };
+    }
+
+    async function submitHotelBooking(e) {
+      e.preventDefault();
+      const { hotel, dailyRate, total } = updateHotelRatePreview();
+      const roomType = document.getElementById('hotelRoomType').value;
+      const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
+      const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
+      const checkIn = document.getElementById('hotelCheckIn').value;
+      const guestName = document.getElementById('hotelGuestName').value.trim();
+      const guestPhone = document.getElementById('hotelGuestPhone').value.trim();
+      const guestCnic = document.getElementById('hotelGuestCnic').value.trim();
+
+      const hb = {
+        id: 'hb-' + Date.now(),
+        hotelId: hotel.id,
+        hotelName: currentLang === 'ur' ? hotel.ur : hotel.en,
+        roomType,
+        dailyRate,
+        days,
+        rooms,
+        total,
+        checkIn,
+        guestName,
+        guestPhone,
+        guestCnic
+      };
+
+      const res = await BackendAdapter.insert('bookings', {
+        booking_type: 'hotel_room',
+        ref_id: hotel.id,
+        item_title: `${hotel.en} (${roomType})`,
+        customer_name: guestName,
+        customer_phone: guestPhone,
+        details: { roomType, dailyRate, days, rooms, checkIn, guestCnic },
+        total_amount: total,
+        status: 'confirmed',
+        expires_at: new Date(Date.now() + 86400000).toISOString()
+      });
+      if (res.ok && Array.isArray(res.data) && res.data[0] && res.data[0].id) {
+        hb.id = res.data[0].id;
+      }
+
+      hotelBookings.unshift(hb);
+      saveState();
+      e.target.reset();
+      document.getElementById('hotelCheckIn').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('hotelDays').value = '1';
+      document.getElementById('hotelRooms').value = '1';
+      updateHotelRatePreview();
+      renderHotelBookings();
+      showToast(t('toastHotelBooked'));
+    }
+
+    function renderHotelBookings() {
+      const el = document.getElementById('hotelBookingsList');
+      if (!el) return;
+      if (!hotelBookings.length) {
+        el.innerHTML = `<div class="rounded-2xl bg-navy-950/60 border border-white/10 p-4 text-xs text-slate-400 text-center">${currentLang === 'ur' ? 'ابھی کوئی ہوٹل کمرہ بکنگ نہیں ہوئی۔ اوپر فارم سے کمرہ بک کریں۔' : 'No hotel room bookings yet.'}</div>`;
+        return;
+      }
+      el.innerHTML = hotelBookings.map((hb) => `
+        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 space-y-1.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="text-sm font-extrabold text-white">🏨 ${hb.hotelName} (${hb.roomType.toUpperCase()})</div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-sans-num">${hb.dailyRate.toLocaleString()} PKR/day • Total: ${hb.total.toLocaleString()} PKR</span>
+          </div>
+          <div class="text-xs text-slate-300">${hb.guestName} (<span class="font-sans-num">${hb.guestPhone}</span>) • ${hb.days} ${currentLang === 'ur' ? 'دن' : 'day(s)'}, ${hb.rooms} ${currentLang === 'ur' ? 'کمرے' : 'room(s)'} • <span class="font-sans-num">${hb.checkIn}</span></div>
+        </div>
+      `).join('');
+    }
+
     function updateStats() {
       const activeBookings = seatBookings.filter((b) => b.status === 'pending' || b.status === 'confirmed').length;
+      const totalRemainingSeats = trips.reduce((acc, tr) => acc + Math.max(0, Number(tr.seats || 0)), 0);
+      document.getElementById('statRemainingSeats').textContent = String(totalRemainingSeats);
       document.getElementById('statActiveBookings').textContent = String(activeBookings);
       document.getElementById('statActiveRentals').textContent = String(rentBookings.length);
+      document.getElementById('statHotelBookings').textContent = String(hotelBookings.length);
       document.getElementById('card1LiveMeta').textContent = currentLang === 'ur'
-        ? `${trips.length} ٹرپس • ${activeBookings} بکنگز`
-        : `${trips.length} Trips • ${activeBookings} Bookings`;
+        ? `${trips.length} ٹرپس • ${totalRemainingSeats} باقی سیٹیں`
+        : `${trips.length} Trips • ${totalRemainingSeats} Seats Left`;
       document.getElementById('card2LiveMeta').textContent = currentLang === 'ur'
         ? `${rentProviders.length} گاڑیاں • ${rentBookings.length} رینٹل لاگز`
         : `${rentProviders.length} Vehicles • ${rentBookings.length} Rental Logs`;
     }
 
     async function initSupabaseSync() {
-      const [remoteTrips, remoteBookings, remoteCars, remoteRentLogs] = await Promise.all([
+      const [remoteTrips, remoteBookings, remoteCars, remoteRentLogs, remoteHotels, remoteHotelBookings] = await Promise.all([
         BackendAdapter.select('live_trips', 'select=*&order=created_at.desc&limit=30'),
         BackendAdapter.select('bookings', 'select=*&booking_type=eq.transport_seat&order=created_at.desc&limit=30'),
         BackendAdapter.select('rent_cars', 'select=*&order=created_at.desc&limit=30'),
-        BackendAdapter.select('rent_bookings', 'select=*&order=created_at.desc&limit=30')
+        BackendAdapter.select('rent_bookings', 'select=*&order=created_at.desc&limit=30'),
+        BackendAdapter.select('hotels', 'select=*&order=created_at.asc&limit=20'),
+        BackendAdapter.select('bookings', 'select=*&booking_type=eq.hotel_room&order=created_at.desc&limit=30')
       ]);
 
       if (Array.isArray(remoteTrips) && remoteTrips.length) {
@@ -1607,7 +2011,9 @@
           to: (tr.route && (tr.route.to || '')) || 'Peshawar',
           vehicleType: tr.vehicle_type || 'Coach',
           vehicleNo: (tr.vehicle_label && tr.vehicle_label.vehicle_no) || tr.organizer || 'BNU',
+          totalSeats: Number(tr.total_seats ?? tr.available_seats ?? 14),
           seats: Number(tr.available_seats ?? tr.total_seats ?? 10),
+          fare: Number(tr.fare || 1000),
           contact: tr.phone || '0300-0000000'
         }));
       }
@@ -1615,6 +2021,7 @@
       if (Array.isArray(remoteBookings) && remoteBookings.length) {
         seatBookings = remoteBookings.map((b) => ({
           id: b.id,
+          tripId: b.ref_id || null,
           vehicleType: b.item_title || 'Transport',
           mode: (b.details && b.details.mode) || 'terminal',
           route: (b.details && b.details.route) || 'Bannu',
@@ -1657,11 +2064,44 @@
         }));
       }
 
+      if (Array.isArray(remoteHotels) && remoteHotels.length) {
+        hotels = remoteHotels.map((h) => ({
+          id: h.id,
+          ur: (h.name && h.name.ur) || (h.name && h.name.en) || h.id,
+          en: (h.name && h.name.en) || (h.name && h.name.ur) || h.id,
+          areaUr: (h.location_text && h.location_text.ur) || h.area || 'Bannu',
+          areaEn: (h.location_text && h.location_text.en) || h.area || 'Bannu',
+          phone: h.phone || '0300-0000000',
+          pinId: 'kohati_hotel',
+          rates: h.rates || { single: 2000, double: 3500, family: 5000 }
+        }));
+      }
+
+      if (Array.isArray(remoteHotelBookings) && remoteHotelBookings.length) {
+        hotelBookings = remoteHotelBookings.map((b) => ({
+          id: b.id,
+          hotelId: b.ref_id || '',
+          hotelName: b.item_title || 'Hotel',
+          roomType: (b.details && b.details.roomType) || 'double',
+          dailyRate: Number((b.details && b.details.dailyRate) || 3500),
+          days: Number((b.details && b.details.days) || 1),
+          rooms: Number((b.details && b.details.rooms) || 1),
+          total: Number(b.total_amount || 0),
+          checkIn: (b.details && b.details.checkIn) || '',
+          guestName: b.customer_name || '',
+          guestPhone: b.customer_phone || '',
+          guestCnic: (b.details && b.details.guestCnic) || ''
+        }));
+      }
+
       saveState();
+      renderTripSeatSelector();
       renderTrips();
       renderSeatBookings();
       renderRentProviders();
       renderRentLogs();
+      renderHotelsGrid();
+      renderHotelBookings();
     }
 
     // Initialize defaults
@@ -1669,6 +2109,7 @@
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById('tripDate').value = today;
       document.getElementById('rentStartDate').value = today;
+      document.getElementById('hotelCheckIn').value = today;
       updateRentPreview();
       applyLanguage();
       initSupabaseSync();
