@@ -637,12 +637,12 @@
 
   <script>
     // =========================================================================
-    // Backend Adapter (Ready for Supabase / Firebase + Instant localStorage Sync)
+    // Backend Adapter (Live Supabase REST + Instant localStorage Fallback)
     // =========================================================================
     const SUPABASE_CONFIG = {
       url: 'https://jyicojwzvocsocnmoiua.supabase.co',
       anonKey: 'sb_publishable_RPDqJZ7rr50X5DIK6DYmPg_0XpB6dEt',
-      enabled: false // Flip to true when live Supabase tables are attached
+      enabled: true
     };
 
     const STORAGE_KEYS = {
@@ -654,17 +654,46 @@
     };
 
     const BackendAdapter = {
-      async sync(table, payload) {
+      headers(extra = {}) {
+        return {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_CONFIG.anonKey,
+          'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
+          ...extra
+        };
+      },
+      async select(table, query = '') {
+        if (!SUPABASE_CONFIG.enabled) return null;
+        try {
+          const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${table}?${query}`, {
+            headers: this.headers()
+          });
+          if (!res.ok) return null;
+          return await res.json();
+        } catch {
+          return null;
+        }
+      },
+      async insert(table, payload) {
         if (!SUPABASE_CONFIG.enabled) return { ok: true, mode: 'localStorage' };
         try {
           const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${table}`, {
             method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'apikey': SUPABASE_CONFIG.anonKey,
-              'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
-              'Prefer': 'return=minimal'
-            },
+            headers: this.headers({ 'Prefer': 'return=representation' }),
+            body: JSON.stringify(payload)
+          });
+          const data = res.ok ? await res.json() : null;
+          return { ok: res.ok, status: res.status, data };
+        } catch (err) {
+          return { ok: false, error: err.message };
+        }
+      },
+      async patch(table, filterQuery, payload) {
+        if (!SUPABASE_CONFIG.enabled) return { ok: true, mode: 'localStorage' };
+        try {
+          const res = await fetch(`${SUPABASE_CONFIG.url}/rest/v1/${table}?${filterQuery}`, {
+            method: 'PATCH',
+            headers: this.headers({ 'Prefer': 'return=minimal' }),
             body: JSON.stringify(payload)
           });
           return { ok: res.ok, status: res.status };
@@ -1161,9 +1190,21 @@
         createdAt: now,
         expiresAt: now + 30 * 60 * 1000
       };
+      const res = await BackendAdapter.insert('bookings', {
+        booking_type: 'transport_seat',
+        item_title: booking.vehicleType,
+        customer_name: booking.passengerName,
+        customer_phone: booking.passengerPhone,
+        details: { mode: booking.mode, route: booking.route, pickup: booking.pickup, seats: booking.seats },
+        total_amount: booking.fare,
+        status: 'pending',
+        expires_at: new Date(booking.expiresAt).toISOString()
+      });
+      if (res.ok && Array.isArray(res.data) && res.data[0] && res.data[0].id) {
+        booking.id = res.data[0].id;
+      }
       seatBookings.unshift(booking);
       saveState();
-      await BackendAdapter.sync('bookings', booking);
       e.target.reset();
       document.getElementById('bookSeats').value = '1';
       renderSeatBookings();
@@ -1185,27 +1226,53 @@
       };
       trips.unshift(trip);
       saveState();
-      await BackendAdapter.sync('trips', trip);
+      await BackendAdapter.insert('live_trips', {
+        id: trip.id,
+        direction: trip.from.toLowerCase().includes('bannu') ? 'from_bannu' : 'to_bannu',
+        route: { from: trip.from, to: trip.to },
+        vehicle_type: trip.vehicleType,
+        vehicle_label: { vehicle_no: trip.vehicleNo },
+        trip_date: trip.date,
+        fare: 1000,
+        total_seats: trip.seats,
+        available_seats: trip.seats,
+        organizer: trip.vehicleNo,
+        phone: trip.contact,
+        is_popular: false,
+        is_user_posted: true
+      });
       e.target.reset();
       renderTrips();
       switchTransportTab('book');
       showToast(t('toastTripAdded'));
     }
 
-    function confirmSeatBooking(id) {
+    async function confirmSeatBooking(id) {
       const target = seatBookings.find((b) => b.id === id);
       if (!target || target.status !== 'pending') return;
       target.status = 'confirmed';
       saveState();
+      if (!String(id).startsWith('bk-')) {
+        await BackendAdapter.patch('bookings', `id=eq.${encodeURIComponent(id)}`, {
+          status: 'confirmed',
+          confirmed_at: new Date().toISOString()
+        });
+      }
       renderSeatBookings();
       showToast(t('toastConfirmed'));
     }
 
-    function releaseSeatBooking(id) {
+    async function releaseSeatBooking(id) {
       const target = seatBookings.find((b) => b.id === id);
       if (!target) return;
       target.status = 'expired';
       saveState();
+      if (!String(id).startsWith('bk-')) {
+        await BackendAdapter.patch('bookings', `id=eq.${encodeURIComponent(id)}`, {
+          status: 'expired',
+          released_at: new Date().toISOString()
+        });
+      }
       renderSeatBookings();
       showToast(t('toastReleased'));
     }
@@ -1350,7 +1417,20 @@
       };
       rentBookings.unshift(log);
       saveState();
-      await BackendAdapter.sync('rent_bookings', log);
+      await BackendAdapter.insert('rent_bookings', {
+        id: log.id,
+        days: log.days,
+        start_date: log.startDate,
+        dest_city: log.destCity,
+        daily_rate: log.dailyRate,
+        advance: log.advance,
+        owner_name: log.ownerName,
+        owner_phone: log.ownerPhone,
+        vehicle_no: log.vehicleNo,
+        cust_name: log.custName,
+        cust_phone: log.custPhone,
+        cust_cnic: log.custCnic
+      });
       e.target.reset();
       document.getElementById('rentStartDate').value = new Date().toISOString().slice(0, 10);
       document.getElementById('rentDays').value = '3';
@@ -1374,7 +1454,18 @@
       };
       rentProviders.unshift(prov);
       saveState();
-      await BackendAdapter.sync('rent_providers', prov);
+      await BackendAdapter.insert('rent_cars', {
+        id: prov.id,
+        category: 'car',
+        name: prov.model,
+        tag: prov.plate,
+        ac: true,
+        daily_rate: prov.rate,
+        with_driver_rate: prov.rate + 1500,
+        features: [],
+        vendor_name: prov.owner,
+        phone: prov.phone
+      });
       e.target.reset();
       renderRentProviders();
       showToast(t('toastProviderAdded'));
@@ -1500,6 +1591,79 @@
         : `${rentProviders.length} Vehicles • ${rentBookings.length} Rental Logs`;
     }
 
+    async function initSupabaseSync() {
+      const [remoteTrips, remoteBookings, remoteCars, remoteRentLogs] = await Promise.all([
+        BackendAdapter.select('live_trips', 'select=*&order=created_at.desc&limit=30'),
+        BackendAdapter.select('bookings', 'select=*&booking_type=eq.transport_seat&order=created_at.desc&limit=30'),
+        BackendAdapter.select('rent_cars', 'select=*&order=created_at.desc&limit=30'),
+        BackendAdapter.select('rent_bookings', 'select=*&order=created_at.desc&limit=30')
+      ]);
+
+      if (Array.isArray(remoteTrips) && remoteTrips.length) {
+        trips = remoteTrips.map((tr) => ({
+          id: tr.id,
+          date: tr.trip_date || new Date().toISOString().slice(0, 10),
+          from: (tr.route && (tr.route.from || tr.route.en || tr.route.ur)) || 'Bannu',
+          to: (tr.route && (tr.route.to || '')) || 'Peshawar',
+          vehicleType: tr.vehicle_type || 'Coach',
+          vehicleNo: (tr.vehicle_label && tr.vehicle_label.vehicle_no) || tr.organizer || 'BNU',
+          seats: Number(tr.available_seats ?? tr.total_seats ?? 10),
+          contact: tr.phone || '0300-0000000'
+        }));
+      }
+
+      if (Array.isArray(remoteBookings) && remoteBookings.length) {
+        seatBookings = remoteBookings.map((b) => ({
+          id: b.id,
+          vehicleType: b.item_title || 'Transport',
+          mode: (b.details && b.details.mode) || 'terminal',
+          route: (b.details && b.details.route) || 'Bannu',
+          pickup: (b.details && b.details.pickup) || 'Bannu Adda',
+          passengerName: b.customer_name || 'Passenger',
+          passengerPhone: b.customer_phone || '',
+          fare: Number(b.total_amount || 0),
+          seats: Number((b.details && b.details.seats) || 1),
+          status: b.status || 'pending',
+          createdAt: b.created_at ? new Date(b.created_at).getTime() : Date.now(),
+          expiresAt: b.expires_at ? new Date(b.expires_at).getTime() : Date.now() + 1800000
+        }));
+      }
+
+      if (Array.isArray(remoteCars) && remoteCars.length) {
+        rentProviders = remoteCars.map((c) => ({
+          id: c.id,
+          owner: c.vendor_name || 'Bannu Rent-a-Car',
+          phone: c.phone || '0300-0000000',
+          model: c.name || 'Vehicle',
+          plate: c.tag || 'BNU',
+          rate: Number(c.daily_rate || 5000)
+        }));
+      }
+
+      if (Array.isArray(remoteRentLogs) && remoteRentLogs.length) {
+        rentBookings = remoteRentLogs.map((r) => ({
+          id: r.id,
+          days: Number(r.days || 1),
+          startDate: r.start_date || new Date().toISOString().slice(0, 10),
+          destCity: r.dest_city || 'Bannu',
+          dailyRate: Number(r.daily_rate || 0),
+          advance: Number(r.advance || 0),
+          ownerName: r.owner_name || '',
+          ownerPhone: r.owner_phone || '',
+          vehicleNo: r.vehicle_no || '',
+          custName: r.cust_name || '',
+          custPhone: r.cust_phone || '',
+          custCnic: r.cust_cnic || ''
+        }));
+      }
+
+      saveState();
+      renderTrips();
+      renderSeatBookings();
+      renderRentProviders();
+      renderRentLogs();
+    }
+
     // Initialize defaults
     document.addEventListener('DOMContentLoaded', () => {
       const today = new Date().toISOString().slice(0, 10);
@@ -1507,6 +1671,7 @@
       document.getElementById('rentStartDate').value = today;
       updateRentPreview();
       applyLanguage();
+      initSupabaseSync();
     });
   </script>
 </body>
