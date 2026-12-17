@@ -47,7 +47,10 @@
     }
     html[dir="rtl"] body {
       font-family: 'Noto Nastaliq Urdu', 'Inter', system-ui, sans-serif;
-      line-height: 2;
+      line-height: 2.1;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] h4 {
+      line-height: 2.15 !important;
     }
     html[dir="rtl"] .font-sans-num {
       font-family: 'Inter', system-ui, sans-serif;
@@ -90,7 +93,7 @@
   <div id="sidebarBackdrop" onclick="toggleSideDashboard(false)" class="hidden fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"></div>
 
   <!-- SIDE DASHBOARD (Desktop Sticky Sidebar + Mobile Slide-over Drawer) -->
-  <aside id="sideDashboard" class="fixed lg:sticky top-0 inset-y-0 start-0 z-50 w-72 shrink-0 h-screen overflow-y-auto border-e border-gold-400/20 bg-navy-950/95 backdrop-blur-md p-4 flex flex-col justify-between gap-5 transition-transform duration-200 -translate-x-full rtl:translate-x-full lg:translate-x-0 rtl:lg:translate-x-0">
+  <aside id="sideDashboard" class="hidden lg:flex fixed lg:sticky top-0 inset-y-0 start-0 z-50 w-72 shrink-0 h-screen overflow-y-auto border-e border-gold-400/20 bg-navy-950/95 backdrop-blur-md p-4 flex-col justify-between gap-5">
     <div class="space-y-5">
       <!-- Sidebar Header -->
       <div class="flex items-center justify-between gap-2 pb-3 border-b border-white/10">
@@ -1397,10 +1400,12 @@
       const backdrop = document.getElementById('sidebarBackdrop');
       if (!aside || !backdrop) return;
       if (open) {
-        aside.classList.remove('-translate-x-full', 'rtl:translate-x-full');
+        aside.classList.remove('hidden');
+        aside.classList.add('flex');
         backdrop.classList.remove('hidden');
       } else {
-        aside.classList.add('-translate-x-full', 'rtl:translate-x-full');
+        aside.classList.add('hidden');
+        aside.classList.remove('flex');
         backdrop.classList.add('hidden');
       }
     }
