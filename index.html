@@ -442,8 +442,11 @@
       <!-- Hotels & 1-Day Room Rates Grid -->
       <div class="pt-4 border-t border-white/10 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h4 class="text-lg font-extrabold text-gold-300" data-i18n="hotelsRatesHeading">بنوں ہوٹلز — ایک دن کا کمرہ کرایہ اور فوری بکنگ</h4>
-          <span class="text-xs text-slate-400" data-i18n="hotelsRatesSub">سنگل، ڈبل اور فیملی کمرے کا یومیہ ریٹ</span>
+          <div>
+            <h4 class="text-lg font-extrabold text-gold-300" data-i18n="hotelsRatesHeading">بنوں ہوٹلز — ایک دن کا کمرہ کرایہ اور فوری بکنگ</h4>
+            <span class="text-xs text-slate-400" data-i18n="hotelsRatesSub">سنگل، ڈبل اور فیملی کمرے کا یومیہ ریٹ</span>
+          </div>
+          <button type="button" onclick="openHotelBookingModal(null, 'register')" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold cursor-pointer" data-i18n="addHotelQuickBtn">➕ اپنا ہوٹل نام درج کریں</button>
         </div>
         <div id="hotelsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
@@ -814,11 +817,17 @@
         <button type="button" onclick="closeModal('hotelBookingModal')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-white/10 text-slate-300 text-sm font-bold cursor-pointer">✕</button>
       </div>
 
+      <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+        <button type="button" id="hTabBook" onclick="switchHotelTab('book')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 cursor-pointer" data-i18n="tabHotelBook">کمرہ بکنگ فارم</button>
+        <button type="button" id="hTabRegister" onclick="switchHotelTab('register')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="tabHotelRegister">➕ نیا ہوٹل نام درج / رجسٹر کریں</button>
+      </div>
+
+      <div id="hotelPaneBook" class="space-y-5">
       <form id="hotelBookingForm" onsubmit="submitHotelBooking(event)" class="rounded-2xl bg-navy-950/75 border border-white/10 p-5 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs text-slate-300 mb-1" data-i18n="lblSelectHotel">ہوٹل منتخب کریں</label>
-            <select id="hotelSelect" onchange="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white"></select>
+            <select id="hotelSelect" onchange="onHotelSelectChange()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white"></select>
           </div>
           <div>
             <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRoomType">کمرے کی قسم</label>
@@ -828,6 +837,10 @@
               <option value="family" data-i18n="roomFamily">فیملی سوئیٹ (Family)</option>
             </select>
           </div>
+        </div>
+        <div id="customHotelNameWrap" class="hidden">
+          <label class="block text-xs text-gold-300 mb-1" data-i18n="lblCustomHotelName">ہوٹل کا نام خود درج کریں</label>
+          <input id="hotelCustomName" type="text" placeholder="مثلاً: Bannu Palace Hotel / بنوں پیلس ہوٹل" class="w-full rounded-xl bg-navy-900 border border-gold-400/40 px-3 py-2.5 text-sm text-white" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
@@ -880,6 +893,48 @@
       <div class="space-y-3">
         <h4 class="text-base font-bold text-white" data-i18n="hotelBookingsListHeading">ہوٹل روم بکنگز لاگ</h4>
         <div id="hotelBookingsList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+      </div>
+      </div> <!-- End hotelPaneBook -->
+
+      <!-- Register New Hotel Pane -->
+      <div id="hotelPaneRegister" class="hidden space-y-4">
+        <form id="hotelRegisterForm" onsubmit="submitHotelRegistration(event)" class="rounded-2xl bg-navy-950/75 border border-gold-400/25 p-5 space-y-4">
+          <div class="space-y-1">
+            <h4 class="text-base font-bold text-gold-300" data-i18n="regHotelHeading">نیا ہوٹل / گیسٹ ہاؤس نام اور کرایہ درج کریں</h4>
+            <p class="text-xs text-slate-400" data-i18n="regHotelSub">اپنا ہوٹل نام، پتہ، رابطہ نمبر اور سنگل/ڈبل/فیملی کمرے کا یومیہ ریٹ شامل کریں۔</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblRegHotelName">ہوٹل کا نام</label>
+              <input id="regHotelName" type="text" required placeholder="Bannu Star Hotel" class="w-full rounded-xl bg-navy-900 border border-gold-400/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRegHotelArea">علاقہ / پتہ</label>
+              <input id="regHotelArea" type="text" required placeholder="Kohat Road, Bannu" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRegHotelPhone">ہوٹل رابطہ نمبر</label>
+              <input id="regHotelPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRegSingleRate">سنگل روم ریٹ (1 دن PKR)</label>
+              <input id="regHotelSingle" type="number" min="500" value="2000" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblRegDoubleRate">ڈبل روم ریٹ (1 دن PKR)</label>
+              <input id="regHotelDouble" type="number" min="500" value="3500" required class="w-full rounded-xl bg-navy-900 border border-gold-400/40 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRegFamilyRate">فیملی سوئیٹ ریٹ (1 دن PKR)</label>
+              <input id="regHotelFamily" type="number" min="500" value="5500" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+          </div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer" data-i18n="submitRegHotelBtn">
+            ہوٹل فہرست میں شامل کریں
+          </button>
+        </form>
       </div>
     </div>
   </div>
@@ -961,7 +1016,8 @@
       seatBookings: 'bannu_safar_seat_bookings_v2',
       rentProviders: 'bannu_safar_rent_providers_v2',
       rentBookings: 'bannu_safar_rent_bookings_v2',
-      hotelBookings: 'bannu_safar_hotel_bookings_v2'
+      hotelBookings: 'bannu_safar_hotel_bookings_v2',
+      customHotels: 'bannu_safar_custom_hotels_v2'
     };
 
     const BackendAdapter = {
@@ -1085,6 +1141,20 @@
         bookHotelRoomBtn: '🛏️ ہوٹل کمرہ بک کریں',
         hotelsRatesHeading: 'بنوں ہوٹلز — ایک دن کا کمرہ کرایہ اور فوری بکنگ',
         hotelsRatesSub: 'سنگل، ڈبل اور فیملی کمرے کا یومیہ ریٹ',
+        addHotelQuickBtn: '➕ اپنا ہوٹل نام درج کریں',
+        tabHotelBook: 'کمرہ بکنگ فارم',
+        tabHotelRegister: '➕ نیا ہوٹل نام درج / رجسٹر کریں',
+        lblCustomHotelName: 'ہوٹل کا نام خود درج کریں',
+        regHotelHeading: 'نیا ہوٹل / گیسٹ ہاؤس نام اور کرایہ درج کریں',
+        regHotelSub: 'اپنا ہوٹل نام، پتہ، رابطہ نمبر اور سنگل/ڈبل/فیملی کمرے کا یومیہ ریٹ شامل کریں۔',
+        lblRegHotelName: 'ہوٹل کا نام',
+        lblRegHotelArea: 'علاقہ / پتہ',
+        lblRegHotelPhone: 'ہوٹل رابطہ نمبر',
+        lblRegSingleRate: 'سنگل روم ریٹ (1 دن PKR)',
+        lblRegDoubleRate: 'ڈبل روم ریٹ (1 دن PKR)',
+        lblRegFamilyRate: 'فیملی سوئیٹ ریٹ (1 دن PKR)',
+        submitRegHotelBtn: 'ہوٹل فہرست میں شامل کریں',
+        toastHotelRegistered: 'نیا ہوٹل کامیابی سے فہرست میں شامل کر دیا گیا!',
         lblSelectTrip: 'ٹرپ / گاڑی منتخب کریں (لائیو سیٹ میپ)',
         seatMapTitle: 'لائیو سیٹ اسٹیٹس اور باقی سیٹیں',
         legendAvail: 'خالی (دستیاب)',
@@ -1288,6 +1358,20 @@
         bookHotelRoomBtn: '🛏️ Book Hotel Room',
         hotelsRatesHeading: 'Bannu Hotels — 1-Day Room Rates & Instant Booking',
         hotelsRatesSub: 'Daily per-room rates for Single, Double & Family suites',
+        addHotelQuickBtn: '➕ Add / Enter Hotel Name',
+        tabHotelBook: 'Room Booking Form',
+        tabHotelRegister: '➕ Register / Enter Hotel Name',
+        lblCustomHotelName: 'Enter Custom Hotel Name',
+        regHotelHeading: 'Register New Hotel / Guest House Name & Rates',
+        regHotelSub: 'Add any hotel name, address, contact number, and daily Single/Double/Family room rates.',
+        lblRegHotelName: 'Hotel Name',
+        lblRegHotelArea: 'Area / Address',
+        lblRegHotelPhone: 'Hotel Contact Phone',
+        lblRegSingleRate: 'Single Room Rate (1-Day PKR)',
+        lblRegDoubleRate: 'Double Room Rate (1-Day PKR)',
+        lblRegFamilyRate: 'Family Suite Rate (1-Day PKR)',
+        submitRegHotelBtn: 'Add Hotel to List',
+        toastHotelRegistered: 'Hotel registered and added to list!',
         lblSelectTrip: 'Select Trip / Vehicle (Live Seat Map)',
         seatMapTitle: 'Live Seat Map & Remaining Seats',
         legendAvail: 'Available',
@@ -1526,6 +1610,10 @@
     let rentProviders = loadList(STORAGE_KEYS.rentProviders, DEFAULT_PROVIDERS);
     let rentBookings = loadList(STORAGE_KEYS.rentBookings, DEFAULT_RENT_LOGS);
     let hotels = [...DEFAULT_HOTELS];
+    let customHotels = loadList(STORAGE_KEYS.customHotels, []);
+    if (customHotels.length) {
+      hotels = [...customHotels, ...hotels];
+    }
     let hotelBookings = loadList(STORAGE_KEYS.hotelBookings, []);
     let selectedSeatNumbers = [];
 
@@ -1535,6 +1623,7 @@
       localStorage.setItem(STORAGE_KEYS.rentProviders, JSON.stringify(rentProviders));
       localStorage.setItem(STORAGE_KEYS.rentBookings, JSON.stringify(rentBookings));
       localStorage.setItem(STORAGE_KEYS.hotelBookings, JSON.stringify(hotelBookings));
+      localStorage.setItem(STORAGE_KEYS.customHotels, JSON.stringify(customHotels));
       updateStats();
     }
 
@@ -2340,15 +2429,66 @@
       `).join('');
     }
 
-    function openHotelBookingModal(hotelId) {
+    function switchHotelTab(tab) {
+      document.getElementById('hotelPaneBook').classList.toggle('hidden', tab !== 'book');
+      document.getElementById('hotelPaneRegister').classList.toggle('hidden', tab !== 'register');
+      document.getElementById('hTabBook').className = tab === 'book'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gold-400 text-navy-950 cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+      document.getElementById('hTabRegister').className = tab === 'register'
+        ? 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500 text-navy-950 cursor-pointer'
+        : 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+    }
+
+    function openHotelBookingModal(hotelId, tab = 'book') {
       const sel = document.getElementById('hotelSelect');
-      sel.innerHTML = hotels.map((h) => `<option value="${h.id}">${currentLang === 'ur' ? h.ur : h.en} (Double: ${Number(h.rates.double || 3500).toLocaleString()} PKR/day)</option>`).join('');
+      sel.innerHTML = hotels.map((h) => `<option value="${h.id}">${currentLang === 'ur' ? h.ur : h.en} (Double: ${Number(h.rates.double || 3500).toLocaleString()} PKR/day)</option>`).join('') +
+        `<option value="__custom__">${currentLang === 'ur' ? '➕ دیگر / ہوٹل کا نام خود درج کریں' : '➕ Other / Enter Custom Hotel Name'}</option>`;
       if (hotelId && hotels.some((h) => h.id === hotelId)) {
         sel.value = hotelId;
       }
-      updateHotelRatePreview(true);
+      onHotelSelectChange();
       renderHotelBookings();
+      switchHotelTab(tab);
       openModal('hotelBookingModal');
+    }
+
+    function onHotelSelectChange() {
+      const sel = document.getElementById('hotelSelect');
+      const wrap = document.getElementById('customHotelNameWrap');
+      const customInp = document.getElementById('hotelCustomName');
+      const isCustom = sel && sel.value === '__custom__';
+      if (wrap) wrap.classList.toggle('hidden', !isCustom);
+      if (customInp) customInp.required = isCustom;
+      updateHotelRatePreview(true);
+    }
+
+    async function submitHotelRegistration(e) {
+      e.preventDefault();
+      const name = document.getElementById('regHotelName').value.trim();
+      const area = document.getElementById('regHotelArea').value.trim();
+      const phone = document.getElementById('regHotelPhone').value.trim();
+      const single = Number(document.getElementById('regHotelSingle').value) || 2000;
+      const doubleRate = Number(document.getElementById('regHotelDouble').value) || 3500;
+      const family = Number(document.getElementById('regHotelFamily').value) || 5500;
+
+      const newHotel = {
+        id: 'ht-' + Date.now(),
+        ur: name,
+        en: name,
+        areaUr: area,
+        areaEn: area,
+        phone,
+        pinId: 'kohati_hotel',
+        rates: { single, double: doubleRate, family }
+      };
+      customHotels.unshift(newHotel);
+      hotels.unshift(newHotel);
+      saveState();
+      renderHotelsGrid();
+      e.target.reset();
+      openHotelBookingModal(newHotel.id, 'book');
+      showToast(t('toastHotelRegistered'));
     }
 
     function adjustHotelRate(delta) {
@@ -2365,7 +2505,7 @@
       const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
       const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
       const hotel = hotels.find((h) => h.id === hotelId) || hotels[0];
-      const defaultRate = Number((hotel && hotel.rates && hotel.rates[roomType]) || 3500);
+      const defaultRate = hotelId === '__custom__' ? 3500 : Number((hotel && hotel.rates && hotel.rates[roomType]) || 3500);
       const rateInp = document.getElementById('hotelDailyRateInput');
       if (syncDefault && rateInp) {
         rateInp.value = String(defaultRate);
@@ -2379,6 +2519,10 @@
     async function submitHotelBooking(e) {
       e.preventDefault();
       const { hotel, dailyRate, total } = updateHotelRatePreview(false);
+      const selVal = document.getElementById('hotelSelect').value;
+      const customName = document.getElementById('hotelCustomName').value.trim();
+      const chosenHotelName = selVal === '__custom__' ? (customName || 'Custom Hotel') : (currentLang === 'ur' ? hotel.ur : hotel.en);
+      const chosenHotelId = selVal === '__custom__' ? 'custom' : hotel.id;
       const roomType = document.getElementById('hotelRoomType').value;
       const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
       const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
@@ -2389,8 +2533,8 @@
 
       const hb = {
         id: 'hb-' + Date.now(),
-        hotelId: hotel.id,
-        hotelName: currentLang === 'ur' ? hotel.ur : hotel.en,
+        hotelId: chosenHotelId,
+        hotelName: chosenHotelName,
         roomType,
         dailyRate,
         days,
@@ -2404,8 +2548,8 @@
 
       const res = await BackendAdapter.insert('bookings', {
         booking_type: 'hotel_room',
-        ref_id: hotel.id,
-        item_title: `${hotel.en} (${roomType})`,
+        ref_id: chosenHotelId,
+        item_title: `${chosenHotelName} (${roomType})`,
         customer_name: guestName,
         customer_phone: guestPhone,
         details: { roomType, dailyRate, days, rooms, checkIn, guestCnic },
