@@ -765,10 +765,14 @@
       </div>
 
       <!-- Rent Pane 3: Tracking Log -->
-      <div id="rentPaneLog" class="hidden space-y-3">
+      <div id="rentPaneLog" class="hidden space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <h4 class="text-base font-bold text-white" data-i18n="rentLogHeading">رینٹ اے کار ٹریکنگ لاگ (فعال دن اور کرایہ)</h4>
-          <button type="button" onclick="printAllRentLogs()" class="px-3.5 py-1.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer" data-i18n="printAllRentBtn">🖨️ تمام رینٹل پرنٹ کریں</button>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="rentFilterActiveBtn" onclick="setRentLogFilter('active')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-navy-950 cursor-pointer" data-i18n="rentShowActiveBtn">فعال گاڑیاں</button>
+            <button type="button" id="rentFilterHistoryBtn" onclick="setRentLogFilter('returned')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="rentShowHistoryBtn">مکمل / محفوظ ریکارڈ</button>
+            <button type="button" onclick="printAllRentLogs()" class="px-3.5 py-1.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer" data-i18n="printAllRentBtn">🖨️ تمام رینٹل پرنٹ کریں</button>
+          </div>
         </div>
         <div id="rentTrackingLog" class="space-y-3"></div>
       </div>
@@ -1120,6 +1124,12 @@
         navAdminPanel: 'ایڈمن سسٹم (Admin)',
         adminBtnShort: 'ایڈمن',
         printAllRentBtn: '🖨️ تمام رینٹل پرنٹ کریں',
+        rentShowActiveBtn: 'فعال گاڑیاں',
+        rentShowHistoryBtn: 'مکمل / محفوظ ریکارڈ',
+        rentReturnBtn: '✅ واپسی مکمل / ڈیش بورڈ سے ختم کریں',
+        rentTimeUpBadge: '⏰ وقت پورا ہو گیا (واپسی متوقع)',
+        rentReturnedBadge: '✅ واپس آ گئی / محفوظ ریکارڈ',
+        toastRentReturned: 'گاڑی کی واپسی اور مکمل دن/وقت ڈیٹا میں محفوظ ہو گئے، اور فعال ڈیش بورڈ سے ختم کر دی گئی!',
         printReceiptBtn: '🖨️ پرنٹ رسید',
         adminModalTag: 'ایڈمن کنٹرول سسٹم • Admin Portal',
         adminModalTitle: 'ایڈمن ڈیش بورڈ اور مینجمنٹ',
@@ -1317,6 +1327,12 @@
         navAdminPanel: 'Admin System',
         adminBtnShort: 'Admin',
         printAllRentBtn: '🖨️ Print All Rentals',
+        rentShowActiveBtn: 'Active Rentals',
+        rentShowHistoryBtn: 'Returned / Saved History',
+        rentReturnBtn: '✅ Returned / Remove from Dashboard',
+        rentTimeUpBadge: '⏰ Duration Completed (Due Back)',
+        rentReturnedBadge: '✅ Returned & Saved in Data',
+        toastRentReturned: 'Vehicle return, days & timestamp saved in full data and removed from active dashboard!',
         printReceiptBtn: '🖨️ Print Receipt',
         adminModalTag: 'Admin Control System • Bannu Safar',
         adminModalTitle: 'Admin Dashboard & Management',
@@ -1479,7 +1495,10 @@
         vehicleNo: 'BNU-9012',
         custName: 'Kamranullah',
         custPhone: '0312-5551234',
-        custCnic: '11101-4589123-1'
+        custCnic: '11101-4589123-1',
+        status: 'active',
+        actualDays: 2,
+        returnedAt: null
       }
     ];
 
@@ -1489,6 +1508,7 @@
     let currentLang = localStorage.getItem(STORAGE_KEYS.lang) || 'ur';
     let selectedServiceId = 'shaheen';
     let currentGpsFilter = 'all';
+    let currentRentLogFilter = 'active';
 
     function loadList(key, fallback) {
       try {
@@ -2001,7 +2021,10 @@
         vehicleNo: document.getElementById('rentVehicleNo').value.trim().toUpperCase(),
         custName: document.getElementById('rentCustName').value.trim(),
         custPhone: document.getElementById('rentCustPhone').value.trim(),
-        custCnic: document.getElementById('rentCustCnic').value.trim()
+        custCnic: document.getElementById('rentCustCnic').value.trim(),
+        status: 'active',
+        actualDays: 1,
+        returnedAt: null
       };
       rentBookings.unshift(log);
       saveState();
@@ -2025,9 +2048,63 @@
       document.getElementById('rentDailyRate').value = '6000';
       document.getElementById('rentAdvance').value = '5000';
       updateRentPreview();
-      renderRentLogs();
+      setRentLogFilter('active');
       switchRentTab('log');
       showToast(t('toastRentBooked'));
+    }
+
+    function setRentLogFilter(filter) {
+      currentRentLogFilter = filter;
+      const aBtn = document.getElementById('rentFilterActiveBtn');
+      const hBtn = document.getElementById('rentFilterHistoryBtn');
+      if (aBtn && hBtn) {
+        aBtn.className = filter === 'active'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500 text-navy-950 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+        hBtn.className = filter === 'returned'
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+      }
+      renderRentLogs();
+    }
+
+    async function completeRentBooking(id) {
+      const r = rentBookings.find((x) => x.id === id);
+      if (!r || r.status === 'returned') return;
+      const actualDays = calcActiveDays(r.startDate);
+      const returnedAt = new Date().toISOString();
+      r.status = 'returned';
+      r.actualDays = actualDays;
+      r.returnedAt = returnedAt;
+      saveState();
+
+      await BackendAdapter.insert('bookings', {
+        booking_type: 'rent_history',
+        ref_id: r.id,
+        item_title: `${r.companyName || r.ownerName} (${r.vehicleNo})`,
+        customer_name: r.custName,
+        customer_phone: r.custPhone,
+        details: {
+          companyName: r.companyName,
+          vehicleNo: r.vehicleNo,
+          destCity: r.destCity,
+          startDate: r.startDate,
+          bookedDays: r.days,
+          actualDays,
+          dailyRate: r.dailyRate,
+          advance: r.advance,
+          returnedAt,
+          custCnic: r.custCnic
+        },
+        total_amount: Math.max(actualDays, r.days) * r.dailyRate,
+        status: 'returned',
+        expires_at: returnedAt,
+        confirmed_at: returnedAt
+      });
+
+      renderRentLogs();
+      if (adminUnlocked) renderAdminWorkspace();
+      showToast(t('toastRentReturned'));
     }
 
     async function submitRentProvider(e) {
@@ -2113,21 +2190,38 @@
 
     function renderRentLogs() {
       const el = document.getElementById('rentTrackingLog');
-      el.innerHTML = rentBookings.map((r) => {
-        const activeDays = calcActiveDays(r.startDate);
+      const filtered = rentBookings.filter((r) => {
+        const st = r.status || 'active';
+        return currentRentLogFilter === 'returned' ? st === 'returned' : st !== 'returned';
+      });
+      if (!filtered.length) {
+        el.innerHTML = `<div class="rounded-2xl bg-navy-950/60 border border-white/10 p-4 text-xs text-slate-400 text-center">${
+          currentRentLogFilter === 'returned'
+            ? (currentLang === 'ur' ? 'ابھی کوئی مکمل رینٹل ریکارڈ محفوظ نہیں۔' : 'No returned/archived rental records yet.')
+            : (currentLang === 'ur' ? 'ابھی کوئی فعال رینٹ اے کار بکنگ نہیں۔' : 'No active Rent-a-Car bookings on dashboard.')
+        }</div>`;
+        return;
+      }
+      el.innerHTML = filtered.map((r) => {
+        const isReturned = r.status === 'returned';
+        const activeDays = isReturned ? (r.actualDays || calcActiveDays(r.startDate)) : calcActiveDays(r.startDate);
+        const isTimeUp = !isReturned && activeDays >= r.days;
         const total = r.days * r.dailyRate;
         const remaining = Math.max(0, total - r.advance);
+        const retTimeText = r.returnedAt ? new Date(r.returnedAt).toLocaleString() : '';
         return `
-          <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-2.5">
+          <div class="rounded-2xl bg-navy-950/80 border ${isTimeUp ? 'border-rose-500/45' : 'border-white/10'} p-4 space-y-2.5">
             <div class="flex items-center justify-between flex-wrap gap-2">
               <div class="space-y-1">
                 ${r.companyName ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] font-bold text-gold-300">🏢 ${r.companyName}</span>` : ''}
                 <div class="text-sm font-extrabold text-white">🚘 ${r.vehicleNo} → <span class="text-gold-300">${r.destCity}</span></div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-sans-num">
                   ${currentLang === 'ur' ? `فعال دن: ${activeDays} / ${r.days}` : `Active Day: ${activeDays} of ${r.days}`}
                 </span>
+                ${isTimeUp ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40">${t('rentTimeUpBadge')}</span>` : ''}
+                ${isReturned ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">${t('rentReturnedBadge')}</span>` : ''}
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-300">
@@ -2136,8 +2230,14 @@
               <div>${currentLang === 'ur' ? 'کسٹمر CNIC:' : 'Customer CNIC:'} <strong class="text-gold-300 font-sans-num">${r.custCnic}</strong></div>
             </div>
             <div class="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-white/10">
-              <div class="text-xs text-slate-400">${currentLang === 'ur' ? 'کسٹمر:' : 'Customer:'} ${r.custName} (<span class="font-sans-num">${r.custPhone}</span>) • ${currentLang === 'ur' ? 'آغاز:' : 'Start:'} <span class="font-sans-num">${r.startDate}</span></div>
-              <button type="button" onclick="printRentReceipt('${r.id}')" class="px-3 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer">${t('printReceiptBtn')}</button>
+              <div class="text-xs text-slate-400">
+                ${currentLang === 'ur' ? 'کسٹمر:' : 'Customer:'} ${r.custName} (<span class="font-sans-num">${r.custPhone}</span>) • ${currentLang === 'ur' ? 'آغاز:' : 'Start:'} <span class="font-sans-num">${r.startDate}</span>
+                ${retTimeText ? ` • ${currentLang === 'ur' ? 'واپسی:' : 'Returned:'} <span class="font-sans-num text-emerald-300">${retTimeText}</span>` : ''}
+              </div>
+              <div class="flex flex-wrap gap-2">
+                ${!isReturned ? `<button type="button" onclick="completeRentBooking('${r.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-navy-950 text-xs font-extrabold cursor-pointer">${t('rentReturnBtn')}</button>` : ''}
+                <button type="button" onclick="printRentReceipt('${r.id}')" class="px-3 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer">${t('printReceiptBtn')}</button>
+              </div>
             </div>
           </div>
         `;
@@ -2515,8 +2615,9 @@
           <div class="text-xs font-bold text-emerald-400 pt-2">Rent-a-Car Booking Logs (${rentBookings.length})</div>
           ${rentBookings.map((r) => `
             <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs flex-wrap">
-              <div><strong>${r.companyName || r.ownerName}</strong> • ${r.vehicleNo} → ${r.destCity} • ${r.custName} (${r.custCnic}) • ${(r.days * r.dailyRate).toLocaleString()} PKR</div>
+              <div><strong>${r.companyName || r.ownerName}</strong> • ${r.vehicleNo} → ${r.destCity} • ${r.custName} (${r.custCnic}) • ${(r.days * r.dailyRate).toLocaleString()} PKR • <span class="${r.status === 'returned' ? 'text-sky-300' : 'text-emerald-400'}">${r.status === 'returned' ? 'Returned' : 'Active'}</span></div>
               <div class="flex gap-1.5">
+                ${r.status !== 'returned' ? `<button type="button" onclick="completeRentBooking('${r.id}')" class="px-2.5 py-1 rounded bg-emerald-500 text-navy-950 font-bold cursor-pointer">✅ Returned</button>` : ''}
                 <button type="button" onclick="printRentReceipt('${r.id}')" class="px-2.5 py-1 rounded bg-gold-400 text-navy-950 font-bold cursor-pointer">🖨️ Print</button>
                 <button type="button" onclick="adminDeleteItem('rentLog','${r.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
               </div>
@@ -2591,10 +2692,11 @@
 
     function updateStats() {
       const activeBookings = seatBookings.filter((b) => b.status === 'pending' || b.status === 'confirmed').length;
+      const activeRentalsCount = rentBookings.filter((r) => (r.status || 'active') !== 'returned').length;
       const totalRemainingSeats = trips.reduce((acc, tr) => acc + Math.max(0, Number(tr.seats || 0)), 0);
       document.getElementById('statRemainingSeats').textContent = String(totalRemainingSeats);
       document.getElementById('statActiveBookings').textContent = String(activeBookings);
-      document.getElementById('statActiveRentals').textContent = String(rentBookings.length);
+      document.getElementById('statActiveRentals').textContent = String(activeRentalsCount);
       document.getElementById('statHotelBookings').textContent = String(hotelBookings.length);
       const sideSeatsEl = document.getElementById('sideStatSeats');
       const sideBookingsEl = document.getElementById('sideStatBookings');
@@ -2604,18 +2706,19 @@
         ? `${trips.length} ٹرپس • ${totalRemainingSeats} باقی سیٹیں`
         : `${trips.length} Trips • ${totalRemainingSeats} Seats Left`;
       document.getElementById('card2LiveMeta').textContent = currentLang === 'ur'
-        ? `${rentProviders.length} گاڑیاں • ${rentBookings.length} رینٹل لاگز`
-        : `${rentProviders.length} Vehicles • ${rentBookings.length} Rental Logs`;
+        ? `${rentProviders.length} گاڑیاں • ${activeRentalsCount} فعال رینٹل (${rentBookings.length} کل)`
+        : `${rentProviders.length} Vehicles • ${activeRentalsCount} Active (${rentBookings.length} Total)`;
     }
 
     async function initSupabaseSync() {
-      const [remoteTrips, remoteBookings, remoteCars, remoteRentLogs, remoteHotels, remoteHotelBookings] = await Promise.all([
+      const [remoteTrips, remoteBookings, remoteCars, remoteRentLogs, remoteHotels, remoteHotelBookings, remoteRentHistory] = await Promise.all([
         BackendAdapter.select('live_trips', 'select=*&order=created_at.desc&limit=30'),
         BackendAdapter.select('bookings', 'select=*&booking_type=eq.transport_seat&order=created_at.desc&limit=30'),
         BackendAdapter.select('rent_cars', 'select=*&order=created_at.desc&limit=30'),
         BackendAdapter.select('rent_bookings', 'select=*&order=created_at.desc&limit=30'),
         BackendAdapter.select('hotels', 'select=*&order=created_at.asc&limit=20'),
-        BackendAdapter.select('bookings', 'select=*&booking_type=eq.hotel_room&order=created_at.desc&limit=30')
+        BackendAdapter.select('bookings', 'select=*&booking_type=eq.hotel_room&order=created_at.desc&limit=30'),
+        BackendAdapter.select('bookings', 'select=*&booking_type=eq.rent_history&order=created_at.desc&limit=30')
       ]);
 
       if (Array.isArray(remoteTrips) && remoteTrips.length) {
@@ -2669,9 +2772,16 @@
       }
 
       if (Array.isArray(remoteRentLogs) && remoteRentLogs.length) {
+        const returnedMap = {};
+        if (Array.isArray(remoteRentHistory)) {
+          remoteRentHistory.forEach((h) => {
+            if (h.ref_id) returnedMap[h.ref_id] = h.details || {};
+          });
+        }
         rentBookings = remoteRentLogs.map((r) => {
           const rawOwner = r.owner_name || '';
           const parts = rawOwner.includes('—') ? rawOwner.split('—').map((s) => s.trim()) : ['', rawOwner];
+          const retInfo = returnedMap[r.id];
           return {
             id: r.id,
             companyName: parts[0],
@@ -2685,7 +2795,10 @@
             vehicleNo: r.vehicle_no || '',
             custName: r.cust_name || '',
             custPhone: r.cust_phone || '',
-            custCnic: r.cust_cnic || ''
+            custCnic: r.cust_cnic || '',
+            status: retInfo ? 'returned' : 'active',
+            actualDays: retInfo ? Number(retInfo.actualDays || r.days || 1) : calcActiveDays(r.start_date || new Date().toISOString().slice(0, 10)),
+            returnedAt: retInfo ? (retInfo.returnedAt || null) : null
           };
         });
       }
