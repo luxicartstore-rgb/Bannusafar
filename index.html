@@ -153,6 +153,10 @@
         <button type="button" onclick="openModal('tourismModal'); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-white/10 text-slate-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
           <span class="flex items-center gap-2"><span>🏞️</span><span data-i18n="navTourism">سیاحت اور مقامی گائیڈ</span></span>
         </button>
+
+        <button type="button" onclick="openAdminModal(); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>🛡️</span><span data-i18n="navAdminPanel">ایڈمن سسٹم (Admin)</span></span>
+        </button>
       </nav>
     </div>
 
@@ -197,6 +201,10 @@
         <button type="button" onclick="openModal('transportModal')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span>🚌</span>
           <span data-i18n="quickBookBtn">فوری سیٹ بکنگ</span>
+        </button>
+        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>🛡️</span>
+          <span data-i18n="adminBtnShort">ایڈمن</span>
         </button>
       </div>
     </div>
@@ -758,7 +766,10 @@
 
       <!-- Rent Pane 3: Tracking Log -->
       <div id="rentPaneLog" class="hidden space-y-3">
-        <h4 class="text-base font-bold text-white" data-i18n="rentLogHeading">رینٹ اے کار ٹریکنگ لاگ (فعال دن اور کرایہ)</h4>
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h4 class="text-base font-bold text-white" data-i18n="rentLogHeading">رینٹ اے کار ٹریکنگ لاگ (فعال دن اور کرایہ)</h4>
+          <button type="button" onclick="printAllRentLogs()" class="px-3.5 py-1.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer" data-i18n="printAllRentBtn">🖨️ تمام رینٹل پرنٹ کریں</button>
+        </div>
         <div id="rentTrackingLog" class="space-y-3"></div>
       </div>
     </div>
@@ -865,6 +876,64 @@
       <div class="space-y-3">
         <h4 class="text-base font-bold text-white" data-i18n="hotelBookingsListHeading">ہوٹل روم بکنگز لاگ</h4>
         <div id="hotelBookingsList" class="space-y-2.5 max-h-72 overflow-y-auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: ADMIN CONTROL SYSTEM                                         -->
+  <!-- ===================================================================== -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 modal-backdrop p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-5xl mx-auto glass-card rounded-3xl p-5 sm:p-7 space-y-6 my-4">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold text-rose-400" data-i18n="adminModalTag">ایڈمن کنٹرول سسٹم • Admin Portal</span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white" data-i18n="adminModalTitle">ایڈمن ڈیش بورڈ اور مینجمنٹ</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="adminPrintSummaryBtn" type="button" onclick="printAdminSummary()" class="hidden px-3 py-1.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer" data-i18n="printReportBtn">🖨️ رپورٹ پرنٹ</button>
+          <button id="adminLockBtn" type="button" onclick="lockAdmin()" class="hidden px-3 py-1.5 rounded-xl bg-navy-800 border border-white/15 text-slate-300 text-xs font-bold cursor-pointer" data-i18n="adminLockBtn">🔒 لاک کریں</button>
+          <button type="button" onclick="closeModal('adminModal')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-white/10 text-slate-300 text-sm font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Admin Login Gate -->
+      <form id="adminLoginGate" onsubmit="unlockAdmin(event)" class="max-w-md mx-auto rounded-2xl bg-navy-950/80 border border-gold-400/30 p-5 space-y-4 text-center">
+        <div class="text-3xl">🛡️</div>
+        <h4 class="text-base font-extrabold text-white" data-i18n="adminLoginHeading">ایڈمن پینل کھولنے کے لیے پن درج کریں</h4>
+        <p class="text-xs text-slate-400" data-i18n="adminPinHint">ڈیفالٹ ایڈمن پن: 1122</p>
+        <input id="adminPinInput" type="password" required placeholder="PIN (1122)" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white text-center font-sans-num" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer" data-i18n="adminUnlockBtn">ایڈمن پینل کھولیں</button>
+      </form>
+
+      <!-- Admin Workspace -->
+      <div id="adminWorkspace" class="hidden space-y-5">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-slate-400" data-i18n="admStatTrips">کل ٹرپس / سیٹ بکنگ</div>
+            <div id="admStatTripsVal" class="text-base font-extrabold text-emerald-400 font-sans-num mt-0.5">0 / 0</div>
+          </div>
+          <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-slate-400" data-i18n="admStatRentCompanies">رینٹ اے کار کمپنیاں</div>
+            <div id="admStatRentCompVal" class="text-base font-extrabold text-gold-300 font-sans-num mt-0.5">0</div>
+          </div>
+          <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-slate-400" data-i18n="admStatRentRev">رینٹ اے کار کل رقم</div>
+            <div id="admStatRentRevVal" class="text-base font-extrabold text-emerald-400 font-sans-num mt-0.5">0 PKR</div>
+          </div>
+          <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 text-center">
+            <div class="text-[11px] text-slate-400" data-i18n="admStatHotelRev">ہوٹل روم بکنگز</div>
+            <div id="admStatHotelVal" class="text-base font-extrabold text-gold-400 font-sans-num mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2 border-b border-white/10 pb-3">
+          <button type="button" id="aTabRent" onclick="switchAdminTab('rent')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 cursor-pointer" data-i18n="admTabRent">رینٹ اے کار مینجمنٹ</button>
+          <button type="button" id="aTabTransport" onclick="switchAdminTab('transport')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="admTabTransport">ٹرانسپورٹ و سیٹ بکنگ</button>
+          <button type="button" id="aTabHotels" onclick="switchAdminTab('hotels')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="admTabHotels">ہوٹل بکنگز</button>
+        </div>
+
+        <div id="adminPaneContent" class="space-y-3 max-h-[420px] overflow-y-auto"></div>
       </div>
     </div>
   </div>
@@ -1048,6 +1117,26 @@
         navHotelBooking: 'ہوٹل روم بکنگ و ریٹ',
         navGpsMap: 'جی پی ایس اور میپس',
         navTourism: 'سیاحت اور مقامی گائیڈ',
+        navAdminPanel: 'ایڈمن سسٹم (Admin)',
+        adminBtnShort: 'ایڈمن',
+        printAllRentBtn: '🖨️ تمام رینٹل پرنٹ کریں',
+        printReceiptBtn: '🖨️ پرنٹ رسید',
+        adminModalTag: 'ایڈمن کنٹرول سسٹم • Admin Portal',
+        adminModalTitle: 'ایڈمن ڈیش بورڈ اور مینجمنٹ',
+        printReportBtn: '🖨️ رپورٹ پرنٹ',
+        adminLockBtn: '🔒 لاک کریں',
+        adminLoginHeading: 'ایڈمن پینل کھولنے کے لیے پن درج کریں',
+        adminPinHint: 'ڈیفالٹ ایڈمن پن: 1122',
+        adminUnlockBtn: 'ایڈمن پینل کھولیں',
+        admStatTrips: 'کل ٹرپس / سیٹ بکنگ',
+        admStatRentCompanies: 'رینٹ اے کار کمپنیاں',
+        admStatRentRev: 'رینٹ اے کار کل رقم',
+        admStatHotelRev: 'ہوٹل روم بکنگز',
+        admTabRent: 'رینٹ اے کار مینجمنٹ',
+        admTabTransport: 'ٹرانسپورٹ و سیٹ بکنگ',
+        admTabHotels: 'ہوٹل بکنگز',
+        toastAdminWrongPin: 'غلط پن! ڈیفالٹ پن 1122 درج کریں۔',
+        toastDeleted: 'ریکارڈ حذف کر دیا گیا!',
         sideEmergencyTitle: 'ہنگامی ہیلپ لائن',
         sideSupabaseLive: 'Supabase لائیو منسلک ہے',
         selectServiceLabel: 'ٹرانسپورٹ سروس منتخب کریں:',
@@ -1225,6 +1314,26 @@
         navHotelBooking: 'Hotel Room & Daily Rate',
         navGpsMap: 'GPS & Live Maps',
         navTourism: 'Tourism & Local Guide',
+        navAdminPanel: 'Admin System',
+        adminBtnShort: 'Admin',
+        printAllRentBtn: '🖨️ Print All Rentals',
+        printReceiptBtn: '🖨️ Print Receipt',
+        adminModalTag: 'Admin Control System • Bannu Safar',
+        adminModalTitle: 'Admin Dashboard & Management',
+        printReportBtn: '🖨️ Print Report',
+        adminLockBtn: '🔒 Lock',
+        adminLoginHeading: 'Enter Admin PIN to Unlock',
+        adminPinHint: 'Default Admin PIN: 1122',
+        adminUnlockBtn: 'Unlock Admin Panel',
+        admStatTrips: 'Trips / Seat Bookings',
+        admStatRentCompanies: 'Rent-a-Car Companies',
+        admStatRentRev: 'Rent-a-Car Revenue',
+        admStatHotelRev: 'Hotel Bookings',
+        admTabRent: 'Rent-a-Car Management',
+        admTabTransport: 'Transport & Seats',
+        admTabHotels: 'Hotel Bookings',
+        toastAdminWrongPin: 'Invalid PIN! Default PIN is 1122.',
+        toastDeleted: 'Record deleted!',
         sideEmergencyTitle: 'Emergency Helpline',
         sideSupabaseLive: 'Supabase Live Connected',
         selectServiceLabel: 'Choose Transport Service:',
@@ -1807,12 +1916,12 @@
           ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/35">${t('statusExpired')}</span>`
           : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-400/20 text-gold-300 border border-gold-400/35">${t('statusPending')} • <span class="font-sans-num" data-timer-id="${b.id}">${timerText}</span></span>`;
 
-        const actions = b.status === 'pending'
-          ? `<div class="flex flex-wrap gap-2 pt-2">
-               <button type="button" onclick="confirmSeatBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-navy-950 text-xs font-extrabold cursor-pointer">${t('confirmBtn')}</button>
-               <button type="button" onclick="releaseSeatBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">${t('releaseBtn')}</button>
-             </div>`
-          : '';
+        const actions = `
+          <div class="flex flex-wrap gap-2 pt-2">
+            ${b.status === 'pending' ? `<button type="button" onclick="confirmSeatBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-navy-950 text-xs font-extrabold cursor-pointer">${t('confirmBtn')}</button>
+               <button type="button" onclick="releaseSeatBooking('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-300 text-xs font-bold cursor-pointer">${t('releaseBtn')}</button>` : ''}
+            <button type="button" onclick="printSeatReceipt('${b.id}')" class="px-3 py-1.5 rounded-lg bg-gold-400/20 hover:bg-gold-400/35 border border-gold-400/40 text-gold-300 text-xs font-bold cursor-pointer">${t('printReceiptBtn')}</button>
+          </div>`;
 
         return `
           <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-2">
@@ -2026,7 +2135,10 @@
               <div>${currentLang === 'ur' ? 'مالک/ڈرائیور:' : 'Owner:'} <strong class="text-white">${r.ownerName}</strong> (<span class="font-sans-num">${r.ownerPhone}</span>)</div>
               <div>${currentLang === 'ur' ? 'کسٹمر CNIC:' : 'Customer CNIC:'} <strong class="text-gold-300 font-sans-num">${r.custCnic}</strong></div>
             </div>
-            <div class="text-xs text-slate-400">${currentLang === 'ur' ? 'کسٹمر:' : 'Customer:'} ${r.custName} (<span class="font-sans-num">${r.custPhone}</span>) • ${currentLang === 'ur' ? 'آغاز:' : 'Start:'} <span class="font-sans-num">${r.startDate}</span></div>
+            <div class="flex items-center justify-between flex-wrap gap-2 pt-1 border-t border-white/10">
+              <div class="text-xs text-slate-400">${currentLang === 'ur' ? 'کسٹمر:' : 'Customer:'} ${r.custName} (<span class="font-sans-num">${r.custPhone}</span>) • ${currentLang === 'ur' ? 'آغاز:' : 'Start:'} <span class="font-sans-num">${r.startDate}</span></div>
+              <button type="button" onclick="printRentReceipt('${r.id}')" class="px-3 py-1.5 rounded-lg bg-gold-400 hover:bg-gold-500 text-navy-950 text-xs font-extrabold cursor-pointer">${t('printReceiptBtn')}</button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2224,14 +2336,257 @@
         return;
       }
       el.innerHTML = hotelBookings.map((hb) => `
-        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 space-y-1.5">
+        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-3.5 space-y-2">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div class="text-sm font-extrabold text-white">🏨 ${hb.hotelName} (${hb.roomType.toUpperCase()})</div>
             <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-sans-num">${hb.dailyRate.toLocaleString()} PKR/day • Total: ${hb.total.toLocaleString()} PKR</span>
           </div>
-          <div class="text-xs text-slate-300">${hb.guestName} (<span class="font-sans-num">${hb.guestPhone}</span>) • ${hb.days} ${currentLang === 'ur' ? 'دن' : 'day(s)'}, ${hb.rooms} ${currentLang === 'ur' ? 'کمرے' : 'room(s)'} • <span class="font-sans-num">${hb.checkIn}</span></div>
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="text-xs text-slate-300">${hb.guestName} (<span class="font-sans-num">${hb.guestPhone}</span>) • ${hb.days} ${currentLang === 'ur' ? 'دن' : 'day(s)'}, ${hb.rooms} ${currentLang === 'ur' ? 'کمرے' : 'room(s)'} • <span class="font-sans-num">${hb.checkIn}</span></div>
+            <button type="button" onclick="printHotelReceipt('${hb.id}')" class="px-3 py-1 rounded-lg bg-gold-400/20 hover:bg-gold-400/35 border border-gold-400/40 text-gold-300 text-xs font-bold cursor-pointer">${t('printReceiptBtn')}</button>
+          </div>
         </div>
       `).join('');
+    }
+
+    // =========================================================================
+    // Print Receipt Engine & Admin Control System
+    // =========================================================================
+    function openPrintWindow(title, bodyHtml) {
+      const win = window.open('', '_blank', 'width=820,height=720');
+      if (!win) {
+        showToast('Please allow popups to print receipt.');
+        return;
+      }
+      win.document.write(`<!DOCTYPE html>
+<html lang="${currentLang}" dir="${currentLang === 'ur' ? 'rtl' : 'ltr'}">
+<head>
+  <meta charset="UTF-8" />
+  <title>${title}</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; color: #0f172a; background: #fff; }
+    .hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #072216; padding-bottom: 12px; margin-bottom: 16px; }
+    .brand { font-size: 20px; font-weight: 800; color: #072216; }
+    .sub { font-size: 12px; color: #475569; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 13px; text-align: start; }
+    th { background: #f1f5f9; font-weight: 700; }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; background: #ecfdf5; border: 1px solid #10b981; color: #065f46; font-weight: 700; font-size: 12px; }
+    .sign { display: flex; justify-content: space-between; margin-top: 36px; font-size: 12px; color: #334155; }
+    @media print { .no-print { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="hdr">
+    <div>
+      <div class="brand">Bannu Safar | بنوں سفر</div>
+      <div class="sub">${title} • ${new Date().toLocaleString()}</div>
+    </div>
+    <button class="no-print" onclick="window.print()" style="padding:8px 16px;background:#072216;color:#fbbf24;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">🖨️ Print</button>
+  </div>
+  ${bodyHtml}
+  <div class="sign">
+    <div>Customer Signature: ___________________</div>
+    <div>Authorized / Company Stamp: ___________________</div>
+  </div>
+  <script>setTimeout(() => window.print(), 300);</script>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    function printRentReceipt(id) {
+      const r = rentBookings.find((x) => x.id === id);
+      if (!r) return;
+      const total = r.days * r.dailyRate;
+      const remaining = Math.max(0, total - r.advance);
+      const activeDays = calcActiveDays(r.startDate);
+      openPrintWindow('Rent-a-Car Receipt / رسید رینٹ اے کار', `
+        <div class="badge">🏢 ${r.companyName || r.ownerName}</div>
+        <table>
+          <tr><th>Receipt ID</th><td>${r.id}</td><th>Vehicle Number</th><td><strong>${r.vehicleNo}</strong></td></tr>
+          <tr><th>Destination City</th><td>${r.destCity}</td><th>Start Date</th><td>${r.startDate}</td></tr>
+          <tr><th>Duration / Active Days</th><td>${r.days} Days (Active: ${activeDays})</td><th>Daily Rate</th><td>${r.dailyRate.toLocaleString()} PKR</td></tr>
+          <tr><th>Total Amount</th><td><strong>${total.toLocaleString()} PKR</strong></td><th>Advance / Balance Due</th><td>${r.advance.toLocaleString()} / <strong>${remaining.toLocaleString()} PKR</strong></td></tr>
+          <tr><th>Owner / Driver</th><td>${r.ownerName} (${r.ownerPhone})</td><th>Customer Name</th><td>${r.custName} (${r.custPhone})</td></tr>
+          <tr><th>Customer CNIC</th><td colspan="3"><strong>${r.custCnic}</strong></td></tr>
+        </table>
+      `);
+    }
+
+    function printAllRentLogs() {
+      const rows = rentBookings.map((r) => {
+        const total = r.days * r.dailyRate;
+        const due = Math.max(0, total - r.advance);
+        return `<tr><td>${r.companyName || r.ownerName}</td><td>${r.vehicleNo}</td><td>${r.destCity}</td><td>${r.days}d (${calcActiveDays(r.startDate)})</td><td>${total.toLocaleString()}</td><td>${due.toLocaleString()}</td><td>${r.custName} (${r.custCnic})</td></tr>`;
+      }).join('');
+      openPrintWindow('All Rent-a-Car Logs Report', `
+        <table>
+          <thead><tr><th>Company</th><th>Vehicle</th><th>Destination</th><th>Days</th><th>Total PKR</th><th>Due PKR</th><th>Customer & CNIC</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `);
+    }
+
+    function printSeatReceipt(id) {
+      const b = seatBookings.find((x) => x.id === id);
+      if (!b) return;
+      openPrintWindow('Transport Seat Ticket / سیٹ بکنگ ٹکٹ', `
+        <div class="badge">${b.status.toUpperCase()} • Cash on Boarding</div>
+        <table>
+          <tr><th>Ticket ID</th><td>${b.id}</td><th>Service</th><td>${b.vehicleType} (${b.mode})</td></tr>
+          <tr><th>Route</th><td>${b.route}</td><th>Pickup</th><td>${b.pickup}</td></tr>
+          <tr><th>Passenger</th><td>${b.passengerName} (${b.passengerPhone})</td><th>Seats / Fare</th><td>${b.seats} Seat(s) • <strong>${b.fare} PKR</strong></td></tr>
+        </table>
+      `);
+    }
+
+    function printHotelReceipt(id) {
+      const h = hotelBookings.find((x) => x.id === id);
+      if (!h) return;
+      openPrintWindow('Hotel Room Booking Receipt', `
+        <div class="badge">🏨 ${h.hotelName}</div>
+        <table>
+          <tr><th>Booking ID</th><td>${h.id}</td><th>Room Type</th><td>${h.roomType.toUpperCase()}</td></tr>
+          <tr><th>Check-in</th><td>${h.checkIn}</td><th>Stay</th><td>${h.days} Day(s), ${h.rooms} Room(s)</td></tr>
+          <tr><th>1-Day Rate</th><td>${h.dailyRate.toLocaleString()} PKR</td><th>Total Bill</th><td><strong>${h.total.toLocaleString()} PKR</strong></td></tr>
+          <tr><th>Guest</th><td>${h.guestName} (${h.guestPhone})</td><th>CNIC</th><td>${h.guestCnic || '-'}</td></tr>
+        </table>
+      `);
+    }
+
+    let adminUnlocked = false;
+    let currentAdminTab = 'rent';
+
+    function openAdminModal() {
+      document.getElementById('adminLoginGate').classList.toggle('hidden', adminUnlocked);
+      document.getElementById('adminWorkspace').classList.toggle('hidden', !adminUnlocked);
+      document.getElementById('adminLockBtn').classList.toggle('hidden', !adminUnlocked);
+      document.getElementById('adminPrintSummaryBtn').classList.toggle('hidden', !adminUnlocked);
+      if (adminUnlocked) renderAdminWorkspace();
+      openModal('adminModal');
+    }
+
+    function unlockAdmin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (pin === '1122' || pin === 'admin123') {
+        adminUnlocked = true;
+        document.getElementById('adminPinInput').value = '';
+        openAdminModal();
+      } else {
+        showToast(t('toastAdminWrongPin'));
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      openAdminModal();
+    }
+
+    function switchAdminTab(tab) {
+      currentAdminTab = tab;
+      const map = { rent: 'aTabRent', transport: 'aTabTransport', hotels: 'aTabHotels' };
+      Object.keys(map).forEach((k) => {
+        document.getElementById(map[k]).className = k === tab
+          ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 cursor-pointer'
+          : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+      });
+      renderAdminWorkspace();
+    }
+
+    function renderAdminWorkspace() {
+      const rentRev = rentBookings.reduce((s, r) => s + (r.days * r.dailyRate), 0);
+      document.getElementById('admStatTripsVal').textContent = `${trips.length} / ${seatBookings.length}`;
+      document.getElementById('admStatRentCompVal').textContent = String(rentProviders.length);
+      document.getElementById('admStatRentRevVal').textContent = `${rentRev.toLocaleString()} PKR`;
+      document.getElementById('admStatHotelVal').textContent = String(hotelBookings.length);
+
+      const box = document.getElementById('adminPaneContent');
+      if (currentAdminTab === 'rent') {
+        box.innerHTML = `
+          <div class="text-xs font-bold text-gold-300">Registered Rent-a-Car Companies (${rentProviders.length})</div>
+          ${rentProviders.map((p) => `
+            <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs">
+              <div><strong class="text-gold-300">${p.company || p.owner}</strong> — ${p.model} (${p.plate}) • ${p.rate} PKR/day</div>
+              <button type="button" onclick="adminDeleteItem('provider','${p.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+            </div>
+          `).join('')}
+          <div class="text-xs font-bold text-emerald-400 pt-2">Rent-a-Car Booking Logs (${rentBookings.length})</div>
+          ${rentBookings.map((r) => `
+            <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs flex-wrap">
+              <div><strong>${r.companyName || r.ownerName}</strong> • ${r.vehicleNo} → ${r.destCity} • ${r.custName} (${r.custCnic}) • ${(r.days * r.dailyRate).toLocaleString()} PKR</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="printRentReceipt('${r.id}')" class="px-2.5 py-1 rounded bg-gold-400 text-navy-950 font-bold cursor-pointer">🖨️ Print</button>
+                <button type="button" onclick="adminDeleteItem('rentLog','${r.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      } else if (currentAdminTab === 'transport') {
+        box.innerHTML = `
+          <div class="text-xs font-bold text-emerald-400">Seat Bookings (${seatBookings.length})</div>
+          ${seatBookings.map((b) => `
+            <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs flex-wrap">
+              <div><strong>${b.passengerName}</strong> • ${b.vehicleType} (${b.route}) • ${b.seats} seat • <span class="text-gold-300">${b.status}</span></div>
+              <div class="flex gap-1.5">
+                ${b.status === 'pending' ? `<button type="button" onclick="confirmSeatBooking('${b.id}'); renderAdminWorkspace();" class="px-2.5 py-1 rounded bg-emerald-500 text-navy-950 font-bold cursor-pointer">Confirm</button>` : ''}
+                <button type="button" onclick="printSeatReceipt('${b.id}')" class="px-2.5 py-1 rounded bg-gold-400 text-navy-950 font-bold cursor-pointer">🖨️ Print</button>
+                <button type="button" onclick="adminDeleteItem('seatBooking','${b.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+          <div class="text-xs font-bold text-gold-300 pt-2">Listed Trips (${trips.length})</div>
+          ${trips.map((tr) => `
+            <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs">
+              <div>${tr.vehicleType} (${tr.vehicleNo}) • ${tr.from} → ${tr.to} • Remaining: ${tr.seats}</div>
+              <button type="button" onclick="adminDeleteItem('trip','${tr.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+            </div>
+          `).join('')}
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="text-xs font-bold text-gold-300">Hotel Room Bookings (${hotelBookings.length})</div>
+          ${hotelBookings.map((hb) => `
+            <div class="rounded-xl bg-navy-950/80 border border-white/10 p-3 flex items-center justify-between gap-2 text-xs flex-wrap">
+              <div><strong>${hb.hotelName}</strong> (${hb.roomType}) • ${hb.guestName} • ${hb.total.toLocaleString()} PKR</div>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="printHotelReceipt('${hb.id}')" class="px-2.5 py-1 rounded bg-gold-400 text-navy-950 font-bold cursor-pointer">🖨️ Print</button>
+                <button type="button" onclick="adminDeleteItem('hotelBooking','${hb.id}')" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 font-bold cursor-pointer">Delete</button>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+    }
+
+    function adminDeleteItem(kind, id) {
+      if (kind === 'provider') rentProviders = rentProviders.filter((x) => x.id !== id);
+      if (kind === 'rentLog') rentBookings = rentBookings.filter((x) => x.id !== id);
+      if (kind === 'seatBooking') seatBookings = seatBookings.filter((x) => x.id !== id);
+      if (kind === 'trip') trips = trips.filter((x) => x.id !== id);
+      if (kind === 'hotelBooking') hotelBookings = hotelBookings.filter((x) => x.id !== id);
+      saveState();
+      renderTrips();
+      renderTripSeatSelector();
+      renderSeatBookings();
+      renderRentProviders();
+      renderRentLogs();
+      renderHotelBookings();
+      renderAdminWorkspace();
+      showToast(t('toastDeleted'));
+    }
+
+    function printAdminSummary() {
+      const rentRev = rentBookings.reduce((s, r) => s + (r.days * r.dailyRate), 0);
+      const hotelRev = hotelBookings.reduce((s, h) => s + h.total, 0);
+      openPrintWindow('Bannu Safar Admin Summary Report', `
+        <table>
+          <tr><th>Active Transport Trips</th><td>${trips.length}</td><th>Seat Bookings</th><td>${seatBookings.length}</td></tr>
+          <tr><th>Rent-a-Car Companies</th><td>${rentProviders.length}</td><th>Rent-a-Car Revenue</th><td>${rentRev.toLocaleString()} PKR</td></tr>
+          <tr><th>Hotel Room Bookings</th><td>${hotelBookings.length}</td><th>Hotel Revenue</th><td>${hotelRev.toLocaleString()} PKR</td></tr>
+        </table>
+      `);
     }
 
     function updateStats() {
