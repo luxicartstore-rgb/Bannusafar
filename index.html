@@ -640,6 +640,16 @@
       <!-- Rent Pane 1: Booking & Verification Form -->
       <div id="rentPaneBooking" class="space-y-4">
         <form id="rentBookingForm" onsubmit="submitRentBooking(event)" class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2 border-b border-white/10">
+            <div>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblPickRegisteredCar">رجسٹرڈ کمپنی / گاڑی منتخب کریں (اختیاری)</label>
+              <select id="rentProviderSelect" onchange="onSelectRentProvider()" class="w-full rounded-xl bg-navy-900 border border-gold-400/35 px-3 py-2.5 text-sm text-white"></select>
+            </div>
+            <div>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblRentCompanyName">رینٹ اے کار کمپنی / سروس کا نام</label>
+              <input id="rentCompanyName" type="text" required placeholder="Al-Madina Rent-a-Car / المدینہ رینٹ اے کار" class="w-full rounded-xl bg-navy-900 border border-gold-400/35 px-3 py-2.5 text-sm text-white" />
+            </div>
+          </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs text-slate-300 mb-1" data-i18n="lblRentDuration">کتنے دن کے لیے گاڑی چاہیے</label>
@@ -709,16 +719,38 @@
       <!-- Rent Pane 2: Service Provider Registration -->
       <div id="rentPaneProvider" class="hidden space-y-4">
         <form id="rentProviderForm" onsubmit="submitRentProvider(event)" class="rounded-2xl bg-navy-950/70 border border-white/10 p-5 space-y-4">
-          <h4 class="text-base font-bold text-gold-300" data-i18n="providerFormHeading">مقامی رینٹ اے کار گاڑی لسٹ کریں</h4>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <input id="provOwner" type="text" required placeholder="Owner Name / مالک کا نام" class="rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
-            <input id="provPhone" type="tel" required placeholder="03XX-XXXXXXX" class="rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
-            <input id="provModel" type="text" required placeholder="Toyota Corolla GLi 2022" class="rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
-            <input id="provPlate" type="text" required placeholder="BNU-7711" class="rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
-            <input id="provRate" type="number" min="500" required placeholder="6500 PKR/day" class="rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          <div class="space-y-1">
+            <h4 class="text-base font-bold text-gold-300" data-i18n="providerFormHeading">مقامی رینٹ اے کار کمپنی اور گاڑی رجسٹر کریں</h4>
+            <p class="text-xs text-slate-400" data-i18n="providerFormSub">اپنی رینٹ اے کار کمپنی/سروس کا نام خود رجسٹر کریں تاکہ عوام کو معلوم ہو کہ یہ گاڑی کس رینٹ اے کار سروس کی ہے۔</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs text-gold-300 mb-1" data-i18n="lblProvCompany">رینٹ اے کار کمپنی / سروس کا نام</label>
+              <input id="provCompany" type="text" required placeholder="Al-Madina Rent-a-Car / المدینہ رینٹ اے کار" class="w-full rounded-xl bg-navy-900 border border-gold-400/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblProvOwner">مالک کا نام</label>
+              <input id="provOwner" type="text" required placeholder="Owner Name / مالک کا نام" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblProvPhone">موبائل نمبر</label>
+              <input id="provPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblProvModel">گاڑی کا نام / ماڈل</label>
+              <input id="provModel" type="text" required placeholder="Toyota Corolla GLi 2022" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblProvPlate">گاڑی نمبر</label>
+              <input id="provPlate" type="text" required placeholder="BNU-7711" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblProvRate">روزانہ کرایہ (PKR/day)</label>
+              <input id="provRate" type="number" min="500" required placeholder="6500" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+            </div>
           </div>
           <button type="submit" class="px-6 py-2.5 rounded-xl bg-gold-400 hover:bg-gold-500 text-navy-950 font-extrabold text-sm transition cursor-pointer" data-i18n="submitProviderBtn">
-            گاڑی لسٹ کریں
+            کمپنی و گاڑی لسٹ کریں
           </button>
         </form>
         <div id="rentProvidersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
@@ -1062,8 +1094,17 @@
         lblCustPhone: 'کسٹمر موبائل نمبر',
         lblCustCnic: 'کسٹمر شناختی کارڈ نمبر (CNIC)',
         submitRentBookingBtn: 'رینٹل بکنگ محفوظ کریں',
-        providerFormHeading: 'مقامی رینٹ اے کار گاڑی لسٹ کریں',
-        submitProviderBtn: 'گاڑی لسٹ کریں',
+        lblPickRegisteredCar: 'رجسٹرڈ کمپنی / گاڑی منتخب کریں (اختیاری)',
+        lblRentCompanyName: 'رینٹ اے کار کمپنی / سروس کا نام',
+        providerFormHeading: 'مقامی رینٹ اے کار کمپنی اور گاڑی رجسٹر کریں',
+        providerFormSub: 'اپنی رینٹ اے کار کمپنی/سروس کا نام خود رجسٹر کریں تاکہ عوام کو معلوم ہو کہ یہ گاڑی کس رینٹ اے کار سروس کی ہے۔',
+        lblProvCompany: 'رینٹ اے کار کمپنی / سروس کا نام',
+        lblProvOwner: 'مالک کا نام',
+        lblProvPhone: 'موبائل نمبر',
+        lblProvModel: 'گاڑی کا نام / ماڈل',
+        lblProvPlate: 'گاڑی نمبر',
+        lblProvRate: 'روزانہ کرایہ (PKR/day)',
+        submitProviderBtn: 'کمپنی و گاڑی لسٹ کریں',
         rentLogHeading: 'رینٹ اے کار ٹریکنگ لاگ (فعال دن اور کرایہ)',
         tourFilterSpots: 'سیاحتی مقامات',
         tourFilterFood: 'مشہور کھانے',
@@ -1230,8 +1271,17 @@
         lblCustPhone: 'Customer Mobile',
         lblCustCnic: 'Customer CNIC Number',
         submitRentBookingBtn: 'Save Rental Booking',
-        providerFormHeading: 'List Local Bannu Rent-a-Car Vehicle',
-        submitProviderBtn: 'List Vehicle',
+        lblPickRegisteredCar: 'Select Registered Company / Vehicle (Optional)',
+        lblRentCompanyName: 'Rent-a-Car Company / Service Name',
+        providerFormHeading: 'Register Local Bannu Rent-a-Car Company & Vehicle',
+        providerFormSub: 'Register your own Rent-a-Car company/service name so customers clearly know which service owns each vehicle.',
+        lblProvCompany: 'Rent-a-Car Company / Service Name',
+        lblProvOwner: 'Owner Name',
+        lblProvPhone: 'Mobile Number',
+        lblProvModel: 'Vehicle Name / Model',
+        lblProvPlate: 'Vehicle Number',
+        lblProvRate: 'Daily Rate (PKR/day)',
+        submitProviderBtn: 'Register Company & Vehicle',
         rentLogHeading: 'Rent-a-Car Tracking Log (Active Days & Payment)',
         tourFilterSpots: 'Tourist Spots',
         tourFilterFood: 'Famous Food',
@@ -1302,13 +1352,14 @@
     ];
 
     const DEFAULT_PROVIDERS = [
-      { id: 'rp-1', owner: 'Haji Tariq Khan', phone: '0333-9876543', model: 'Toyota Corolla GLi 2022', plate: 'BNU-9012', rate: 6000 },
-      { id: 'rp-2', owner: 'Waqas Marwat', phone: '0301-4455667', model: 'Honda Civic 2021', plate: 'BNU-5531', rate: 8000 }
+      { id: 'rp-1', company: 'Al-Madina Rent-a-Car Bannu', owner: 'Haji Tariq Khan', phone: '0333-9876543', model: 'Toyota Corolla GLi 2022', plate: 'BNU-9012', rate: 6000 },
+      { id: 'rp-2', company: 'Marwat Royal Rent-a-Car', owner: 'Waqas Marwat', phone: '0301-4455667', model: 'Honda Civic 2021', plate: 'BNU-5531', rate: 8000 }
     ];
 
     const DEFAULT_RENT_LOGS = [
       {
         id: 'rl-1',
+        companyName: 'Al-Madina Rent-a-Car Bannu',
         days: 4,
         startDate: new Date(Date.now() - 86400000).toISOString().slice(0, 10),
         destCity: 'Islamabad',
@@ -1830,6 +1881,7 @@
       e.preventDefault();
       const log = {
         id: 'rl-' + Date.now(),
+        companyName: document.getElementById('rentCompanyName').value.trim(),
         days: Number(document.getElementById('rentDays').value) || 1,
         startDate: document.getElementById('rentStartDate').value,
         destCity: document.getElementById('rentDestCity').value.trim(),
@@ -1851,7 +1903,7 @@
         dest_city: log.destCity,
         daily_rate: log.dailyRate,
         advance: log.advance,
-        owner_name: log.ownerName,
+        owner_name: log.companyName ? `${log.companyName} — ${log.ownerName}` : log.ownerName,
         owner_phone: log.ownerPhone,
         vehicle_no: log.vehicleNo,
         cust_name: log.custName,
@@ -1873,6 +1925,7 @@
       e.preventDefault();
       const prov = {
         id: 'rp-' + Date.now(),
+        company: document.getElementById('provCompany').value.trim(),
         owner: document.getElementById('provOwner').value.trim(),
         phone: document.getElementById('provPhone').value.trim(),
         model: document.getElementById('provModel').value.trim(),
@@ -1889,13 +1942,33 @@
         ac: true,
         daily_rate: prov.rate,
         with_driver_rate: prov.rate + 1500,
-        features: [],
-        vendor_name: prov.owner,
+        features: [{ company: prov.company, owner: prov.owner }],
+        vendor_name: prov.company ? `${prov.company} • ${prov.owner}` : prov.owner,
         phone: prov.phone
       });
       e.target.reset();
       renderRentProviders();
       showToast(t('toastProviderAdded'));
+    }
+
+    function onSelectRentProvider() {
+      const sel = document.getElementById('rentProviderSelect');
+      if (!sel || !sel.value) return;
+      const p = rentProviders.find((item) => item.id === sel.value);
+      if (!p) return;
+      document.getElementById('rentCompanyName').value = p.company || p.owner;
+      document.getElementById('rentOwnerName').value = p.owner;
+      document.getElementById('rentOwnerPhone').value = p.phone;
+      document.getElementById('rentVehicleNo').value = p.plate;
+      document.getElementById('rentDailyRate').value = String(p.rate);
+      updateRentPreview();
+    }
+
+    function pickProviderForBooking(id) {
+      const sel = document.getElementById('rentProviderSelect');
+      if (sel) sel.value = id;
+      onSelectRentProvider();
+      switchRentTab('booking');
     }
 
     function calcActiveDays(startDateStr) {
@@ -1906,14 +1979,25 @@
     }
 
     function renderRentProviders() {
+      const sel = document.getElementById('rentProviderSelect');
+      if (sel) {
+        sel.innerHTML = `<option value="">${currentLang === 'ur' ? '-- رجسٹرڈ کمپنی / گاڑی منتخب کریں --' : '-- Choose Registered Company / Vehicle --'}</option>` +
+          rentProviders.map((p) => `<option value="${p.id}">${p.company || p.owner} — ${p.model} (${p.plate}) • ${p.rate.toLocaleString()} PKR</option>`).join('');
+      }
       const el = document.getElementById('rentProvidersList');
       el.innerHTML = rentProviders.map((p) => `
-        <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-bold text-white">${p.model} <span class="text-gold-300 font-sans-num">(${p.plate})</span></div>
-            <div class="text-xs text-slate-400">${p.owner} • <span class="font-sans-num">${p.phone}</span></div>
+        <div class="rounded-2xl bg-navy-950/80 border border-gold-400/20 p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] font-extrabold text-gold-300">🏢 ${p.company || p.owner}</div>
+              <div class="text-sm font-bold text-white pt-1">${p.model} <span class="text-emerald-300 font-sans-num">(${p.plate})</span></div>
+              <div class="text-xs text-slate-400">${currentLang === 'ur' ? 'مالک:' : 'Owner:'} ${p.owner} • <span class="font-sans-num">${p.phone}</span></div>
+            </div>
+            <div class="text-xs font-extrabold text-emerald-400 font-sans-num shrink-0">${p.rate.toLocaleString()} PKR/day</div>
           </div>
-          <div class="text-xs font-extrabold text-emerald-400 font-sans-num shrink-0">${p.rate.toLocaleString()} PKR/day</div>
+          <button type="button" onclick="pickProviderForBooking('${p.id}')" class="w-full py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-300 text-xs font-bold cursor-pointer">
+            🚘 ${currentLang === 'ur' ? 'اس کمپنی کی گاڑی بک کریں' : 'Book This Company Vehicle'}
+          </button>
         </div>
       `).join('');
     }
@@ -1927,7 +2011,10 @@
         return `
           <div class="rounded-2xl bg-navy-950/80 border border-white/10 p-4 space-y-2.5">
             <div class="flex items-center justify-between flex-wrap gap-2">
-              <div class="text-sm font-extrabold text-white">🚘 ${r.vehicleNo} → <span class="text-gold-300">${r.destCity}</span></div>
+              <div class="space-y-1">
+                ${r.companyName ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-gold-400/15 border border-gold-400/35 text-[11px] font-bold text-gold-300">🏢 ${r.companyName}</span>` : ''}
+                <div class="text-sm font-extrabold text-white">🚘 ${r.vehicleNo} → <span class="text-gold-300">${r.destCity}</span></div>
+              </div>
               <div class="flex items-center gap-2">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 font-sans-num">
                   ${currentLang === 'ur' ? `فعال دن: ${activeDays} / ${r.days}` : `Active Day: ${activeDays} of ${r.days}`}
@@ -2210,31 +2297,42 @@
       }
 
       if (Array.isArray(remoteCars) && remoteCars.length) {
-        rentProviders = remoteCars.map((c) => ({
-          id: c.id,
-          owner: c.vendor_name || 'Bannu Rent-a-Car',
-          phone: c.phone || '0300-0000000',
-          model: c.name || 'Vehicle',
-          plate: c.tag || 'BNU',
-          rate: Number(c.daily_rate || 5000)
-        }));
+        rentProviders = remoteCars.map((c) => {
+          const meta = Array.isArray(c.features) && c.features[0] && typeof c.features[0] === 'object' ? c.features[0] : {};
+          const rawVendor = c.vendor_name || 'Bannu Rent-a-Car';
+          const parts = rawVendor.includes('•') ? rawVendor.split('•').map((s) => s.trim()) : [rawVendor, rawVendor];
+          return {
+            id: c.id,
+            company: meta.company || parts[0],
+            owner: meta.owner || parts[1] || rawVendor,
+            phone: c.phone || '0300-0000000',
+            model: c.name || 'Vehicle',
+            plate: c.tag || 'BNU',
+            rate: Number(c.daily_rate || 5000)
+          };
+        });
       }
 
       if (Array.isArray(remoteRentLogs) && remoteRentLogs.length) {
-        rentBookings = remoteRentLogs.map((r) => ({
-          id: r.id,
-          days: Number(r.days || 1),
-          startDate: r.start_date || new Date().toISOString().slice(0, 10),
-          destCity: r.dest_city || 'Bannu',
-          dailyRate: Number(r.daily_rate || 0),
-          advance: Number(r.advance || 0),
-          ownerName: r.owner_name || '',
-          ownerPhone: r.owner_phone || '',
-          vehicleNo: r.vehicle_no || '',
-          custName: r.cust_name || '',
-          custPhone: r.cust_phone || '',
-          custCnic: r.cust_cnic || ''
-        }));
+        rentBookings = remoteRentLogs.map((r) => {
+          const rawOwner = r.owner_name || '';
+          const parts = rawOwner.includes('—') ? rawOwner.split('—').map((s) => s.trim()) : ['', rawOwner];
+          return {
+            id: r.id,
+            companyName: parts[0],
+            days: Number(r.days || 1),
+            startDate: r.start_date || new Date().toISOString().slice(0, 10),
+            destCity: r.dest_city || 'Bannu',
+            dailyRate: Number(r.daily_rate || 0),
+            advance: Number(r.advance || 0),
+            ownerName: parts[1] || rawOwner,
+            ownerPhone: r.owner_phone || '',
+            vehicleNo: r.vehicle_no || '',
+            custName: r.cust_name || '',
+            custPhone: r.cust_phone || '',
+            custCnic: r.cust_cnic || ''
+          };
+        });
       }
 
       if (Array.isArray(remoteHotels) && remoteHotels.length) {
