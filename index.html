@@ -783,7 +783,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
           <div>
             <label class="block text-xs text-slate-300 mb-1" data-i18n="lblCheckInDate">چیک اِن تاریخ</label>
             <input id="hotelCheckIn" type="date" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
@@ -796,10 +796,18 @@
             <label class="block text-xs text-slate-300 mb-1" data-i18n="lblHotelRooms">کمروں کی تعداد</label>
             <input id="hotelRooms" type="number" min="1" value="1" required oninput="updateHotelRatePreview()" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
           </div>
-          <div class="rounded-xl bg-navy-900 border border-gold-400/35 px-3 py-2 flex flex-col justify-center">
-            <div class="text-[11px] text-slate-400" data-i18n="lblHotelRateSummary">1 دن ریٹ / کل بل</div>
-            <div id="hotelRatePreview" class="text-xs sm:text-sm font-extrabold text-gold-300 font-sans-num">3,500 / Total: 3,500 PKR</div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-gold-300 mb-1" data-i18n="lblAdjustDailyRate">1 دن کا کرایہ (کم / زیادہ کریں)</label>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="adjustHotelRate(-200)" class="px-3 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-300 text-xs font-extrabold font-sans-num cursor-pointer">-200</button>
+              <input id="hotelDailyRateInput" type="number" min="500" step="100" value="3500" required oninput="updateHotelRatePreview(false)" class="w-full rounded-xl bg-navy-900 border border-gold-400/40 px-3 py-2.5 text-sm text-gold-300 font-bold text-center font-sans-num" />
+              <button type="button" onclick="adjustHotelRate(200)" class="px-3 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold font-sans-num cursor-pointer">+200</button>
+            </div>
           </div>
+        </div>
+        <div class="rounded-xl bg-navy-900 border border-gold-400/35 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+          <span class="text-xs text-slate-400" data-i18n="lblHotelRateSummary">1 دن ریٹ / کل بل</span>
+          <span id="hotelRatePreview" class="text-sm font-extrabold text-gold-300 font-sans-num">3,500 PKR/day | Total: 3,500 PKR</span>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -987,6 +995,7 @@
         lblCheckInDate: 'چیک اِن تاریخ',
         lblHotelDays: 'کتنے دن (Days)',
         lblHotelRooms: 'کمروں کی تعداد',
+        lblAdjustDailyRate: '1 دن کا کرایہ (کم / زیادہ کریں)',
         lblHotelRateSummary: '1 دن ریٹ / کل بل',
         lblGuestName: 'مہمان کا نام',
         lblGuestPhone: 'موبائل نمبر',
@@ -1154,6 +1163,7 @@
         lblCheckInDate: 'Check-in Date',
         lblHotelDays: 'Number of Days',
         lblHotelRooms: 'Rooms',
+        lblAdjustDailyRate: '1-Day Room Rate (Adjust +/-)',
         lblHotelRateSummary: '1-Day Rate / Total Bill',
         lblGuestName: 'Guest Name',
         lblGuestPhone: 'Mobile Number',
@@ -1280,7 +1290,8 @@
     const DEFAULT_TRIPS = [
       { id: 'tr-1', date: '2026-12-16', from: 'Bannu', to: 'Peshawar', vehicleType: 'Shaheen Express', vehicleNo: 'BNU-4091', totalSeats: 16, seats: 12, contact: '0300-9112233', fare: 1200 },
       { id: 'tr-2', date: '2026-12-16', from: 'Bannu', to: 'Islamabad', vehicleType: 'Adil Coach', vehicleNo: 'BNU-8820', totalSeats: 24, seats: 18, contact: '0333-8114455', fare: 1500 },
-      { id: 'tr-3', date: '2026-12-17', from: 'Peshawar', to: 'Bannu', vehicleType: 'Hiace', vehicleNo: 'PES-2214', totalSeats: 14, seats: 9, contact: '0312-7766554', fare: 950 }
+      { id: 'tr-3', date: '2026-12-17', from: 'Peshawar', to: 'Bannu', vehicleType: 'Hiace', vehicleNo: 'PES-2214', totalSeats: 14, seats: 9, contact: '0312-7766554', fare: 950 },
+      { id: 'tr-4', date: '2026-12-18', from: 'Bannu', to: 'Kohat', vehicleType: 'Motor Car', vehicleNo: 'BNU-5510', totalSeats: 4, seats: 4, contact: '0334-5510112', fare: 1500 }
     ];
 
     const DEFAULT_HOTELS = [
@@ -1466,7 +1477,14 @@
     function selectTransportService(svcId) {
       selectedServiceId = svcId;
       const svc = TRANSPORT_SERVICES.find((s) => s.id === svcId);
-      if (svc) document.getElementById('bookVehicleType').value = svc.en;
+      if (svc) {
+        document.getElementById('bookVehicleType').value = svc.en;
+        const matchedTrip = trips.find((tr) => String(tr.vehicleType).toLowerCase() === svc.en.toLowerCase());
+        if (matchedTrip) {
+          document.getElementById('bookTripSelect').value = matchedTrip.id;
+          onTripSelectChange(true);
+        }
+      }
       populateTransportSelectors();
     }
 
@@ -1486,13 +1504,18 @@
       e.preventDefault();
       const now = Date.now();
       const selectedTripId = document.getElementById('bookTripSelect').value;
-      const tripObj = trips.find((tr) => tr.id === selectedTripId);
+      const chosenVehicle = document.getElementById('bookVehicleType').value;
+      let tripObj = trips.find((tr) => tr.id === selectedTripId);
+      if (!tripObj || String(tripObj.vehicleType).toLowerCase() !== String(chosenVehicle).toLowerCase()) {
+        const byVeh = trips.find((tr) => String(tr.vehicleType).toLowerCase() === String(chosenVehicle).toLowerCase() && Number(tr.seats) > 0);
+        if (byVeh) tripObj = byVeh;
+      }
       const seatCount = Number(document.getElementById('bookSeats').value) || 1;
       const booking = {
         id: 'bk-' + now,
-        tripId: selectedTripId || null,
+        tripId: tripObj ? tripObj.id : (selectedTripId || null),
         seatNumbers: [...selectedSeatNumbers],
-        vehicleType: document.getElementById('bookVehicleType').value,
+        vehicleType: chosenVehicle,
         mode: document.getElementById('bookMode').value,
         route: document.getElementById('bookRoute').value.trim(),
         pickup: document.getElementById('bookPickup').value.trim(),
@@ -1612,6 +1635,7 @@
         to: document.getElementById('tripTo').value.trim(),
         vehicleType: document.getElementById('tripVehicleType').value,
         vehicleNo: document.getElementById('tripVehicleNumber').value.trim().toUpperCase(),
+        totalSeats: Number(document.getElementById('tripSeats').value) || 1,
         seats: Number(document.getElementById('tripSeats').value) || 1,
         contact: document.getElementById('tripDriverContact').value.trim()
       };
@@ -1625,7 +1649,7 @@
         vehicle_label: { vehicle_no: trip.vehicleNo },
         trip_date: trip.date,
         fare: 1000,
-        total_seats: trip.seats,
+        total_seats: trip.totalSeats,
         available_seats: trip.seats,
         organizer: trip.vehicleNo,
         phone: trip.contact,
@@ -1633,6 +1657,7 @@
         is_user_posted: true
       });
       e.target.reset();
+      renderTripSeatSelector();
       renderTrips();
       switchTransportTab('book');
       showToast(t('toastTripAdded'));
@@ -2022,18 +2047,31 @@
       if (hotelId && hotels.some((h) => h.id === hotelId)) {
         sel.value = hotelId;
       }
-      updateHotelRatePreview();
+      updateHotelRatePreview(true);
       renderHotelBookings();
       openModal('hotelBookingModal');
     }
 
-    function updateHotelRatePreview() {
+    function adjustHotelRate(delta) {
+      const inp = document.getElementById('hotelDailyRateInput');
+      if (!inp) return;
+      const next = Math.max(500, (Number(inp.value) || 3500) + delta);
+      inp.value = String(next);
+      updateHotelRatePreview(false);
+    }
+
+    function updateHotelRatePreview(syncDefault = true) {
       const hotelId = document.getElementById('hotelSelect').value;
       const roomType = document.getElementById('hotelRoomType').value;
       const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
       const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
       const hotel = hotels.find((h) => h.id === hotelId) || hotels[0];
-      const dailyRate = Number((hotel && hotel.rates && hotel.rates[roomType]) || 3500);
+      const defaultRate = Number((hotel && hotel.rates && hotel.rates[roomType]) || 3500);
+      const rateInp = document.getElementById('hotelDailyRateInput');
+      if (syncDefault && rateInp) {
+        rateInp.value = String(defaultRate);
+      }
+      const dailyRate = Math.max(500, Number((rateInp && rateInp.value) || defaultRate));
       const total = dailyRate * days * rooms;
       document.getElementById('hotelRatePreview').textContent = `${dailyRate.toLocaleString()} PKR/day | Total: ${total.toLocaleString()} PKR`;
       return { hotel, dailyRate, total };
@@ -2041,7 +2079,7 @@
 
     async function submitHotelBooking(e) {
       e.preventDefault();
-      const { hotel, dailyRate, total } = updateHotelRatePreview();
+      const { hotel, dailyRate, total } = updateHotelRatePreview(false);
       const roomType = document.getElementById('hotelRoomType').value;
       const days = Math.max(1, Number(document.getElementById('hotelDays').value) || 1);
       const rooms = Math.max(1, Number(document.getElementById('hotelRooms').value) || 1);
