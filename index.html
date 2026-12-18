@@ -85,6 +85,77 @@
       background: #1b543a;
       border-radius: 9999px;
     }
+
+    /* Day (Light) Mode Overrides preserving Forest Green & Gold accents */
+    html.day-mode {
+      color-scheme: light;
+    }
+    html.day-mode body {
+      background-color: #f3f7f4 !important;
+      color: #072216 !important;
+    }
+    html.day-mode header,
+    html.day-mode aside#sideDashboard,
+    html.day-mode footer {
+      background-color: rgba(255, 255, 255, 0.96) !important;
+      border-color: rgba(7, 34, 22, 0.12) !important;
+      color: #072216 !important;
+    }
+    html.day-mode .glass-card {
+      background: linear-gradient(145deg, #ffffff, #f5f9f6) !important;
+      border: 1px solid rgba(7, 34, 22, 0.14) !important;
+      box-shadow: 0 14px 32px -16px rgba(7, 34, 22, 0.18) !important;
+    }
+    html.day-mode .bg-navy-950,
+    html.day-mode .bg-navy-950\/95,
+    html.day-mode .bg-navy-950\/90,
+    html.day-mode .bg-navy-950\/85,
+    html.day-mode .bg-navy-950\/80,
+    html.day-mode .bg-navy-950\/75,
+    html.day-mode .bg-navy-950\/70,
+    html.day-mode .bg-navy-950\/60 {
+      background-color: #eef4f0 !important;
+      border-color: rgba(7, 34, 22, 0.12) !important;
+    }
+    html.day-mode .bg-navy-900,
+    html.day-mode .bg-navy-900\/90,
+    html.day-mode .bg-navy-800 {
+      background-color: #ffffff !important;
+      border-color: rgba(7, 34, 22, 0.14) !important;
+    }
+    html.day-mode .text-white,
+    html.day-mode .text-slate-100,
+    html.day-mode .text-slate-200 {
+      color: #072216 !important;
+    }
+    html.day-mode .text-slate-300 {
+      color: #1e3a2c !important;
+    }
+    html.day-mode .text-slate-400 {
+      color: #475569 !important;
+    }
+    html.day-mode .text-emerald-400,
+    html.day-mode .text-emerald-300 {
+      color: #059669 !important;
+    }
+    html.day-mode .text-gold-400,
+    html.day-mode .text-gold-300 {
+      color: #b45309 !important;
+    }
+    html.day-mode .bg-emerald-500,
+    html.day-mode .bg-gold-400 {
+      color: #04140d !important;
+    }
+    html.day-mode input,
+    html.day-mode select {
+      background-color: #ffffff !important;
+      color: #072216 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.day-mode .border-white\/10,
+    html.day-mode .border-white\/15 {
+      border-color: rgba(7, 34, 22, 0.12) !important;
+    }
   </style>
 </head>
 <body class="min-h-screen flex bg-navy-900 text-slate-100 antialiased">
@@ -158,6 +229,10 @@
           <span class="flex items-center gap-2"><span>🛡️</span><span data-i18n="navAdminPanel">ایڈمن سسٹم (Admin)</span></span>
         </button>
 
+        <button type="button" onclick="toggleThemeMode(); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-gold-400/15 hover:bg-gold-400/25 border border-gold-400/35 text-gold-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-2"><span id="sideThemeIcon">☀️</span><span id="sideThemeLabel" data-i18n="themeToggleDay">ڈے موڈ (Day)</span></span>
+        </button>
+
         <button type="button" onclick="openUserLoginModal(); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span class="flex items-center gap-2"><span>👤</span><span id="sideUserLoginLabel" data-i18n="navUserLogin">ویب سائٹ لاگ ان</span></span>
         </button>
@@ -197,7 +272,11 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <button id="themeToggleBtn" type="button" onclick="toggleThemeMode()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+          <span id="themeToggleIcon">☀️</span>
+          <span id="themeToggleLabel" data-i18n="themeToggleDay">ڈے موڈ</span>
+        </button>
         <button id="langToggleBtn" type="button" onclick="toggleLanguage()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 border border-gold-400/40 text-gold-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
           <span>🌐</span>
           <span id="langToggleLabel">English</span>
@@ -1083,7 +1162,8 @@
       hotelBookings: 'bannu_safar_hotel_bookings_v2',
       customHotels: 'bannu_safar_custom_hotels_v2',
       adminPin: 'bannu_safar_admin_pin_v2',
-      userSession: 'bannu_safar_user_session_v2'
+      userSession: 'bannu_safar_user_session_v2',
+      theme: 'bannu_safar_theme_v2'
     };
 
     const BackendAdapter = {
@@ -1301,6 +1381,8 @@
         toastUserLoggedOut: 'آپ کامیابی سے لاگ آؤٹ ہو گئے ہیں۔',
         toastPinChanged: 'ایڈمن پن کامیابی سے تبدیل ہو گیا!',
         toastPinMismatch: 'موجودہ پن غلط ہے یا نیا پن آپس میں نہیں ملتا!',
+        themeToggleDay: 'ڈے موڈ (Day)',
+        themeToggleDark: 'ڈارک موڈ (Dark)',
         toastAdminWrongPin: 'غلط پن! ڈیفالٹ پن 1122 درج کریں۔',
         toastDeleted: 'ریکارڈ حذف کر دیا گیا!',
         sideEmergencyTitle: 'ہنگامی ہیلپ لائن',
@@ -1538,6 +1620,8 @@
         toastUserLoggedOut: 'You have been logged out.',
         toastPinChanged: 'Admin PIN updated successfully!',
         toastPinMismatch: 'Current PIN is wrong or new PINs do not match!',
+        themeToggleDay: 'Day Mode',
+        themeToggleDark: 'Dark Mode',
         toastAdminWrongPin: 'Invalid PIN! Default PIN is 1122.',
         toastDeleted: 'Record deleted!',
         sideEmergencyTitle: 'Emergency Helpline',
@@ -1772,10 +1856,36 @@
       updateStats();
     }
 
+    let currentTheme = localStorage.getItem(STORAGE_KEYS.theme) || 'dark';
+
+    function applyThemeMode() {
+      const htmlEl = document.documentElement;
+      const isDay = currentTheme === 'day';
+      htmlEl.classList.toggle('day-mode', isDay);
+      htmlEl.classList.toggle('dark', !isDay);
+      const icon = isDay ? '🌙' : '☀️';
+      const label = isDay ? t('themeToggleDark') : t('themeToggleDay');
+      const hIcon = document.getElementById('themeToggleIcon');
+      const hLbl = document.getElementById('themeToggleLabel');
+      const sIcon = document.getElementById('sideThemeIcon');
+      const sLbl = document.getElementById('sideThemeLabel');
+      if (hIcon) hIcon.textContent = icon;
+      if (hLbl) hLbl.textContent = label;
+      if (sIcon) sIcon.textContent = icon;
+      if (sLbl) sLbl.textContent = label;
+    }
+
+    function toggleThemeMode() {
+      currentTheme = currentTheme === 'dark' ? 'day' : 'dark';
+      localStorage.setItem(STORAGE_KEYS.theme, currentTheme);
+      applyThemeMode();
+    }
+
     function toggleLanguage() {
       currentLang = currentLang === 'ur' ? 'en' : 'ur';
       localStorage.setItem(STORAGE_KEYS.lang, currentLang);
       applyLanguage();
+      applyThemeMode();
     }
 
     // =========================================================================
@@ -3209,6 +3319,7 @@
       document.getElementById('hotelCheckIn').value = today;
       updateRentPreview();
       applyLanguage();
+      applyThemeMode();
       applyUserSessionUI();
       initSupabaseSync();
     });
