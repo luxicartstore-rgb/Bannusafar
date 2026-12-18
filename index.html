@@ -157,6 +157,10 @@
         <button type="button" onclick="openAdminModal(); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span class="flex items-center gap-2"><span>🛡️</span><span data-i18n="navAdminPanel">ایڈمن سسٹم (Admin)</span></span>
         </button>
+
+        <button type="button" onclick="openUserLoginModal(); toggleSideDashboard(false);" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span class="flex items-center gap-2"><span>👤</span><span id="sideUserLoginLabel" data-i18n="navUserLogin">ویب سائٹ لاگ ان</span></span>
+        </button>
       </nav>
     </div>
 
@@ -201,6 +205,10 @@
         <button type="button" onclick="openModal('transportModal')" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span>🚌</span>
           <span data-i18n="quickBookBtn">فوری سیٹ بکنگ</span>
+        </button>
+        <button id="headerUserLoginBtn" type="button" onclick="openUserLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/35 text-sky-300 text-xs sm:text-sm font-bold transition cursor-pointer">
+          <span>👤</span>
+          <span id="headerUserLoginLabel" data-i18n="userLoginBtn">لاگ ان</span>
         </button>
         <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs sm:text-sm font-bold transition cursor-pointer">
           <span>🛡️</span>
@@ -990,10 +998,66 @@
           <button type="button" id="aTabRent" onclick="switchAdminTab('rent')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 cursor-pointer" data-i18n="admTabRent">رینٹ اے کار مینجمنٹ</button>
           <button type="button" id="aTabTransport" onclick="switchAdminTab('transport')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="admTabTransport">ٹرانسپورٹ و سیٹ بکنگ</button>
           <button type="button" id="aTabHotels" onclick="switchAdminTab('hotels')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="admTabHotels">ہوٹل بکنگز</button>
+          <button type="button" id="aTabSettings" onclick="switchAdminTab('settings')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="admTabSettings">⚙️ پن تبدیل کریں</button>
         </div>
 
         <div id="adminPaneContent" class="space-y-3 max-h-[420px] overflow-y-auto"></div>
       </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: WEBSITE USER LOGIN & ACCOUNT                                 -->
+  <!-- ===================================================================== -->
+  <div id="userLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop p-3 sm:p-6 overflow-y-auto">
+    <div class="max-w-md mx-auto glass-card rounded-3xl p-5 sm:p-7 space-y-5 my-8">
+      <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold text-sky-400" data-i18n="userModalTag">بنیادی اکاؤنٹ • Website Login</span>
+          <h3 class="text-xl font-extrabold text-white" data-i18n="userModalTitle">ویب سائٹ لاگ ان / رجسٹریشن</h3>
+        </div>
+        <button type="button" onclick="closeModal('userLoginModal')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-white/10 text-slate-300 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Logged-in Profile Card -->
+      <div id="userProfileView" class="hidden rounded-2xl bg-navy-950/80 border border-emerald-500/35 p-5 space-y-4 text-center">
+        <div class="text-3xl">👤</div>
+        <div class="space-y-1">
+          <div id="profUserName" class="text-lg font-extrabold text-white"></div>
+          <div id="profUserRole" class="text-xs font-bold text-gold-300"></div>
+          <div id="profUserPhone" class="text-xs text-slate-400 font-sans-num"></div>
+        </div>
+        <p class="text-xs text-emerald-300" data-i18n="userAutoFillNote">آپ کا نام اور نمبر بکنگ فارمز میں خودکار بھر دیا جائے گا۔</p>
+        <button type="button" onclick="logoutWebsiteUser()" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-300 text-sm font-extrabold cursor-pointer" data-i18n="userLogoutBtn">لاگ آؤٹ کریں</button>
+      </div>
+
+      <!-- Login / Register Form -->
+      <form id="userLoginForm" onsubmit="submitWebsiteLogin(event)" class="rounded-2xl bg-navy-950/75 border border-white/10 p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserFullName">پورا نام</label>
+          <input id="loginUserName" type="text" required placeholder="Afnan Khan / افنان خان" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPhone">موبائل نمبر</label>
+          <input id="loginUserPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserRole">اکاؤنٹ کی قسم</label>
+          <select id="loginUserRole" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white">
+            <option value="Passenger" data-i18n="rolePassenger">مسافر (Passenger)</option>
+            <option value="Driver" data-i18n="roleDriver">ڈرائیور / ٹور آپریٹر (Driver)</option>
+            <option value="Rent-a-Car" data-i18n="roleRentOwner">رینٹ اے کار مالک (Rent-a-Car)</option>
+            <option value="Hotel" data-i18n="roleHotelMgr">ہوٹل مینیجر (Hotel Manager)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPassword">پاسورڈ / پن</label>
+          <input id="loginUserPass" type="password" minlength="4" required placeholder="••••" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer" data-i18n="userLoginSubmitBtn">
+          لاگ ان / اکاؤنٹ بنائیں
+        </button>
+      </form>
     </div>
   </div>
 
@@ -1017,7 +1081,9 @@
       rentProviders: 'bannu_safar_rent_providers_v2',
       rentBookings: 'bannu_safar_rent_bookings_v2',
       hotelBookings: 'bannu_safar_hotel_bookings_v2',
-      customHotels: 'bannu_safar_custom_hotels_v2'
+      customHotels: 'bannu_safar_custom_hotels_v2',
+      adminPin: 'bannu_safar_admin_pin_v2',
+      userSession: 'bannu_safar_user_session_v2'
     };
 
     const BackendAdapter = {
@@ -1215,6 +1281,26 @@
         admTabRent: 'رینٹ اے کار مینجمنٹ',
         admTabTransport: 'ٹرانسپورٹ و سیٹ بکنگ',
         admTabHotels: 'ہوٹل بکنگز',
+        admTabSettings: '⚙️ پن تبدیل کریں',
+        navUserLogin: 'ویب سائٹ لاگ ان',
+        userLoginBtn: 'لاگ ان',
+        userModalTag: 'بنیادی اکاؤنٹ • Website Login',
+        userModalTitle: 'ویب سائٹ لاگ ان / رجسٹریشن',
+        userAutoFillNote: 'آپ کا نام اور نمبر بکنگ فارمز میں خودکار بھر دیا جائے گا۔',
+        userLogoutBtn: 'لاگ آؤٹ کریں',
+        lblUserFullName: 'پورا نام',
+        lblUserPhone: 'موبائل نمبر',
+        lblUserRole: 'اکاؤنٹ کی قسم',
+        rolePassenger: 'مسافر (Passenger)',
+        roleDriver: 'ڈرائیور / ٹور آپریٹر (Driver)',
+        roleRentOwner: 'رینٹ اے کار مالک (Rent-a-Car)',
+        roleHotelMgr: 'ہوٹل مینیجر (Hotel Manager)',
+        lblUserPassword: 'پاسورڈ / پن',
+        userLoginSubmitBtn: 'لاگ ان / اکاؤنٹ بنائیں',
+        toastUserLoggedIn: 'خوش آمدید! آپ ویب سائٹ میں لاگ ان ہو گئے ہیں۔',
+        toastUserLoggedOut: 'آپ کامیابی سے لاگ آؤٹ ہو گئے ہیں۔',
+        toastPinChanged: 'ایڈمن پن کامیابی سے تبدیل ہو گیا!',
+        toastPinMismatch: 'موجودہ پن غلط ہے یا نیا پن آپس میں نہیں ملتا!',
         toastAdminWrongPin: 'غلط پن! ڈیفالٹ پن 1122 درج کریں۔',
         toastDeleted: 'ریکارڈ حذف کر دیا گیا!',
         sideEmergencyTitle: 'ہنگامی ہیلپ لائن',
@@ -1432,6 +1518,26 @@
         admTabRent: 'Rent-a-Car Management',
         admTabTransport: 'Transport & Seats',
         admTabHotels: 'Hotel Bookings',
+        admTabSettings: '⚙️ Change PIN',
+        navUserLogin: 'Website Login',
+        userLoginBtn: 'Login',
+        userModalTag: 'Account • Website Login',
+        userModalTitle: 'Website Login / Register',
+        userAutoFillNote: 'Your name and mobile number will auto-fill into booking forms.',
+        userLogoutBtn: 'Logout',
+        lblUserFullName: 'Full Name',
+        lblUserPhone: 'Mobile Number',
+        lblUserRole: 'Account Role',
+        rolePassenger: 'Passenger',
+        roleDriver: 'Driver / Tour Operator',
+        roleRentOwner: 'Rent-a-Car Owner',
+        roleHotelMgr: 'Hotel Manager',
+        lblUserPassword: 'Password / PIN',
+        userLoginSubmitBtn: 'Login / Create Account',
+        toastUserLoggedIn: 'Welcome! You are now logged in.',
+        toastUserLoggedOut: 'You have been logged out.',
+        toastPinChanged: 'Admin PIN updated successfully!',
+        toastPinMismatch: 'Current PIN is wrong or new PINs do not match!',
         toastAdminWrongPin: 'Invalid PIN! Default PIN is 1122.',
         toastDeleted: 'Record deleted!',
         sideEmergencyTitle: 'Emergency Helpline',
@@ -2701,6 +2807,78 @@
 
     let adminUnlocked = false;
     let currentAdminTab = 'rent';
+    let currentAdminPin = localStorage.getItem(STORAGE_KEYS.adminPin) || '1122';
+    let currentUser = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.userSession);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    })();
+
+    function openUserLoginModal() {
+      const prof = document.getElementById('userProfileView');
+      const form = document.getElementById('userLoginForm');
+      if (currentUser) {
+        prof.classList.remove('hidden');
+        form.classList.add('hidden');
+        document.getElementById('profUserName').textContent = currentUser.name;
+        document.getElementById('profUserRole').textContent = currentUser.role;
+        document.getElementById('profUserPhone').textContent = currentUser.phone;
+      } else {
+        prof.classList.add('hidden');
+        form.classList.remove('hidden');
+      }
+      openModal('userLoginModal');
+    }
+
+    function submitWebsiteLogin(e) {
+      e.preventDefault();
+      currentUser = {
+        name: document.getElementById('loginUserName').value.trim(),
+        phone: document.getElementById('loginUserPhone').value.trim(),
+        role: document.getElementById('loginUserRole').value,
+        loggedInAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_KEYS.userSession, JSON.stringify(currentUser));
+      e.target.reset();
+      applyUserSessionUI();
+      closeModal('userLoginModal');
+      showToast(t('toastUserLoggedIn'));
+    }
+
+    function logoutWebsiteUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.userSession);
+      applyUserSessionUI();
+      openUserLoginModal();
+      showToast(t('toastUserLoggedOut'));
+    }
+
+    function applyUserSessionUI() {
+      const hdrLbl = document.getElementById('headerUserLoginLabel');
+      const sideLbl = document.getElementById('sideUserLoginLabel');
+      if (currentUser) {
+        if (hdrLbl) hdrLbl.textContent = currentUser.name;
+        if (sideLbl) sideLbl.textContent = `${currentUser.name} (${currentUser.role})`;
+        const bName = document.getElementById('bookPassengerName');
+        const bPhone = document.getElementById('bookPassengerPhone');
+        const rName = document.getElementById('rentCustName');
+        const rPhone = document.getElementById('rentCustPhone');
+        const hName = document.getElementById('hotelGuestName');
+        const hPhone = document.getElementById('hotelGuestPhone');
+        if (bName && !bName.value) bName.value = currentUser.name;
+        if (bPhone && !bPhone.value) bPhone.value = currentUser.phone;
+        if (rName && !rName.value) rName.value = currentUser.name;
+        if (rPhone && !rPhone.value) rPhone.value = currentUser.phone;
+        if (hName && !hName.value) hName.value = currentUser.name;
+        if (hPhone && !hPhone.value) hPhone.value = currentUser.phone;
+      } else {
+        if (hdrLbl) hdrLbl.textContent = t('userLoginBtn');
+        if (sideLbl) sideLbl.textContent = t('navUserLogin');
+      }
+    }
 
     function openAdminModal() {
       document.getElementById('adminLoginGate').classList.toggle('hidden', adminUnlocked);
@@ -2714,7 +2892,7 @@
     function unlockAdmin(e) {
       e.preventDefault();
       const pin = document.getElementById('adminPinInput').value.trim();
-      if (pin === '1122' || pin === 'admin123') {
+      if (pin === currentAdminPin) {
         adminUnlocked = true;
         document.getElementById('adminPinInput').value = '';
         openAdminModal();
@@ -2730,13 +2908,30 @@
 
     function switchAdminTab(tab) {
       currentAdminTab = tab;
-      const map = { rent: 'aTabRent', transport: 'aTabTransport', hotels: 'aTabHotels' };
+      const map = { rent: 'aTabRent', transport: 'aTabTransport', hotels: 'aTabHotels', settings: 'aTabSettings' };
       Object.keys(map).forEach((k) => {
-        document.getElementById(map[k]).className = k === tab
+        const el = document.getElementById(map[k]);
+        if (!el) return;
+        el.className = k === tab
           ? 'px-3.5 py-2 rounded-xl text-xs font-bold bg-gold-400 text-navy-950 cursor-pointer'
           : 'px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
       });
       renderAdminWorkspace();
+    }
+
+    function submitChangeAdminPin(e) {
+      e.preventDefault();
+      const cur = document.getElementById('chgOldPin').value.trim();
+      const nw = document.getElementById('chgNewPin').value.trim();
+      const cnf = document.getElementById('chgConfirmPin').value.trim();
+      if (cur !== currentAdminPin || nw.length < 4 || nw !== cnf) {
+        showToast(t('toastPinMismatch'));
+        return;
+      }
+      currentAdminPin = nw;
+      localStorage.setItem(STORAGE_KEYS.adminPin, nw);
+      e.target.reset();
+      showToast(t('toastPinChanged'));
     }
 
     function renderAdminWorkspace() {
@@ -2789,7 +2984,7 @@
             </div>
           `).join('')}
         `;
-      } else {
+      } else if (currentAdminTab === 'hotels') {
         box.innerHTML = `
           <div class="text-xs font-bold text-gold-300">Hotel Room Bookings (${hotelBookings.length})</div>
           ${hotelBookings.map((hb) => `
@@ -2801,6 +2996,25 @@
               </div>
             </div>
           `).join('')}
+        `;
+      } else {
+        box.innerHTML = `
+          <form onsubmit="submitChangeAdminPin(event)" class="max-w-md rounded-2xl bg-navy-950/80 border border-gold-400/30 p-5 space-y-3">
+            <div class="text-sm font-extrabold text-gold-300">${currentLang === 'ur' ? '🔐 ایڈمن پن تبدیل کریں' : '🔐 Change Admin PIN'}</div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">${currentLang === 'ur' ? 'موجودہ پن' : 'Current PIN'}</label>
+              <input id="chgOldPin" type="password" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">${currentLang === 'ur' ? 'نیا پن (کم از کم 4 ہندسے)' : 'New PIN (min 4 chars)'}</label>
+              <input id="chgNewPin" type="password" minlength="4" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-sm text-white font-sans-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">${currentLang === 'ur' ? 'نئے پن کی تصدیق' : 'Confirm New PIN'}</label>
+              <input id="chgConfirmPin" type="password" minlength="4" required class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2 text-sm text-white font-sans-num" />
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer">${currentLang === 'ur' ? 'نیا پن محفوظ کریں' : 'Save New PIN'}</button>
+          </form>
         `;
       }
     }
@@ -2995,6 +3209,7 @@
       document.getElementById('hotelCheckIn').value = today;
       updateRentPreview();
       applyLanguage();
+      applyUserSessionUI();
       initSupabaseSync();
     });
   </script>
