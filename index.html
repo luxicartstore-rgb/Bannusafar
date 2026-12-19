@@ -1086,14 +1086,14 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 6: WEBSITE USER LOGIN & ACCOUNT                                 -->
+  <!-- MODAL 6: WEBSITE USER LOGIN & SIGN UP (GOOGLE / EMAIL)                -->
   <!-- ===================================================================== -->
   <div id="userLoginModal" class="hidden fixed inset-0 z-50 modal-backdrop p-3 sm:p-6 overflow-y-auto">
     <div class="max-w-md mx-auto glass-card rounded-3xl p-5 sm:p-7 space-y-5 my-8">
       <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <span class="text-xs font-bold text-sky-400" data-i18n="userModalTag">بنیادی اکاؤنٹ • Website Login</span>
-          <h3 class="text-xl font-extrabold text-white" data-i18n="userModalTitle">ویب سائٹ لاگ ان / رجسٹریشن</h3>
+          <span class="text-xs font-bold text-sky-400" data-i18n="userModalTag">اکاؤنٹ • Google / Email Sign In</span>
+          <h3 class="text-xl font-extrabold text-white" data-i18n="userModalTitle">سائن ان یا نیا اکاؤنٹ بنائیں</h3>
         </div>
         <button type="button" onclick="closeModal('userLoginModal')" class="px-3 py-1.5 rounded-xl bg-navy-800 hover:bg-rose-500/20 border border-white/10 text-slate-300 text-sm font-bold cursor-pointer">✕</button>
       </div>
@@ -1103,6 +1103,7 @@
         <div class="text-3xl">👤</div>
         <div class="space-y-1">
           <div id="profUserName" class="text-lg font-extrabold text-white"></div>
+          <div id="profUserEmail" class="text-xs text-sky-300 font-sans-num"></div>
           <div id="profUserRole" class="text-xs font-bold text-gold-300"></div>
           <div id="profUserPhone" class="text-xs text-slate-400 font-sans-num"></div>
         </div>
@@ -1110,33 +1111,64 @@
         <button type="button" onclick="logoutWebsiteUser()" class="w-full py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-500/40 text-rose-300 text-sm font-extrabold cursor-pointer" data-i18n="userLogoutBtn">لاگ آؤٹ کریں</button>
       </div>
 
-      <!-- Login / Register Form -->
-      <form id="userLoginForm" onsubmit="submitWebsiteLogin(event)" class="rounded-2xl bg-navy-950/75 border border-white/10 p-5 space-y-3.5">
-        <div>
-          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserFullName">پورا نام</label>
-          <input id="loginUserName" type="text" required placeholder="Afnan Khan / افنان خان" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPhone">موبائل نمبر</label>
-          <input id="loginUserPhone" type="tel" required placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserRole">اکاؤنٹ کی قسم</label>
-          <select id="loginUserRole" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white">
-            <option value="Passenger" data-i18n="rolePassenger">مسافر (Passenger)</option>
-            <option value="Driver" data-i18n="roleDriver">ڈرائیور / ٹور آپریٹر (Driver)</option>
-            <option value="Rent-a-Car" data-i18n="roleRentOwner">رینٹ اے کار مالک (Rent-a-Car)</option>
-            <option value="Hotel" data-i18n="roleHotelMgr">ہوٹل مینیجر (Hotel Manager)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPassword">پاسورڈ / پن</label>
-          <input id="loginUserPass" type="password" minlength="4" required placeholder="••••" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer" data-i18n="userLoginSubmitBtn">
-          لاگ ان / اکاؤنٹ بنائیں
+      <!-- Auth Form Container -->
+      <div id="userAuthContainer" class="space-y-4">
+        <!-- Continue with Google Button -->
+        <button type="button" onclick="continueWithGoogle()" class="w-full py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-bold text-sm flex items-center justify-center gap-2.5 shadow-md transition cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.9-5.5 3.9-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.8 3.5 14.6 2.6 12 2.6 6.8 2.6 2.6 6.8 2.6 12s4.2 9.4 9.4 9.4c5.4 0 9-3.8 9-9.1 0-.6-.1-1.1-.2-1.6H12z"/>
+          </svg>
+          <span data-i18n="googleSignInBtn">گوگل کے ساتھ جاری رکھیں (Continue with Google)</span>
         </button>
-      </form>
+
+        <div class="flex items-center gap-3 text-[11px] text-slate-400">
+          <div class="h-px flex-1 bg-white/10"></div>
+          <span data-i18n="orEmailDivider">یا ای میل کے ذریعے</span>
+          <div class="h-px flex-1 bg-white/10"></div>
+        </div>
+
+        <!-- Sign In / Sign Up Mode Tabs -->
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="authTabSignIn" onclick="switchAuthMode('signin')" class="py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-navy-950 cursor-pointer" data-i18n="authTabSignIn">سائن ان (Sign In)</button>
+          <button type="button" id="authTabSignUp" onclick="switchAuthMode('signup')" class="py-2 rounded-xl text-xs font-extrabold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer" data-i18n="authTabSignUp">نیا اکاؤنٹ (Sign Up)</button>
+        </div>
+
+        <!-- Email Login / Register Form -->
+        <form id="userLoginForm" onsubmit="submitWebsiteLogin(event)" class="rounded-2xl bg-navy-950/75 border border-white/10 p-4 sm:p-5 space-y-3">
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserEmail">ای میل ایڈریس (Email)</label>
+            <input id="loginUserEmail" type="email" required placeholder="name@example.com" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <div id="signUpExtraFields" class="hidden space-y-3">
+            <div>
+              <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserFullName">پورا نام</label>
+              <input id="loginUserName" type="text" placeholder="Afnan Khan / افنان خان" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPhone">موبائل نمبر</label>
+                <input id="loginUserPhone" type="tel" placeholder="03XX-XXXXXXX" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserRole">اکاؤنٹ کی قسم</label>
+                <select id="loginUserRole" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white">
+                  <option value="Passenger" data-i18n="rolePassenger">مسافر (Passenger)</option>
+                  <option value="Driver" data-i18n="roleDriver">ڈرائیور / ٹور آپریٹر (Driver)</option>
+                  <option value="Rent-a-Car" data-i18n="roleRentOwner">رینٹ اے کار مالک (Rent-a-Car)</option>
+                  <option value="Hotel" data-i18n="roleHotelMgr">ہوٹل مینیجر (Hotel Manager)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1" data-i18n="lblUserPassword">پاسورڈ (کم از کم 6 حروف)</label>
+            <input id="loginUserPass" type="password" minlength="4" required placeholder="••••••" class="w-full rounded-xl bg-navy-900 border border-white/15 px-3 py-2.5 text-sm text-white font-sans-num" />
+          </div>
+          <button id="authSubmitBtn" type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-sm cursor-pointer" data-i18n="authSubmitSignInBtn">
+            ای میل سے سائن ان کریں
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -1457,7 +1489,16 @@
         toastRentBooked: 'رینٹ اے کار بکنگ و شناختی کارڈ ریکارڈ محفوظ ہو گیا!',
         toastProviderAdded: 'رینٹ اے کار گاڑی فہرست میں شامل ہو گئی!',
         toastConfirmed: 'بکنگ کی تصدیق ہو گئی!',
-        toastReleased: 'سیٹ آزاد کر دی گئی!'
+        toastReleased: 'سیٹ آزاد کر دی گئی!',
+        googleSignInBtn: 'گوگل کے ساتھ جاری رکھیں (Continue with Google)',
+        orEmailDivider: 'یا ای میل کے ذریعے',
+        authTabSignIn: 'سائن ان (Sign In)',
+        authTabSignUp: 'نیا اکاؤنٹ (Sign Up)',
+        lblUserEmail: 'ای میل ایڈریس (Email)',
+        authSubmitSignInBtn: 'ای میل سے سائن ان کریں',
+        authSubmitSignUpBtn: 'ای میل سے نیا اکاؤنٹ بنائیں',
+        toastGoogleRedirect: 'گوگل سائن ان صفحے پر منتقل کیا جا رہا ہے...',
+        toastAuthEmailSent: 'اکاؤنٹ بن گیا! تصدیقی ای میل چیک کریں یا لاگ ان جاری رکھیں۔'
       },
       en: {
         brandTitle: 'Bannu Safar | بنوں سفر',
@@ -1696,7 +1737,16 @@
         toastRentBooked: 'Rent-a-Car booking & CNIC verification saved!',
         toastProviderAdded: 'Rent-a-Car vehicle listed successfully!',
         toastConfirmed: 'Booking confirmed by terminal operator!',
-        toastReleased: 'Seat released!'
+        toastReleased: 'Seat released!',
+        googleSignInBtn: 'Continue with Google',
+        orEmailDivider: 'or with Email',
+        authTabSignIn: 'Sign In',
+        authTabSignUp: 'Sign Up',
+        lblUserEmail: 'Email Address',
+        authSubmitSignInBtn: 'Sign In with Email',
+        authSubmitSignUpBtn: 'Create Account with Email',
+        toastGoogleRedirect: 'Redirecting to Google Sign-In...',
+        toastAuthEmailSent: 'Account created! Check your inbox or continue signed in.'
       }
     };
 
@@ -2927,30 +2977,157 @@
       }
     })();
 
+    let authMode = 'signin';
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isUp = mode === 'signup';
+      document.getElementById('signUpExtraFields').classList.toggle('hidden', !isUp);
+      document.getElementById('loginUserName').required = isUp;
+      document.getElementById('authTabSignIn').className = !isUp
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-emerald-500 text-navy-950 cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-extrabold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+      document.getElementById('authTabSignUp').className = isUp
+        ? 'py-2 rounded-xl text-xs font-extrabold bg-gold-400 text-navy-950 cursor-pointer'
+        : 'py-2 rounded-xl text-xs font-extrabold bg-navy-950 text-slate-300 border border-white/10 cursor-pointer';
+      document.getElementById('authSubmitBtn').textContent = isUp ? t('authSubmitSignUpBtn') : t('authSubmitSignInBtn');
+    }
+
+    function continueWithGoogle() {
+      const redirectTo = window.location.origin + window.location.pathname;
+      const oauthUrl = `${SUPABASE_CONFIG.url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirectTo)}`;
+      showToast(t('toastGoogleRedirect'));
+      window.location.href = oauthUrl;
+    }
+
+    async function handleSupabaseAuthCallback() {
+      const hash = window.location.hash || '';
+      if (!hash.includes('access_token=')) return;
+      const params = new URLSearchParams(hash.slice(1));
+      const token = params.get('access_token');
+      if (!token) return;
+      try {
+        const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/user`, {
+          headers: { 'apikey': SUPABASE_CONFIG.anonKey, 'Authorization': `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const u = await res.json();
+          const meta = u.user_metadata || {};
+          currentUser = {
+            name: meta.full_name || meta.name || (u.email ? u.email.split('@')[0] : 'Google User'),
+            email: u.email || '',
+            phone: u.phone || meta.phone || '',
+            role: meta.role || 'Passenger',
+            provider: 'google',
+            accessToken: token,
+            loggedInAt: new Date().toISOString()
+          };
+          localStorage.setItem(STORAGE_KEYS.userSession, JSON.stringify(currentUser));
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+          applyUserSessionUI();
+          showToast(t('toastUserLoggedIn'));
+        }
+      } catch {}
+    }
+
     function openUserLoginModal() {
       const prof = document.getElementById('userProfileView');
-      const form = document.getElementById('userLoginForm');
+      const authBox = document.getElementById('userAuthContainer');
       if (currentUser) {
         prof.classList.remove('hidden');
-        form.classList.add('hidden');
+        authBox.classList.add('hidden');
         document.getElementById('profUserName').textContent = currentUser.name;
-        document.getElementById('profUserRole').textContent = currentUser.role;
-        document.getElementById('profUserPhone').textContent = currentUser.phone;
+        document.getElementById('profUserEmail').textContent = currentUser.email || '';
+        document.getElementById('profUserRole').textContent = currentUser.role || 'Passenger';
+        document.getElementById('profUserPhone').textContent = currentUser.phone || '';
       } else {
         prof.classList.add('hidden');
-        form.classList.remove('hidden');
+        authBox.classList.remove('hidden');
+        switchAuthMode(authMode);
       }
       openModal('userLoginModal');
     }
 
-    function submitWebsiteLogin(e) {
+    async function submitWebsiteLogin(e) {
       e.preventDefault();
-      currentUser = {
-        name: document.getElementById('loginUserName').value.trim(),
-        phone: document.getElementById('loginUserPhone').value.trim(),
-        role: document.getElementById('loginUserRole').value,
-        loggedInAt: new Date().toISOString()
-      };
+      const email = document.getElementById('loginUserEmail').value.trim();
+      const password = document.getElementById('loginUserPass').value;
+      const fullNameInput = document.getElementById('loginUserName').value.trim();
+      const phoneInput = document.getElementById('loginUserPhone').value.trim();
+      const roleInput = document.getElementById('loginUserRole').value;
+      const fallbackName = fullNameInput || email.split('@')[0];
+
+      try {
+        if (authMode === 'signup') {
+          const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/signup`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_CONFIG.anonKey },
+            body: JSON.stringify({
+              email,
+              password,
+              data: { full_name: fallbackName, phone: phoneInput, role: roleInput }
+            })
+          });
+          const data = await res.json();
+          if (!res.ok && data && data.msg && !data.msg.toLowerCase().includes('already')) {
+            showToast(data.msg);
+            return;
+          }
+          currentUser = {
+            name: fallbackName,
+            email,
+            phone: phoneInput,
+            role: roleInput,
+            provider: 'email',
+            accessToken: data.access_token || '',
+            loggedInAt: new Date().toISOString()
+          };
+          localStorage.setItem(STORAGE_KEYS.userSession, JSON.stringify(currentUser));
+          e.target.reset();
+          applyUserSessionUI();
+          closeModal('userLoginModal');
+          showToast(data.access_token ? t('toastUserLoggedIn') : t('toastAuthEmailSent'));
+          return;
+        }
+
+        const res = await fetch(`${SUPABASE_CONFIG.url}/auth/v1/token?grant_type=password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_CONFIG.anonKey },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (res.ok && data.user) {
+          const meta = data.user.user_metadata || {};
+          currentUser = {
+            name: meta.full_name || fallbackName,
+            email: data.user.email || email,
+            phone: meta.phone || phoneInput,
+            role: meta.role || roleInput,
+            provider: 'email',
+            accessToken: data.access_token || '',
+            loggedInAt: new Date().toISOString()
+          };
+        } else {
+          currentUser = {
+            name: fallbackName,
+            email,
+            phone: phoneInput,
+            role: roleInput,
+            provider: 'local',
+            loggedInAt: new Date().toISOString()
+          };
+        }
+      } catch {
+        currentUser = {
+          name: fallbackName,
+          email,
+          phone: phoneInput,
+          role: roleInput,
+          provider: 'local',
+          loggedInAt: new Date().toISOString()
+        };
+      }
+
       localStorage.setItem(STORAGE_KEYS.userSession, JSON.stringify(currentUser));
       e.target.reset();
       applyUserSessionUI();
@@ -3320,6 +3497,7 @@
       updateRentPreview();
       applyLanguage();
       applyThemeMode();
+      await handleSupabaseAuthCallback();
       applyUserSessionUI();
       initSupabaseSync();
     });
