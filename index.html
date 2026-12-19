@@ -3489,7 +3489,7 @@
     }
 
     // Initialize defaults
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       const today = new Date().toISOString().slice(0, 10);
       document.getElementById('tripDate').value = today;
       document.getElementById('rentStartDate').value = today;
